@@ -562,13 +562,15 @@ html body .ag-days.cal.go i.on{animation:cseDay .8s cubic-bezier(.22,1,.36,1) ca
 @media(prefers-reduced-motion:no-preference){html body .view .hero img{animation:heroImg 1.6s var(--ease) both,cseDrift 26s cubic-bezier(.25,.4,.35,1) 1.6s forwards}}
 @keyframes cseDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
 html body .ed-id.plx{background-size:var(--bs,cover)!important;background-position:center calc(50% + var(--py,0px))!important}
+
+/* v10 — barre de recherche arrondie, effet verre */
+html body .view .gs .gwrap{background:transparent!important}
+html body .view .gs .gwrap div.gbox,html body .gs-page .gs div.gbox{border-radius:999px!important;background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(28,66,32,.14)!important;box-shadow:0 10px 34px rgba(20,40,25,.12),inset 0 1px 0 rgba(255,255,255,.7)!important;min-height:58px;padding:5px 6px 5px 20px!important;transition:box-shadow .25s,border-color .25s,background .25s}
+html body .view .gs .gwrap div.gbox:focus-within{background:rgba(255,255,255,.8)!important;border-color:rgba(28,66,32,.32)!important;box-shadow:0 14px 40px rgba(20,40,25,.16),0 0 0 4px rgba(217,194,122,.22),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html body .view .gs .gbox .gsend{border-radius:50%!important;width:44px;height:44px;background:#1C4220;color:#FCF9F5}
+html body .view .gs .gbox .gx{border-radius:50%!important}
 </style>
 
-<script>(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var k="cse_spl",d=new Date().toDateString();if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d)}catch(e){return}
-var s=document.createElement("div");s.id="spl";s.setAttribute("aria-hidden","true");s.innerHTML='<div class="spl-q"></div><p class="spl-w">· CSE · Abbaye des Vaux-de-Cernay ·</p>';document.body.appendChild(s);
-var t0=Date.now(),gone=0;function out(){if(gone)return;gone=1;s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)}
-function done(){setTimeout(out,Math.max(0,1700-(Date.now()-t0)))}
-if(document.readyState==="complete")done();else window.addEventListener("load",done);s.addEventListener("click",out);setTimeout(out,6000)})();</script>
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top">
   <div class="wrap">
