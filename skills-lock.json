@@ -1,0 +1,439 @@
+{
+  "version": 2,
+  "skills": {
+    "muapi-3d-logo-animation": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/3d-logo-animation/SKILL.md",
+      "computedHash": "572e97e9da8ac6be9993afbf3fbbf7937afed62cd0b96c49e960a088b592ed81"
+    },
+    "muapi-action-figure-generator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/action-figure-generator/SKILL.md",
+      "computedHash": "7cd3bd51aa80e0dbe5837cd621470b13b81c2eb9ebb6bd223bf88534e3256062"
+    },
+    "muapi-ad-creative": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/ad-creative/SKILL.md",
+      "computedHash": "406f6b213ef29199ade28bc88d26420a46b8811a22801f8882cd55b239bbcfa2"
+    },
+    "muapi-ai-clipping": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/edit/ai-clipping/SKILL.md",
+      "computedHash": "0e5c17e194547cecca78714e7e0a6f0f11768689a40fef79398c1aacc033e795"
+    },
+    "muapi-ai-fight-scene": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/ai-fight-scene/SKILL.md",
+      "computedHash": "e9da902045feba1940e3a49af040da1ee2483da5595f7652ac095e545aa53d34"
+    },
+    "muapi-amazon-product-listing": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/amazon-product-listing/SKILL.md",
+      "computedHash": "90dc7cf8bccfc572d85fe536229ad36f6a56d271534c43272439896dda724a04"
+    },
+    "muapi-animal-video-generator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/animal-video-generator/SKILL.md",
+      "computedHash": "fba1ad51202230f778403744f4032ebf7b14a154f90fc83165eb350d6619c757"
+    },
+    "muapi-award-ceremony-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/award-ceremony-video/SKILL.md",
+      "computedHash": "d29d569f526450640b2a046e2527f193c5279800c4c574551b7f62e4da03dd24"
+    },
+    "muapi-blog-header": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/blog-header/SKILL.md",
+      "computedHash": "6a56f00297d27f1db6ad136c9951a48fb1d8fde5388b7b8ce918cfc39cee3689"
+    },
+    "muapi-brand-kit": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/brand-kit/SKILL.md",
+      "computedHash": "ce2b0aa8f95dd757924d585817006920a4d1d2a79146777ef9671447fd6abe4a"
+    },
+    "muapi-brochures": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/brochures/SKILL.md",
+      "computedHash": "2a2f3b7a7b42be441c10d38d7c67ac19765a8fa7ad896720da7176a9da0bcb23"
+    },
+    "muapi-cartoon-dance-animation": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/cartoon-dance-animation/SKILL.md",
+      "computedHash": "bb58d26e479aa65957b80842c6b14047739b80f3c83c809b2e8d0ac7bd73b6c7"
+    },
+    "muapi-character-story-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/character-story-video/SKILL.md",
+      "computedHash": "626868e918c7db97cbfa41d234003d1789eebd473226f64825daf9616c0cf13f"
+    },
+    "muapi-chat-agents": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/muapi-chat-agents/SKILL.md",
+      "computedHash": "5b6f0e6627ddb1c20e8f055b9c88f16e6edd62f279d094cab2ef82530f041ef4"
+    },
+    "muapi-chibi-collage-effect": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/chibi-collage-effect/SKILL.md",
+      "computedHash": "43389c90c1b9dfa93e80048d4801a26e06d469bbe9839ebef87ce7de552a3a12"
+    },
+    "muapi-cinema-director": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/cinema-director/SKILL.md",
+      "computedHash": "6a13de1c7f542370ff0e128914008a27d0484f55164183604129264696033907"
+    },
+    "muapi-color-analysis-board": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/color-analysis-board/SKILL.md",
+      "computedHash": "d385bca87432b504786cb6269ff4c92d6bb92790f5f891a14dbc3d5613d57ad2"
+    },
+    "muapi-couple-grid-creator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/couple-grid-creator/SKILL.md",
+      "computedHash": "6fcd8b71c3b38d768d497120fa5150594aeea84ef67fb4766e733d80d562aeed"
+    },
+    "muapi-design-guide": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/design-guide/SKILL.md",
+      "computedHash": "0aedcf49c27019258da419f09f886021a98c401b5535ee5a72149791083ba37c"
+    },
+    "muapi-drone-style-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/drone-style-video/SKILL.md",
+      "computedHash": "669635707e7b652aad617ec32c5cc628b6d0afebb275902f5a5202e0290d8cc1"
+    },
+    "muapi-fashion-try-on": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/fashion-try-on/SKILL.md",
+      "computedHash": "10ec1d03d44b8ec7e8699cb30026276a10f9926de982a415f6c71b8bd0d392f1"
+    },
+    "muapi-floor-plan-rendering": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/floor-plan-rendering/SKILL.md",
+      "computedHash": "4a548f3fe10bc41672566e05e781865b7b5118ed18344c6f3f6081b5545e0854"
+    },
+    "muapi-freeze-effect-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/freeze-effect-video/SKILL.md",
+      "computedHash": "5037fbddf32b5b48a62222c33cbcbf94a7cd6b3e2d874027d204c8e364d5ad4a"
+    },
+    "muapi-giant-product-showcase": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/giant-product-showcase/SKILL.md",
+      "computedHash": "bd4be05057779f6f7e52bbb122ba6d867bc53301db85ec1d9a09c5c87709a8d7"
+    },
+    "muapi-instagram-post": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/instagram-post/SKILL.md",
+      "computedHash": "82344f1dcb86395d5171087e40ce1427f7d36a9b3a6245a3c28158812d524e44"
+    },
+    "muapi-interior-design": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/interior-design/SKILL.md",
+      "computedHash": "e93509eafb7ed04a76e1e3c9f7b8e9e782ed3aa77471ddf0ed11225acd40e277"
+    },
+    "muapi-interior-design-visualizer": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/interior-design-visualizer/SKILL.md",
+      "computedHash": "94568275ba1ba32466b22b2c4b35faaeafc652f687ad7007ec8f1a5c7eba0a1c"
+    },
+    "muapi-jewelry-product-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/jewelry-product-video/SKILL.md",
+      "computedHash": "d6194e87d980353908ab925d98ec162971b9aae2da00fb9d895252e6d1cc46d4"
+    },
+    "muapi-keyboard-art-maker": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/keyboard-art-maker/SKILL.md",
+      "computedHash": "649d207602c2ebc6faffe151d9e6b3bec9f8949f7206d73c4e2ae7f1dd165355"
+    },
+    "muapi-logo-branding": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/logo-branding/SKILL.md",
+      "computedHash": "566c5ea957e6f872dce466f8b11066ab461e16762e69214d16a3658c56dd9d6b"
+    },
+    "muapi-logo-creator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/logo-creator/SKILL.md",
+      "computedHash": "fead83bdf36922c36d7afa4373f8582a9a6268a19e9c9b0203b9c3a7c8d7ba73"
+    },
+    "muapi-logo-generator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/logo-generator/SKILL.md",
+      "computedHash": "0ef31c31704efab0591c49c2a0f4752a10132dd8d09e22589f5646b497f197ce"
+    },
+    "muapi-media-editing": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/core/edit/SKILL.md",
+      "computedHash": "b2be08e8779e28519eb70457980a31104eae833a70faadf1fd77406697da9d20"
+    },
+    "muapi-media-generation": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/core/media/SKILL.md",
+      "computedHash": "e737f04c5583f33de2e53b578fe45ab25f93fec7265bb9f2b2b179f6a99507b8"
+    },
+    "muapi-models": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/muapi-models/SKILL.md",
+      "computedHash": "2495a23c1037db162a813a8080992c790e1763f1d46c1e1168e258336edfebdf"
+    },
+    "muapi-multi-angle-reshoot": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/multi-angle-reshoot/SKILL.md",
+      "computedHash": "2f2be98ea949fbb7ee63ca9c79e8cbfd7e2e3f3dd4d7dd33199ac8d48bfd2e8d"
+    },
+    "muapi-multi-angle-shots": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/multi-angle-shots/SKILL.md",
+      "computedHash": "ec44faee83184fe1e4ec32986b2506c0c6c77266815867b634b0ae751290d9b1"
+    },
+    "muapi-music-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/music-video/SKILL.md",
+      "computedHash": "82af6717acaad50be507823ed6f0e88ebd6b40c3ed484a618afc837aa156d471"
+    },
+    "muapi-nano-banana": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/nano-banana/SKILL.md",
+      "computedHash": "381a0159c2ab266e1a521826d5eaff61e6159b35cdfafeac00d3755f4eaf3485"
+    },
+    "muapi-one-shot-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/one-shot-video/SKILL.md",
+      "computedHash": "186f3884c293c12685716221eb9ae21b0086688e7f96f3d17528ce110f4dc4fa"
+    },
+    "muapi-photo-pack-generator": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/photo-pack-generator/SKILL.md",
+      "computedHash": "27cee65ec820f24cec729480919387c5fdb2595409c941043cfd8de1b9d8c479"
+    },
+    "muapi-platform": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/core/platform/SKILL.md",
+      "computedHash": "4d0bac3f0bb866d984b6835bcf60e0ed2449c7e5d770a2a602f60aea175af498"
+    },
+    "muapi-product-ad-cinematic": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/product-ad-cinematic/SKILL.md",
+      "computedHash": "337cc4049902233ba6b9644fbe1e6c6952afd89fcd88c9357a6ddc1ec7683b87"
+    },
+    "muapi-product-campaign": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/product-campaign/SKILL.md",
+      "computedHash": "99038e851e9ac8230e9aedbb41206cb2b8ddfb36ab041090c330e6d6e034c5ee"
+    },
+    "muapi-product-showcase-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/product-showcase-video/SKILL.md",
+      "computedHash": "611c1d820204ed97501bfcdf5c62de4b732d21c6d9ca5ed56c3de4adc14deb74"
+    },
+    "muapi-product-video-ad-maker": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/product-video-ad-maker/SKILL.md",
+      "computedHash": "8c04b90569779ad487042b40f591865100bfd77b45e1265865b8f8ddba8a76e6"
+    },
+    "muapi-rednote-cover": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/rednote-cover/SKILL.md",
+      "computedHash": "02c7d58361170b6f88d26bee1c63ff7ab22b834859168bf52361463e41a09653"
+    },
+    "muapi-seedance-2": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/seedance-2/SKILL.md",
+      "computedHash": "5609a683500eca9ea697cae9bd57c779ce62547f0f30eedace73f14668891f1e"
+    },
+    "muapi-selfie-with-celebrities": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/selfie-with-celebrities/SKILL.md",
+      "computedHash": "29ffa26aaa23d76e51826c6be2202c5f6b840205f0bac0c5fd4d67315dc27904"
+    },
+    "muapi-social-media-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/social-media-video/SKILL.md",
+      "computedHash": "ea3ed1bf4de7d7d19d3c4f0e04d94011f51c5d023a530dbcb40c1f21fc17651c"
+    },
+    "muapi-social-pack": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/social-pack/SKILL.md",
+      "computedHash": "34ea9a17aa40ab67d7d56c13e81199f4a07e3c52022a10b7a8443077096331c1"
+    },
+    "muapi-storyboard": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/storyboard/SKILL.md",
+      "computedHash": "a9a83990f73d112f043b0ab579f88ee505d934d332dbc0569cf6cb03be71c565"
+    },
+    "muapi-storyboard-to-cooking-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/storyboard-to-cooking-video/SKILL.md",
+      "computedHash": "6d3a07299a2f36217d39d365c33771215c9c2b2c728cc0332c21d5e9a2dbcb6f"
+    },
+    "muapi-talking-baby-video": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/talking-baby-video/SKILL.md",
+      "computedHash": "de2d7a3862273b9387c669e5d75a56a22264991b7ce1a3de65a4120d92ca2c84"
+    },
+    "muapi-ugc-ads-workflow": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/ugc-ads-workflow/SKILL.md",
+      "computedHash": "a4b27bb3febb4164159fd57d50186519947f225d498e55c97ee7d319a79b8570"
+    },
+    "muapi-ugc-lifestyle-try-on": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/ugc-lifestyle-try-on/SKILL.md",
+      "computedHash": "7b321d54ccc1736c02c3037ec8db8475488ec0f77764e78bb40543afaed167b6"
+    },
+    "muapi-ugc-video-factory": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/ugc-video-factory/SKILL.md",
+      "computedHash": "fadb8a0abfdb12a31f778cdc0f40d230164a229a1a3e2348aa2c8ed863f918c3"
+    },
+    "muapi-ui-design": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/ui-design/SKILL.md",
+      "computedHash": "c073c81279332cc938d9a9dd4ff22de45b99718fded94c419967b15f8b0e34de"
+    },
+    "muapi-url-to-design": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/url-to-design/SKILL.md",
+      "computedHash": "5a1e8a5e07846617ba8fc3f1ad58fba28f72b0d474bb85669b0204e838d746c4"
+    },
+    "muapi-workflow": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/workflow/SKILL.md",
+      "computedHash": "dddae0725df6cfbf9d92acfc1f43e62fa42e8b01f0cea21acf7ddae3459c9c88"
+    },
+    "muapi-youtube-shorts": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/social/youtube-shorts/SKILL.md",
+      "computedHash": "2aa34ac58dd46bcca668671e390c5be0ac687b34addef50cf5fe48c34bf5e19b"
+    },
+    "muapi-youtube-thumbnail": {
+      "source": "SamurAIGPT/muapi-skills",
+      "commit": "1dd7527a9d5e0477e18af8baf8c6915053585680",
+      "sourceType": "github",
+      "skillPath": "skills/library/visual/youtube-thumbnail/SKILL.md",
+      "computedHash": "ba97430feaaaaa16d7d5c51da11928bd7712c53504c1c0134241475cdaffb951"
+    }
+  }
+}
