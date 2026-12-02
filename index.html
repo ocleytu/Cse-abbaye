@@ -569,6 +569,9 @@ html body .view .gs .gwrap div.gbox,html body .gs-page .gs div.gbox{border-radiu
 html body .view .gs .gwrap div.gbox:focus-within{background:rgba(255,255,255,.8)!important;border-color:rgba(28,66,32,.32)!important;box-shadow:0 14px 40px rgba(20,40,25,.16),0 0 0 4px rgba(217,194,122,.22),inset 0 1px 0 rgba(255,255,255,.8)!important}
 html body .view .gs .gbox .gsend{border-radius:50%!important;width:44px;height:44px;background:#1C4220;color:#FCF9F5}
 html body .view .gs .gbox .gx{border-radius:50%!important}
+/* v11 — barre de recherche toujours visible, posée en bas de l'écran (Safari compris) */
+html body.gsfix .view.on .gs .gwrap,html body.gsfix .view.on .gs.chatting .gwrap{position:fixed!important;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important;top:auto!important;max-width:760px;margin:0 auto!important;z-index:60;padding:0!important;background:transparent!important;border:0!important;-webkit-transform:translateZ(0);transform:translateZ(0)}
+html body.gsfix .view.on .gs .gres{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px)!important}
 </style>
 
 <a class="skip" href="#app">Aller au contenu</a>
