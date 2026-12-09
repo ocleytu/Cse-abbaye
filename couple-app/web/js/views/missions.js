@@ -14,10 +14,17 @@ const IDEAS = {
     ["Marathon d’une saga", "Tous les épisodes, un dimanche", 2, true], ["Un classique que je n’ai jamais vu", "Fais-moi découvrir ton film culte", 1]],
   abbaye: [["Pause café surprise", "Un café posé sur mon bureau à 10 h", 0], ["Mot caché", "Cache un petit mot que je trouverai dans la journée", 1],
     ["Déjeuner dans le parc de l’Abbaye", "Midi, au bord de l’étang", 1, true], ["Clin d’œil en réunion", "Discret, mais je dois le voir", 0], ["Balade de fin de journée", "Le tour de l’Abbaye avant de rentrer", 1, true]],
+  intime: [["Soirée sans écrans", "Téléphones dans un tiroir, bougies allumées, juste nous deux", 1, true], ["Massage aux huiles", "Trente minutes, musique douce, sans regarder l’heure", 1],
+    ["Bain à deux", "Mousse, bougies, et une coupe chacun", 1, true], ["Lettre d’amour", "Écris ce que tu n’oses jamais dire à voix haute", 2],
+    ["Slow dans le salon", "Une chanson, la lumière tamisée, on danse", 0, true], ["Nuit à l’hôtel", "Une chambre rien que pour nous, à Paris ou ailleurs", 3, true],
+    ["Message qui donne hâte", "Un message dans la journée qui me donne envie de rentrer vite", 0], ["Comme au premier soir", "On rejoue notre premier rendez-vous, du premier verre au dernier baiser", 2, true],
+    ["Les 36 questions", "Les 36 questions pour tomber amoureux, puis quatre minutes les yeux dans les yeux", 1, true], ["Tenue surprise", "Choisis ce que je porte ce soir", 1]],
   apero: [["Soirée champagne", "Une bouteille, deux coupes, et nous", 1, true], ["Gin tonic maison", "Tu me prépares ta meilleure recette", 1],
     ["Apéro sur un toit de Paris", "Avec vue sur les toits en zinc", 2, true], ["Dégustation à l’aveugle", "Trois gins, je devine lequel est lequel", 2, true]],
 };
-const CAT_ORDER = ["resto", "salle", "cine", "abbaye", "apero", "libre"];
+const CAT_ORDER = ["resto", "salle", "cine", "abbaye", "apero", "intime", "libre"];
+// titre affiché sur l'écran verrouillé : les missions intimes restent discrètes
+const pub = (q) => (q.category === "intime" ? "Mission intime · à découvrir dans l’app" : q.title);
 const star = (on) => `<svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>`;
 export const stars = (n) => `<span class="stars" aria-label="${n} sur 5">${[1, 2, 3, 4, 5].map((i) => star(i <= n)).join("")}</span>`;
 let tab = "moi";
@@ -99,7 +106,7 @@ async function act(b) {
   blip();
   if (A === "accept") {
     await db(sb.from("quests").update({ status: "accepted", accepted_at: now }).eq("id", q.id));
-    if (q.from_slot !== me) notify(q.auto ? `${name(me)} relève son défi de la semaine` : `${name(me)} a accepté ta mission`, q.title, "/#missions", "q-" + q.id);
+    if (q.from_slot !== me) notify(q.auto ? `${name(me)} relève son défi de la semaine` : `${name(me)} a accepté ta mission`, pub(q), "/#missions", "q-" + q.id);
     toast("Mission acceptée");
   }
   if (A === "del") {
@@ -112,23 +119,23 @@ async function act(b) {
     if (q.to_slot === "both") {
       const before = win("Mission accomplie", q.title, q.xp);
       await db(sb.from("quests").update({ status: "validated", done_by: me, done_at: now, validated_at: now }).eq("id", q.id));
-      notify("Mission du couple accomplie", `${q.title} · +${q.xp} pts pour le couple`, "/#missions", "q-" + q.id);
+      notify("Mission du couple accomplie", `${pub(q)} · +${q.xp} pts pour le couple`, "/#missions", "q-" + q.id);
       checkLevelUp(before);
     } else {
       await db(sb.from("quests").update({ status: "done", done_by: me, done_at: now }).eq("id", q.id));
-      notify(q.auto ? `${name(me)} a relevé son défi` : `${name(me)} a accompli ta mission`, `${q.title} · à toi de valider`, "/#missions", "q-" + q.id);
+      notify(q.auto ? `${name(me)} a relevé son défi` : `${name(me)} a accompli ta mission`, `${pub(q)} · à toi de valider`, "/#missions", "q-" + q.id);
       toast(`Envoyée à ${name(q.from_slot)} pour validation`);
     }
   }
   if (A === "validate") {
     const before = win("Mission accomplie", `${q.title} · par ${name(q.done_by || q.to_slot)}`, q.xp);
     await db(sb.from("quests").update({ status: "validated", validated_at: now }).eq("id", q.id));
-    notify("Mission validée", `${q.title} · +${q.xp} pts`, "/#missions", "q-" + q.id);
+    notify("Mission validée", `${pub(q)} · +${q.xp} pts`, "/#missions", "q-" + q.id);
     checkLevelUp(before);
   }
   if (A === "reject") {
     await db(sb.from("quests").update({ status: "accepted", done_at: null }).eq("id", q.id));
-    notify(`${name(me)} attend encore un peu`, `${q.title} · pas tout à fait accomplie`, "/#missions", "q-" + q.id);
+    notify(`${name(me)} attend encore un peu`, `${pub(q)} · pas tout à fait accomplie`, "/#missions", "q-" + q.id);
     toast("Renvoyée en cours");
   }
 }
@@ -156,7 +163,7 @@ export function newQuest(preset = {}) {
     const to = chipVal(f, "to"), d = Number(chipVal(f, "diff"));
     const row = { category: chipVal(f, "cat"), to_slot: to, from_slot: state.me, title, message: f.message.value.trim() || null, place: f.place.value.trim() || null, due: f.due.value || null, difficulty: d, xp: DIFF[d][1] };
     await db(sb.from("quests").insert(row));
-    notify(to === "both" ? `${name(state.me)} propose une mission à deux` : `Nouvelle mission de ${name(state.me)}`, title, "/#missions");
+    notify(to === "both" ? `${name(state.me)} propose une mission à deux` : `Nouvelle mission de ${name(state.me)}`, pub(row), "/#missions");
     blip(); toast(to === "both" ? "Mission du couple créée" : `Mission envoyée à ${name(o)}`);
     tab = to === "both" ? "ensemble" : "envoyees";
     location.hash = "missions"; emit();

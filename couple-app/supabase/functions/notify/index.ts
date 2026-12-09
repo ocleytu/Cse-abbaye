@@ -73,11 +73,11 @@ Deno.serve(async (req) => {
       // défi de la semaine : vendredi 11 h, un pour chacun ; rappel 2 jours avant la fin
       const { data: defis } = await admin.rpc("ensure_weekly_challenges");
       for (const q of defis ?? []) {
-        sent += await sendTo([q.to_slot], { title: "Ton défi de la semaine", body: `${q.title} · ${q.xp} pts, jusqu'à vendredi prochain`, url: "/#missions", tag: "defi-" + q.id });
+        sent += await sendTo([q.to_slot], { title: "Ton défi de la semaine", body: `${q.category === "intime" ? "Un défi intime, à découvrir dans l'app" : q.title} · ${q.xp} pts, jusqu'à vendredi prochain`, url: "/#missions", tag: "defi-" + q.id });
       }
       const { data: rappels } = await admin.rpc("take_challenge_reminders");
       for (const q of rappels ?? []) {
-        sent += await sendTo([q.to_slot], { title: "Plus que 2 jours", body: `Ton défi de la semaine : ${q.title}`, url: "/#missions", tag: "defi-" + q.id });
+        sent += await sendTo([q.to_slot], { title: "Plus que 2 jours", body: q.category === "intime" ? "Ton défi intime de la semaine t'attend" : `Ton défi de la semaine : ${q.title}`, url: "/#missions", tag: "defi-" + q.id });
       }
       return json({ reminders: due?.length ?? 0, mensiversaire: mensi?.length ?? 0, defis: defis?.length ?? 0, rappels: rappels?.length ?? 0, sent });
     }

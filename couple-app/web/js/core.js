@@ -28,11 +28,12 @@ export const CATS = {
   cine: { l: "Ciné", i: ic("M4 8h16v11H4zM4 8l3-4M10 8l3-4M16 8l3-4") },
   abbaye: { l: "Abbaye", i: ic("M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5") },
   apero: { l: "Apéro", i: ic("M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M9 21h6M10 6h4") },
+  intime: { l: "Intime", i: ic("M12 21c-4 0-7-3-7-7 0-3 2-5 3.5-6.5C9 9 10 10 11 10c-.5-3 1-6 3-7 0 3 2 4 3.5 6S19 12 19 14c0 4-3 7-7 7z") },
   mensi: { l: "Mensiversaire", i: ic("M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z") },
 };
 export const GRAD = {
   resto: "#FF9F0A,#FF375F", salle: "#34C759,#30B0C7", cine: "#BF5AF2,#5E5CE6", abbaye: "#5E5CE6,#0A84FF",
-  apero: "#FFD60A,#FF9F0A", libre: "#FF375F,#BF5AF2", mensi: "#FF375F,#FF9F0A",
+  apero: "#FFD60A,#FF9F0A", libre: "#FF375F,#BF5AF2", mensi: "#FF375F,#FF9F0A", intime: "#FF2D55,#AF52DE",
 };
 export const tile = (k, size = "") => `<span class="tile ${size}" style="background:linear-gradient(160deg,${GRAD[k] || GRAD.libre})">${(CATS[k] || CATS.libre).i}</span>`;
 // pastille ronde de couleur avec pictogramme (listes façon iOS)
@@ -67,8 +68,8 @@ export function relDays(date) {
 }
 
 /* ---------- état et données ---------- */
-export const state = { me: null, email: null, members: {}, quests: [], memories: [], expenses: [], goals: [], goal_contribs: [], events: [] };
-const ORDER = { quests: "created_at", memories: "day", expenses: "day", goals: "created_at", goal_contribs: "created_at", events: "starts_at" };
+export const state = { me: null, email: null, members: {}, quests: [], memories: [], expenses: [], goals: [], goal_contribs: [], events: [], rewards: [] };
+const ORDER = { quests: "created_at", memories: "day", expenses: "day", goals: "created_at", goal_contribs: "created_at", events: "starts_at", rewards: "redeemed_at" };
 const listeners = new Set();
 export const onChange = (fn) => listeners.add(fn);
 export const emit = () => listeners.forEach((f) => f());
@@ -104,7 +105,22 @@ export function notify(title, body, url = "/", tag) {
 /* ---------- progression ---------- */
 export const DIFF = [["Facile", 10], ["Moyenne", 25], ["Difficile", 50], ["Légendaire", 100]];
 const need = (L) => 200 + 50 * (L - 1);
-export const TITLES = [[1, "Nouveaux complices"], [3, "Complices de Paris"], [5, "Âmes sœurs"], [8, "Les inséparables"], [12, "Légendes de Paris"], [16, "Couple mythique"]];
+// parcours du couple : [niveau, étape, récompense débloquée]
+export const STAGES = [
+  [1, "Nouveaux complices", null],
+  [3, "Amoureux", "Bon pour un petit-déjeuner au lit, servi par l’autre"],
+  [5, "Inséparables", "Bon pour une soirée surprise, organisée par celui qui a le moins de points"],
+  [7, "Complices pour la vie", "Bon pour un dîner dans le restaurant de vos rêves"],
+  [10, "Âmes sœurs", "Bon pour un week-end surprise, destination secrète"],
+  [13, "Fiancés de cœur", "Bon pour une séance photo de couple"],
+  [16, "Prêts pour le mariage", "Bon pour aller regarder les alliances, juste pour rêver"],
+  [20, "Mariage", "Le grand oui. La suite, c’est à vous de l’écrire."],
+];
+export const TITLES = STAGES.map(([l, t]) => [l, t]);
+export function stageInfo(L = levelInfo().L) {
+  const i = STAGES.findLastIndex(([l]) => L >= l);
+  return { cur: STAGES[i], next: STAGES[i + 1] || null, idx: i, unlocked: STAGES.slice(1, i + 1).filter((s) => s[2]) };
+}
 export function coupleXP() {
   const q = state.quests.filter((x) => x.status === "validated").reduce((s, x) => s + (x.xp || 0), 0);
   const now = Date.now();
@@ -151,7 +167,9 @@ export function badges() {
     ["Mensiversaires", "6 mensiversaires fêtés", cat("mensi").length >= 6, "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
     ["Habitués des dates", "10 rendez-vous passés", state.events.filter((e) => e.kind === "rdv" && e.starts_at && new Date(e.starts_at) < new Date()).length >= 10, "M10 12h28v26H10zM10 20h28M17 8v8M31 8v8"],
     ["Économes", "Un projet financé", reached, "M10 30h28v8H10zM14 30V20h20v10M24 20v-8M19 14h10"],
-    ["Niveau 10", "Le couple atteint le niveau 10", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
+    ["Complicité", "10 missions intimes", cat("intime").length >= 10, "M24 40c-8 0-14-6-14-13 0-6 4-10 7-13 1 3 3 4 5 4-1-6 2-11 6-13 0 6 4 8 7 12 2 3 3 6 3 10 0 7-6 13-14 13z"],
+    ["Âmes sœurs", "Atteindre l’étape Âmes sœurs", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
+    ["Prêts pour le mariage", "Atteindre le niveau 16", levelInfo().L >= 16, "M18 28a8 8 0 1 0 0 .1M30 28a8 8 0 1 0 0 .1M20 12l4-5 4 5-4 4z"],
   ];
 }
 export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#3a3000" : "#1c1c1e"}" stroke="${on ? "#FFD60A" : "#38383a"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#FFD60A" : "#636366"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -219,6 +237,7 @@ export function win(title, sub, xp) {
   const before = levelInfo().L;
   $("#winT").textContent = title;
   $("#winS").textContent = sub; $("#winX").textContent = "0";
+  $("#win .gain").hidden = !xp;
   const bub = $("#win .bubbles");
   if (bub && !bub.children.length) bub.innerHTML = Array.from({ length: 22 }, () => { const z = 4 + Math.random() * 9; return `<i style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;--d:${(1.6 + Math.random() * 1.6).toFixed(2)}s;--w:${(Math.random() * 1.2).toFixed(2)}s;--x:${(Math.random() * 40 - 20).toFixed(0)}px"></i>`; }).join("");
   $("#win").classList.add("on"); blip("win");
@@ -232,7 +251,12 @@ export function win(title, sub, xp) {
 }
 export function checkLevelUp(before) {
   const L = levelInfo().L;
-  if (L > before) setTimeout(() => { toast(`Niveau ${L} débloqué pour le couple`); blip("win"); }, 2800);
+  if (L <= before) return;
+  const st = STAGES.find(([l]) => l > before && l <= L);
+  setTimeout(() => {
+    if (st) win(`Nouvelle étape : ${st[1]}`, st[2] ? `Récompense débloquée · ${st[2]}` : "", 0);
+    else { toast(`Niveau ${L} débloqué pour le couple`); blip("win"); }
+  }, 2900);
 }
 
 /* feuille en bas d'écran : html du formulaire, onSubmit(form) */

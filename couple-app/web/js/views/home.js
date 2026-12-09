@@ -1,4 +1,4 @@
-import { GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
+import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -6,7 +6,7 @@ import { pushState } from "../push.js";
 const WEEK_GOAL = 5; // missions par semaine pour fermer son anneau
 const PITCH = {
   resto: "Une table à tester, une note sur 5", salle: "On s’entraîne à deux", cine: "Un film, un plaid, nous",
-  abbaye: "Petites quêtes au travail", apero: "Champagne ou gin ?", libre: "Tout ce qui fait plaisir",
+  abbaye: "Petites quêtes au travail", apero: "Champagne ou gin ?", intime: "Rien que nous deux", libre: "Tout ce qui fait plaisir",
 };
 
 function rings(list) {
@@ -28,6 +28,29 @@ const shelf = (list) => {
   const cols = []; for (let i = 0; i < list.length; i += 3) cols.push(list.slice(i, i + 3));
   return `<div class="shelf">${cols.map((c) => `<div class="col">${c.map(row).join("")}</div>`).join("")}</div>`;
 };
+
+// carte « Notre parcours » : étape actuelle, prochaine étape, récompense à utiliser
+export function parcours(lv) {
+  const st = stageInfo(lv.L), used = new Set(state.rewards.map((r) => r.stage));
+  const ready = STAGES.filter(([l, , r]) => r && lv.L >= l && !used.has(l));
+  let left = 0; if (st.next) { left = lv.need - lv.cur; for (let L = lv.L + 1; L < st.next[0]; L++) left += 200 + 50 * (L - 1); }
+  const from = st.cur[0], to = st.next ? st.next[0] : from, pct = st.next ? ((lv.L - from) + lv.cur / lv.need) / (to - from) * 100 : 100;
+  return `${ready.map(([l, t, r]) => `<div class="promo reward" style="background:linear-gradient(135deg,#FFD60A,#FF9F0A)">
+      <span class="pe">Récompense débloquée · ${esc(t)}</span><span class="pt">${esc(r)}</span>
+      <button class="get lt" data-redeem="${l}">Utiliser le bon</button></div>`).join("")}
+    <h2>Notre parcours <a href="#profil">Voir tout</a></h2>
+    <a class="path" href="#profil">
+      <div class="pst">${STAGES.map(([l, t], i) => `<i class="${i < st.idx ? "ok" : i === st.idx ? "now" : ""}${l === 20 ? " ring" : ""}" title="${esc(t)}"></i>`).join("")}</div>
+      <div class="pnow"><span>Étape actuelle</span><b>${esc(st.cur[1])}</b></div>
+      ${st.next ? `<div class="pbar"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="pnext">Prochaine étape : <b>${esc(st.next[1])}</b> · niveau ${st.next[0]} · encore ${left} pts</div>`
+      : `<div class="pnext">Vous êtes allés jusqu’au bout. Félicitations aux mariés.</div>`}
+    </a>`;
+}
+export async function redeem(stage) {
+  await db(sb.from("rewards").insert({ stage, redeemed_by: state.me }));
+  toast("Bon utilisé. Profitez-en !");
+}
 
 export function render(root) {
   const lv = levelInfo(), wk = startOfWeek();
@@ -75,8 +98,10 @@ export function render(root) {
     ${toValidate.length ? `<h2>À valider <a href="#missions">Tout voir</a></h2>${shelf(toValidate)}` : ""}
 
     <h2>Envoie une mission</h2>
-    <div class="cards">${["resto", "salle", "cine", "abbaye", "apero", "libre"].map((k) => `
+    <div class="cards">${["resto", "salle", "cine", "abbaye", "apero", "intime", "libre"].map((k) => `
       <button class="cc" data-cat="${k}" style="background:linear-gradient(160deg,${GRAD[k]})">${CATS[k].i}<b>${CATS[k].l}</b><span>${PITCH[k]}</span></button>`).join("")}</div>
+
+    ${parcours(lv)}
 
     <h2>Résumé <a href="#profil">Trophées</a></h2>
     <a class="act" href="#profil" aria-label="Progression du couple">
@@ -99,5 +124,6 @@ export function render(root) {
         <div class="ws">${owe ? `${esc(name(owe))} doit à ${esc(name(owe === "c" ? "g" : "c"))}` : "Vous êtes à l’équilibre"}</div></a>
     </div>
   </div>`;
-  root.querySelectorAll(".cc").forEach((b) => (b.onclick = () => newQuest({ cat: b.dataset.cat, both: ["resto", "salle", "cine", "apero"].includes(b.dataset.cat) })));
+  root.querySelectorAll("[data-redeem]").forEach((b) => (b.onclick = () => redeem(+b.dataset.redeem)));
+  root.querySelectorAll(".cc").forEach((b) => (b.onclick = () => newQuest({ cat: b.dataset.cat, both: ["resto", "salle", "cine", "apero", "intime"].includes(b.dataset.cat) })));
 }

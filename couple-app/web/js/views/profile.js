@@ -1,5 +1,6 @@
-import { $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip } from "../core.js";
+import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip } from "../core.js";
 import { pushState, enablePush, disablePush } from "../push.js";
+import { redeem } from "./home.js";
 
 export function render(root) {
   const wk = startOfWeek(), mo = startOfMonth(), lv = levelInfo();
@@ -15,6 +16,13 @@ export function render(root) {
       <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} pts au total</div></div>
       <div style="text-align:right"><div class="big">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>
       <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div></div>
+
+    <h2>Notre parcours</h2>
+    <div class="lst steps">${STAGES.map(([l, t, r]) => { const on = lv.L >= l, used = state.rewards.find((x) => x.stage === l);
+      return `<div class="ar step ${on ? "on" : ""} ${l === 20 ? "final" : ""}"><span class="sn">${on ? "✓" : l}</span>
+        <span class="at"><b>${esc(t)}</b><span>${l === 1 ? "Le début de l’aventure" : `Niveau ${l}${r ? " · " + esc(r) : ""}`}</span></span>
+        ${r && on && l !== 20 ? (used ? `<span class="get used">Utilisé</span>` : `<button class="get" data-redeem="${l}">Utiliser</button>`) : !on ? `<span class="lock">🔒</span>` : ""}</div>`; }).join("")}</div>
+    <div class="sub2" style="margin-top:6px">Chaque mission validée, chaque date et chaque euro mis de côté vous font avancer. Au bout du chemin : le mariage.</div>
 
     <h2>Qui a accompli le plus</h2>
     <div class="grid2">${["c", "g"].map((s) => `<div class="card">
@@ -35,6 +43,7 @@ export function render(root) {
       <div class="tog"><div><b>Connecté</b><div class="sub2">${esc(state.email)}</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>
     </div>
   </div>`;
+  root.querySelectorAll("[data-redeem]").forEach((b) => (b.onclick = () => redeem(+b.dataset.redeem)));
   $("#push", root).onclick = async () => { if (ps === "on") await disablePush(); else await enablePush(); render(root); };
   $("#snd", root).onclick = () => { sound.on = !sound.on; blip(); render(root); };
   $("#out", root).onclick = async () => { await disablePush().catch(() => {}); await sb.auth.signOut(); location.reload(); };

@@ -40,3 +40,8 @@ Pensez à changer `VERSION` dans `sw.js` quand vous modifiez la liste des fichie
 - Le défi vaut les points de sa difficulté + 25, échéance une semaine. C'est l'autre qui valide.
 - Rappel push le mercredi à 11 h s'il n'est pas accompli. Un défi jamais accepté disparaît à l'échéance, sans pénalité.
 - Logique : `ensure_weekly_challenges()` et `take_challenge_reminders()` (migration 004), appelées par la fonction `notify` toutes les 5 minutes.
+
+## Parcours jusqu'au mariage et missions intimes
+- Étapes : Nouveaux complices (1), Amoureux (3), Inséparables (5), Complices pour la vie (7), Âmes sœurs (10), Fiancés de cœur (13), Prêts pour le mariage (16), Mariage (20).
+- Chaque étape débloque un « bon » (récompense) à utiliser une fois ; table `rewards` (migration 005).
+- Catégorie « Intime » (missions et défis de la semaine) ; les notifications n'affichent jamais le titre d'une mission intime.
