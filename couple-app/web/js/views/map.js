@@ -1,4 +1,4 @@
-import { $, esc, state, ABBEY, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
+import { avatar, $, esc, state, ABBEY, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
 
 const KIND = { date: "Date", voyage: "Voyage", moment: "Moment", resto: "Resto" };
 const COL = { date: "#FF375F", voyage: "#0A84FF", moment: "#BF5AF2", resto: "#FF9F0A" };
@@ -11,7 +11,7 @@ const icon = (k) => window.L.divIcon({ className: "", html: `<div class="pin ${k
 export function render(root) {
   if (!$("#lmap", root)) {
     root.innerHTML = `<div class="page">
-      <div class="ph"><h1>Carte</h1><button class="btn g" id="locate" style="flex:none;min-height:40px">Autour de moi</button></div>
+      <div class="ph"><h1>Carte</h1><span class="phr"><button class="icb loc" id="locate" aria-label="Autour de moi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3L3 10.5l7.5 2.9L13.4 21z"/></svg></button>${avatar()}</span></div>
       <div class="sub2" style="margin-bottom:10px">Paris et l’Abbaye : nos dates, nos restos, nos moments.</div>
       <div class="mapbtns"><button class="btn g" id="goParis">Paris</button><button class="btn g" id="goAbbey">L’Abbaye</button><button class="btn g" id="goAll">Tout voir</button></div>
       <div class="mapbox"><div id="lmap" role="application" aria-label="Carte des souvenirs"></div><div class="maphint" id="hint">Touchez la carte pour placer le souvenir</div></div>

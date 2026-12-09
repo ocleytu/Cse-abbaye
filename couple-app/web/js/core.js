@@ -30,6 +30,7 @@ export const CATS = {
   apero: { l: "Apéro", i: ic("M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M9 21h6M10 6h4") },
   mensi: { l: "Mensiversaire", i: ic("M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z") },
 };
+export const avatar = () => `<a class="me" href="#profil" aria-label="Compte, trophées et réglages"><span class="av ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span></a>`;
 export const other = (s) => (s === "c" ? "g" : "c");
 export const ini = (s) => (s === "c" ? "C" : "G");
 export const name = (s) => state.members[s]?.name || NAMES[s];

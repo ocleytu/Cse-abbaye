@@ -1,4 +1,4 @@
-import { $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
+import { avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
 
 const BAND = { new: "Nouvelle", accepted: "En cours", done: "À valider", validated: "Validée" };
 // idées par catégorie : [titre, message, difficulté, à deux ?]
@@ -64,7 +64,7 @@ export function render(root) {
   const counts = (f) => state.quests.filter(f).filter((q) => (q.status === "new" && q.from_slot !== state.me) || (q.status === "done" && q.from_slot === state.me)).length;
   const L = state.quests.filter(TABS.find((t) => t[0] === tab)[2]);
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Missions</h1></div>
+    <div class="ph"><h1>Missions</h1>${avatar()}</div>
     <div class="seg">${TABS.map(([k, l, f]) => { const n = k === "finies" ? 0 : counts(f); return `<button data-t="${k}" aria-pressed="${k === tab}">${l}${n ? `<em>${n}</em>` : ""}</button>`; }).join("")}</div>
     <div>${L.length ? L.map((q) => questCard(q)).join("") : `<div class="empty">${tab === "finies" ? "Aucune mission validée pour l’instant. La première est la plus belle." : "Rien sur le radar. Envoie une mission pour lancer la partie."}</div>`}</div>
   </div>`;

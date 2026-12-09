@@ -1,4 +1,4 @@
-import { $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
+import { avatar, $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
 
 const CATS = ["Resto", "Courses", "Sorties", "Voyage", "Maison", "Transport", "Cadeaux", "Autre"];
 let showAll = false;
@@ -14,7 +14,7 @@ export function render(root) {
   const list = showAll ? state.expenses : state.expenses.slice(0, 15);
 
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Budget</h1></div>
+    <div class="ph"><h1>Budget</h1>${avatar()}</div>
     <div class="card hl">
       <div class="lbl">Solde entre nous</div>
       ${Math.abs(bal) < 0.01 ? `<div class="big pos">Tout est réglé</div><div class="sub2">Personne ne doit rien à personne.</div>`

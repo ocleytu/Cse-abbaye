@@ -1,4 +1,4 @@
-import { $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
+import { avatar, $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
 
 const KIND = { rdv: "Rendez-vous", anniv: "Anniversaire", idee: "Idée de sortie", rappel: "Rappel" };
 const REMIND = [["", "Aucun"], ["60", "1 h avant"], ["1440", "1 jour avant"], ["10080", "1 semaine avant"]];
@@ -44,7 +44,7 @@ export function render(root) {
   };
   const L = lists[tab];
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Agenda</h1></div>
+    <div class="ph"><h1>Agenda</h1>${avatar()}</div>
     <div class="seg">${[["avenir", "À venir"], ["idees", "Idées de sorties"], ["passes", "Passés"]].map(([k, l]) => `<button data-t="${k}" aria-pressed="${k === tab}">${l}${k === "idees" && lists.idees.length ? `<em>${lists.idees.length}</em>` : ""}</button>`).join("")}</div>
     ${L.length ? L.map(card).join("") : `<div class="empty">${tab === "idees" ? "Notez ici les sorties qui vous font envie, sans date." : tab === "passes" ? "Vos dates passées s’afficheront ici." : "Rien de prévu. Ajoutez une date, un anniversaire ou un rappel."}</div>`}
   </div>`;

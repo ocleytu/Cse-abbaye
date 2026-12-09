@@ -1,4 +1,4 @@
-import { esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
+import { avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -55,7 +55,7 @@ export function render(root) {
   root.innerHTML = `
   <div class="page">
     <div class="ah"><div><div class="today">${esc(today)}</div><h1>Aujourd’hui</h1></div>
-      <a class="me" href="#profil" aria-label="Profil et trophées"><span class="av ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span></a></div>
+      ${avatar()}</div>
 
     <a class="feat" href="#agenda">
       <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

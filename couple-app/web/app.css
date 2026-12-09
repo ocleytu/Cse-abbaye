@@ -489,3 +489,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 2px var(--blue)}
 .acct b{display:block;font:600 19px var(--txt);letter-spacing:-.02em}.acct span{font-size:14px;color:var(--mute)}
 .av.big{width:60px;height:60px;font-size:24px}
 .feat+.banner,.feat+.promo{margin-top:16px}
+.ph{align-items:center}.ph .me{flex:none}
+.phr{display:flex;gap:10px;align-items:center}
+.icb.loc{background:var(--fill2);color:var(--blue);width:36px;height:36px}
+.icb.loc svg{width:17px;height:17px}
