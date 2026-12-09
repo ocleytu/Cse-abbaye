@@ -1,4 +1,4 @@
-import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win } from "../core.js";
+import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win, paceInfo, IDLE_PENALTY } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -53,7 +53,7 @@ export async function redeem(stage) {
 }
 
 export function render(root) {
-  const lv = levelInfo(), wk = startOfWeek();
+  const lv = levelInfo(), wk = startOfWeek(), pace = paceInfo();
   const c = questScore("c", wk), g = questScore("g", wk);
   const defi = state.quests.find((q) => q.auto && q.to_slot === state.me && q.status !== "validated");
   const mine = state.quests.filter((q) => q !== defi && q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
@@ -117,6 +117,10 @@ export function render(root) {
     ${mensi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,${GRAD.mensi})">
       <span class="pe">Mission du jour</span><span class="pt">${esc(mensi.title)}</span><span class="ps">${esc(mensi.message || "")}</span>
       <span class="get lt">Ouvrir</span></a>` : ""}
+    ${pace.started && pace.idleStreak >= 1 ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,#FF453A,#FF9F0A)">
+      <span class="pe">Attention au rythme</span><span class="pt">−${pace.idleStreak * IDLE_PENALTY} pts</span>
+      <span class="ps">${pace.idleStreak} semaine${pace.idleStreak > 1 ? "s" : ""} sans mission. Relancez-en une pour arrêter la perte.</span>
+      <span class="get lt">Créer une mission</span></a>` : ""}
 
     ${mine.length ? `<h2>Pour toi <a href="#missions">Tout voir</a></h2>${shelf(mine)}` : ""}
     ${toValidate.length ? `<h2>À valider <a href="#missions">Tout voir</a></h2>${shelf(toValidate)}` : ""}
@@ -134,7 +138,9 @@ export function render(root) {
         <div><span>Couple · niveau ${lv.L}</span><b style="color:#FF375F">${lv.cur}<small>/${lv.need} pts</small></b></div>
         <div><span>${esc(name("c"))} · semaine</span><b style="color:#30D158">${c}<small>/${WEEK_GOAL} missions</small></b></div>
         <div><span>${esc(name("g"))} · semaine</span><b style="color:#0A84FF">${g}<small>/${WEEK_GOAL} missions</small></b></div>
+        <div><span>Points de la semaine</span><b style="color:var(--gold)">${pace.weekPts}<small>/${pace.weekCap} max</small></b></div>
       </div></a>
+    <div class="sub2" style="margin-top:6px">Chaque semaine compte : jusqu’à ${pace.weekCap} pts, pas plus (on ne monte pas de niveau en une soirée). Une semaine entière sans mission, et le couple perd ${IDLE_PENALTY} pts.</div>
 
     <div class="wg">
       <a class="w" href="#agenda">

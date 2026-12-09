@@ -121,12 +121,48 @@ export function stageInfo(L = levelInfo().L) {
   const i = STAGES.findLastIndex(([l]) => L >= l);
   return { cur: STAGES[i], next: STAGES[i + 1] || null, idx: i, unlocked: STAGES.slice(1, i + 1).filter((s) => s[2]) };
 }
-export function coupleXP() {
-  const q = state.quests.filter((x) => x.status === "validated").reduce((s, x) => s + (x.xp || 0), 0);
-  const now = Date.now();
-  const dates = state.events.filter((e) => e.kind === "rdv" && e.starts_at && new Date(e.starts_at) < now).length;
-  return q + state.memories.length * 15 + dates * 20 + state.goal_contribs.length * 5;
+/* Rythme du couple : les points se gagnent par semaine, avec un plafond (on ne
+   monte pas de niveau trop vite), et le couple perd des points pour chaque semaine
+   complète passée sans la moindre avancée (« si on n'avance pas, on recule »). */
+export const WEEK_CAP = 120;     // points du couple comptés au maximum par semaine
+export const IDLE_PENALTY = 30;  // points perdus par semaine complète sans rien faire
+const WEEK_MS = 6048e5;
+const weekIndex = (t) => Math.floor(startOfWeek(new Date(t)).getTime() / WEEK_MS);
+
+// tous les gestes qui rapportent des points, datés (mission validée, souvenir, rendez-vous passé, euro mis de côté)
+function pointEvents() {
+  const ev = [], now = Date.now();
+  for (const q of state.quests) if (q.status === "validated" && (q.xp || 0) > 0) ev.push({ t: +new Date(q.validated_at || q.done_at || q.created_at), v: q.xp });
+  for (const m of state.memories) if (m.day) ev.push({ t: +parseDay(m.day), v: 15 });
+  for (const e of state.events) if (e.kind === "rdv" && e.starts_at && +new Date(e.starts_at) < now) ev.push({ t: +new Date(e.starts_at), v: 20 });
+  for (const c of state.goal_contribs) if (c.created_at) ev.push({ t: +new Date(c.created_at), v: 5 });
+  return ev.filter((e) => e.t && isFinite(e.t)).sort((a, b) => a.t - b.t);
 }
+
+export function paceInfo() {
+  const ev = pointEvents();
+  const nowW = weekIndex(Date.now());
+  const weeks = new Map();
+  for (const e of ev) { const w = weekIndex(e.t); weeks.set(w, (weeks.get(w) || 0) + e.v); }
+  let earned = 0; for (const v of weeks.values()) earned += Math.min(v, WEEK_CAP);
+  // on ne punit que l'inactivité ACTUELLE : les semaines complètes consécutives sans
+  // rien juste avant maintenant (la semaine en cours a toujours un sursis). Reprendre une
+  // mission remet le compteur à zéro — c'est une pression, pas une punition du passé.
+  let idleStreak = 0, firstW = null;
+  if (ev.length) {
+    firstW = weekIndex(ev[0].t);
+    if (!weeks.get(nowW)) for (let w = nowW - 1; w >= firstW && !weeks.get(w); w--) idleStreak++;
+  }
+  const penalty = idleStreak * IDLE_PENALTY;
+  const xp = Math.max(0, earned - penalty);
+  const weekRaw = weeks.get(nowW) || 0;
+  return {
+    xp, earned, penalty, idleStreak, started: ev.length > 0,
+    weekPts: Math.min(weekRaw, WEEK_CAP), weekRaw, weekCap: WEEK_CAP,
+    weekLeft: Math.max(0, WEEK_CAP - weekRaw), atCap: weekRaw >= WEEK_CAP,
+  };
+}
+export function coupleXP() { return paceInfo().xp; }
 export function levelInfo(xp = coupleXP()) {
   let L = 1, rest = xp;
   while (rest >= need(L)) { rest -= need(L); L++; }

@@ -1,9 +1,9 @@
-import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip, sheet, toast } from "../core.js";
+import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip, sheet, toast, paceInfo, IDLE_PENALTY } from "../core.js";
 import { pushState, enablePush, disablePush } from "../push.js";
 import { redeem } from "./home.js";
 
 export function render(root) {
-  const wk = startOfWeek(), mo = startOfMonth(), lv = levelInfo();
+  const wk = startOfWeek(), mo = startOfMonth(), lv = levelInfo(), pace = paceInfo();
   const B = badges(), got = B.filter((b) => b[2]).length;
   const total = (s) => questScore(s, new Date(0));
   const lead = (a, b) => (a > b ? "c" : b > a ? "g" : null);
@@ -15,7 +15,8 @@ export function render(root) {
     <div class="card hl">
       <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} pts au total</div></div>
       <div style="text-align:right"><div class="big">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>
-      <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div></div>
+      <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div>
+      <div class="sub2" style="margin-top:8px">Cette semaine : ${pace.weekPts}/${pace.weekCap} pts${pace.atCap ? " · plafond atteint" : ""}${pace.penalty ? ` · −${pace.penalty} pts (semaines sans mission)` : ""}</div></div>
 
     <h2>Notre parcours</h2>
     <div class="lst steps">${STAGES.map(([l, t, r]) => { const on = lv.L >= l, used = state.rewards.find((x) => x.stage === l);

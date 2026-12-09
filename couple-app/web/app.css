@@ -592,6 +592,9 @@ button.get{border:0;cursor:pointer}
 /* Comme les apps Apple : pas de rebond quand il n'y a rien à faire défiler */
 html,body{overscroll-behavior:none}
 html{height:100%}
+/* Pas de zoom (pincement, double-tap, agrandissement auto du texte) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
+body{touch-action:pan-x pan-y}
 .wrap:has(.login){padding-bottom:0}
 .sheet{overscroll-behavior:none;touch-action:none}
 .sheet form{overscroll-behavior:contain;touch-action:pan-y}
@@ -675,3 +678,16 @@ html{height:100%}
 @keyframes rise{0%{transform:translateY(0) scale(.6) rotate(-8deg);opacity:0}12%{opacity:.95}100%{transform:translateY(-440px) scale(1.1) rotate(10deg);opacity:0}}
 .promo.anniv .pt{font-size:26px}
 @media (prefers-reduced-motion:reduce){.hearts{display:none}}
+
+/* Rythme de la semaine : plafond hebdomadaire et perte si on reste sans rien faire */
+.ryt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:2px 0 14px}
+.ryt .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ryt .rh b{font-size:15px;color:var(--ink)}
+.ryt .rh span{font:600 13px var(--txt);color:var(--gold);white-space:nowrap}
+.ryt .ryb{height:6px;border-radius:999px;background:#ffffff14;overflow:hidden;margin:9px 0 7px}
+.ryt .ryb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#d9a86c);transition:width .5s ease}
+.ryt.cap .rh span{color:var(--green)}
+.ryt.cap .ryb i{background:linear-gradient(90deg,#93c39a,#30b0c7)}
+.ryt.warn .rh span{color:var(--amber)}
+.ryt.warn .ryb i{background:linear-gradient(90deg,#d9534f,#d9a86c)}
+.ryt .sub2{margin-top:2px}

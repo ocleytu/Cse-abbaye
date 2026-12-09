@@ -17,6 +17,11 @@ let current = null;
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
+/* Pas de zoom, comme une app native : on bloque le pincement de Safari et le double-tap */
+["gesturestart", "gesturechange", "gestureend"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+let lastTap = 0;
+document.addEventListener("touchend", (e) => { const n = Date.now(); if (n - lastTap < 350) e.preventDefault(); lastTap = n; }, { passive: false });
+
 /* ---------- connexion par mot de passe (un nom + un mot de passe, sans e-mail) ---------- */
 // Identifiants internes : ne servent qu'à la connexion, aucun e-mail n'est envoyé.
 const ACCOUNTS = [
@@ -81,7 +86,16 @@ async function start(session) {
   if (started) return; started = true;
   app.innerHTML = '<div class="spinner">Chargement de la partie…</div>';
   state.email = session.user.email;
-  const { data: slot } = await sb.rpc("my_slot");
+  const { data: slot, error: slotErr } = await sb.rpc("my_slot");
+  // Erreur réseau : on NE déconnecte PAS (la session reste), on propose de réessayer.
+  if (slotErr) {
+    started = false;
+    app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1 class="wordmark">Nous<i></i></h1><p>Connexion un peu lente…</p></div>
+      <button class="btn" id="retry" style="max-width:280px;margin:0 auto">Réessayer</button></div>`;
+    $("#retry").onclick = () => start(session);
+    return;
+  }
+  // Compte réellement sans accès : là seulement on se déconnecte.
   if (!slot) { await sb.auth.signOut(); started = false; return loginScreen("Ce compte n’a pas accès à Nous."); }
   state.me = slot;
   await loadAll();
@@ -95,9 +109,14 @@ async function start(session) {
   refreshPush().catch(() => {});
 }
 
+const VIEW_PREF = "nous-view";
 function route() {
   if (!state.me) return;
-  const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
+  const h = location.hash.slice(1);
+  // Pas de hash à l'ouverture : on rouvre là où l'utilisateur s'était arrêté (réglage mémorisé)
+  let v = VIEWS[h] ? h : (VIEWS[localStorage.getItem(VIEW_PREF)] ? localStorage.getItem(VIEW_PREF) : "accueil");
+  if (v === "profil" && !h) v = "accueil"; // on ne rouvre pas sur l'écran Compte
+  try { localStorage.setItem(VIEW_PREF, v); } catch {}
   const changed = v !== current; current = v;
   for (const s of $$(".view")) s.hidden = s.id !== "v-" + v;
   for (const b of $$("#nav button")) b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");

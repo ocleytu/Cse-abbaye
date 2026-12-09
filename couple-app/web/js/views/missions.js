@@ -1,4 +1,19 @@
-import { tile, avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
+import { tile, avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit, paceInfo, IDLE_PENALTY } from "../core.js";
+
+// bandeau « rythme de la semaine » : plafond hebdomadaire + perte si on reste sans rien faire
+export function paceBanner() {
+  const p = paceInfo();
+  const pct = Math.round((p.weekPts / p.weekCap) * 100);
+  const note = p.atCap
+    ? "Plafond de la semaine atteint — les points reprennent lundi. Rien ne presse, c’est voulu."
+    : p.started && p.idleStreak >= 1
+      ? `${p.idleStreak} semaine${p.idleStreak > 1 ? "s" : ""} sans mission : le couple perd ${IDLE_PENALTY} pts par semaine. Relancez-en une.`
+      : `Encore ${p.weekLeft} pts possibles cette semaine. On avance à son rythme, pas en une soirée.`;
+  return `<div class="ryt${p.atCap ? " cap" : p.idleStreak >= 1 ? " warn" : ""}">
+    <div class="rh"><b>Rythme de la semaine</b><span>${p.weekPts}/${p.weekCap} pts</span></div>
+    <div class="ryb"><i style="width:${pct}%"></i></div>
+    <div class="sub2">${note}</div></div>`;
+}
 
 const BAND = { new: "Nouvelle", accepted: "En cours", done: "À valider", validated: "Validée" };
 // idées par catégorie : [titre, message, difficulté, à deux ?]
@@ -77,6 +92,7 @@ export function render(root) {
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Missions</h1>${avatar()}</div>
     <div class="seg">${TABS.map(([k, l, f]) => { const n = k === "finies" ? 0 : counts(f); return `<button data-t="${k}" aria-pressed="${k === tab}">${l}${n ? `<em>${n}</em>` : ""}</button>`; }).join("")}</div>
+    ${paceBanner()}
     <div>${L.length ? L.map((q) => questCard(q)).join("") : `<div class="empty">${tab === "finies" ? "Aucune mission validée pour l’instant. La première est la plus belle." : "Rien sur le radar. Envoie une mission pour lancer la partie."}</div>`}</div>
   </div>`;
   fillPhotos(root);
