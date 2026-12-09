@@ -28,23 +28,50 @@ function loginScreen(msg = "") {
     e.preventDefault();
     const email = e.target.email.value.trim().toLowerCase();
     const btn = $("button", e.target); btn.disabled = true; btn.textContent = "Envoi…";
-    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin } });
+    const err = await sendCode(email);
     btn.disabled = false; btn.textContent = "Recevoir mon code";
-    if (error) { $("#lerr").textContent = /database|not allowed|autoris/i.test(error.message) ? "Cette adresse n’est pas autorisée." : /rate|seconds/i.test(error.message) ? "Trop de demandes. Réessaie dans une minute." : "Envoi impossible. Vérifie l’adresse."; return; }
+    if (err) { $("#lerr").textContent = err; return; }
     codeScreen(email);
   };
+}
+// Code en attente gardé 1 h : sur iPhone, l'app peut se recharger pendant qu'on lit l'e-mail
+const PENDING = "nous-pending";
+const pending = () => { try { const p = JSON.parse(localStorage.getItem(PENDING)); return p && Date.now() - p.t < 36e5 ? p : null; } catch { return null; } };
+async function sendCode(email) {
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin } });
+  if (error) return /database|not allowed|autoris/i.test(error.message) ? "Cette adresse n’est pas autorisée." : /rate|seconds|security/i.test(error.message) ? "Trop de demandes. Réessaie dans une minute." : "Envoi impossible. Vérifie l’adresse.";
+  localStorage.setItem(PENDING, JSON.stringify({ email, t: Date.now() }));
+  return "";
 }
 function codeScreen(email) {
   app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1 class="wordmark">Nous<i></i></h1><p>Cleyton & Garence · depuis le 11.11.2025</p></div>
     <form id="cf"><div class="lbl">Code reçu par e-mail</div>
-      <div class="sub2">Envoyé à ${esc(email)}. Tape le code ici (ou ouvre le lien de l’e-mail sur cet appareil).</div>
-      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456" style="font-size:28px;letter-spacing:6px;text-align:center">
-      <button class="btn">Entrer</button><button type="button" class="btn g" id="back">Changer d’adresse</button><div class="err" id="lerr"></div></form></div>`;
-  $("#back").onclick = () => loginScreen();
+      <div class="sub2">Envoyé à ${esc(email)}. Tape les chiffres du <b>dernier</b> e-mail reçu (vérifie aussi les spams).</div>
+      <input name="code" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="10" required placeholder="123456" style="font-size:28px;letter-spacing:6px;text-align:center">
+      <button class="btn">Entrer</button><button type="button" class="btn g" id="again">Renvoyer un code</button><button type="button" class="btn g" id="back">Changer d’adresse</button><div class="err" id="lerr"></div></form></div>`;
+  $("#back").onclick = () => { localStorage.removeItem(PENDING); loginScreen(); };
+  const again = $("#again");
+  const cool = (n) => { again.disabled = n > 0; again.textContent = n > 0 ? `Renvoyer un code (${n} s)` : "Renvoyer un code"; if (n > 0) setTimeout(() => cool(n - 1), 1000); };
+  cool(Math.max(0, 60 - Math.round((Date.now() - (pending()?.t || 0)) / 1000)));
+  again.onclick = async () => {
+    again.disabled = true;
+    const err = await sendCode(email);
+    $("#lerr").textContent = err || "Nouveau code envoyé. Utilise celui-ci, l’ancien ne marche plus.";
+    if (!err) cool(60); else again.disabled = false;
+  };
   $("#cf").onsubmit = async (e) => {
     e.preventDefault();
-    const { error } = await sb.auth.verifyOtp({ email, token: e.target.code.value.replace(/\D/g, ""), type: "email" });
-    if (error) $("#lerr").textContent = "Code invalide ou expiré.";
+    const token = e.target.code.value.replace(/\D/g, "");
+    if (token.length < 6) { $("#lerr").textContent = "Le code contient au moins 6 chiffres."; return; }
+    const btn = $("button", e.target); btn.disabled = true; btn.textContent = "Vérification…";
+    let error;
+    for (const type of ["email", "magiclink", "signup"]) {
+      ({ error } = await sb.auth.verifyOtp({ email, token, type }));
+      if (!error || /rate|seconds/i.test(error.message)) break;
+    }
+    btn.disabled = false; btn.textContent = "Entrer";
+    if (error) $("#lerr").textContent = /rate|seconds/i.test(error.message) ? "Trop d’essais. Attends une minute." : "Ce code ne marche pas. Vérifie que c’est celui du dernier e-mail, ou demande-en un nouveau.";
+    else localStorage.removeItem(PENDING);
   };
 }
 
@@ -89,5 +116,5 @@ $("#win").onclick = () => $("#win").classList.remove("on");
 
 sb.auth.onAuthStateChange((ev, session) => { if (session && !started) start(session); });
 const { data: { session } } = await sb.auth.getSession();
-if (session) start(session); else loginScreen();
+if (session) start(session); else if (pending()) codeScreen(pending().email); else loginScreen();
 addEventListener("offline", () => toast("Hors connexion : les changements ne seront pas enregistrés"));
