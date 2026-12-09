@@ -10,13 +10,32 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const NAMES = { c: "Cleyton", g: "Garence" };
-export const IL = { c: "Il va apprécier", g: "Elle va apprécier" };
+export const IL = { c: "Ma vie va apprécier", g: "Ma vie va apprécier" };
+export const APP = "Ma Vie";
+export const START = "2025-11-11"; // premier jour du couple
+export function dayCount(d = new Date()) {
+  const a = new Date(2025, 10, 11), b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((b - a) / 864e5) + 1;
+}
+export const ABBEY = { lat: 48.6797, lng: 1.9518, name: "Abbaye des Vaux de Cernay" };
+
+/* catégories de missions */
+const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+export const CATS = {
+  libre: { l: "Libre", i: ic("M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z") },
+  resto: { l: "Resto", i: ic("M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 7h3") },
+  salle: { l: "Salle", i: ic("M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12") },
+  cine: { l: "Ciné", i: ic("M4 8h16v11H4zM4 8l3-4M10 8l3-4M16 8l3-4") },
+  abbaye: { l: "Abbaye", i: ic("M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5") },
+  apero: { l: "Apéro", i: ic("M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M9 21h6M10 6h4") },
+  mensi: { l: "Mensiversaire", i: ic("M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z") },
+};
 export const other = (s) => (s === "c" ? "g" : "c");
 export const ini = (s) => (s === "c" ? "C" : "G");
 export const name = (s) => state.members[s]?.name || NAMES[s];
 
 export const ICON = {
-  heart: '<svg viewBox="0 0 24 24" fill="#e46a8c"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="#a9b46c"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>',
@@ -76,7 +95,7 @@ export function notify(title, body, url = "/", tag) {
 /* ---------- progression ---------- */
 export const DIFF = [["Facile", 10], ["Moyenne", 25], ["Difficile", 50], ["Légendaire", 100]];
 const need = (L) => 200 + 50 * (L - 1);
-export const TITLES = [[1, "Nouveaux complices"], [3, "Duo en rodage"], [5, "Duo de choc"], [8, "Les inséparables"], [12, "Légendes de Paris"], [16, "Couple mythique"]];
+export const TITLES = [[1, "Nouveaux complices"], [3, "Complices de Paris"], [5, "Âmes sœurs"], [8, "Les inséparables"], [12, "Légendes de Paris"], [16, "Couple mythique"]];
 export function coupleXP() {
   const q = state.quests.filter((x) => x.status === "validated").reduce((s, x) => s + (x.xp || 0), 0);
   const now = Date.now();
@@ -104,26 +123,29 @@ export const goalSaved = (id) => state.goal_contribs.filter((c) => c.goal_id ===
 
 export function badges() {
   const V = state.quests.filter((q) => q.status === "validated");
-  const m0 = startOfMonth();
-  const datesMonth = state.events.filter((e) => e.kind === "rdv" && e.starts_at && new Date(e.starts_at) >= m0 && new Date(e.starts_at) <= new Date()).length;
+  const cat = (c) => V.filter((q) => q.category === c);
+  const restos = state.memories.filter((m) => m.kind === "resto" && m.rating).length;
   const reached = state.goals.some((g) => goalSaved(g.id) >= Number(g.target));
   const coffee = V.filter((q) => /caf[ée]|latte|cappu|expresso|espresso/i.test(q.title)).length;
+  const champagne = cat("apero").some((q) => /champ|bulles/i.test(q.title + " " + (q.message || "")));
+  const laughs = state.quests.filter((q) => /fou rire|mdr|ptdr|😂|🤣|haha/i.test(q.title + " " + (q.message || ""))).length;
+  // [titre, description, débloqué, dessin, secret]
   return [
     ["Premier pas", "Une mission validée", V.length >= 1, "M24 8l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z"],
-    ["Livreur de café", "3 missions café validées", coffee >= 3, "M12 18h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 21h3a4 4 0 0 1 0 8h-3M17 10c0 2 2 2 2 4M23 10c0 2 2 2 2 4"],
-    ["Chasseurs de missions", "25 missions validées", V.length >= 25, "M10 38l14-28 14 28zM24 22v7M24 33v1"],
-    ["Légendaire", "Une mission légendaire", V.some((q) => q.difficulty === 3), "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
-    ["Inséparables", "5 missions du couple", V.filter((q) => q.to_slot === "both").length >= 5, "M17 34s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12zM31 34s-9-5.5-9-12"],
-    ["10 dates ce mois-ci", "10 rendez-vous ce mois", datesMonth >= 10, "M9 12h30v26H9zM9 19h30M16 8v7M32 8v7M17 28l5 4 9-9"],
+    ["Critique gastronomique", "10 restos notés", restos >= 10, "M17 8v14M14 8v8a3 3 0 0 0 6 0V8M17 22v18M32 40V8c-4 2-6 8-6 14h6"],
+    ["Duo de choc", "10 séances de salle", cat("salle").length >= 10, "M8 20v8M13 15v18M35 15v18M40 20v8M13 24h22"],
+    ["Cinéphiles", "20 films ensemble", cat("cine").length >= 20, "M9 16h30v22H9zM9 16l6-8M19 16l6-8M29 16l6-8"],
+    ["Bulles d’or", "Une soirée champagne", champagne, "M18 6h12l-2 14a4 4 0 0 1-8 0zM24 24v14M19 40h10M21 11h1M26 14h1M23 17h1"],
+    ["Collègues & amoureux", "5 missions à l’Abbaye", cat("abbaye").length >= 5, "M10 40V22l14-12 14 12v18M24 10V5M21.5 7h5M20 40v-9h8v9"],
+    ["Fou rire", "Badge secret", laughs >= 3, "M16 20h2M30 20h2M15 28c4 6 14 6 18 0M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36z", true],
+    ["Livreur de café", "3 missions café", coffee >= 3, "M12 18h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 21h3a4 4 0 0 1 0 8h-3M17 10c0 2 2 2 2 4M23 10c0 2 2 2 2 4"],
+    ["Mensiversaires", "6 mensiversaires fêtés", cat("mensi").length >= 6, "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
     ["Explorateurs", "10 souvenirs sur la carte", state.memories.length >= 10, "M24 6a10 10 0 0 0-10 10c0 8 10 22 10 22s10-14 10-22A10 10 0 0 0 24 6zM24 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"],
-    ["Globe-trotteurs", "3 voyages", state.memories.filter((m) => m.kind === "voyage").length >= 3, "M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM8 24h32M24 8c-6 6-6 26 0 32M24 8c6 6 6 26 0 32"],
-    ["Économes", "Un gros coup financé", reached, "M10 30h28v8H10zM14 30V20h20v10M24 20v-8M19 14h10"],
-    ["Comptes clairs", "Solde à zéro, 10 dépenses", state.expenses.length >= 10 && Math.abs(balance()) < 1, "M24 8v32M16 16h12a4 4 0 0 1 0 8h-8a4 4 0 0 0 0 8h12"],
-    ["Mémoire d’éléphant", "5 anniversaires notés", state.events.filter((e) => e.kind === "anniv").length >= 5, "M12 22h24v16H12zM10 16h28v6H10zM24 16v22M24 16c-4-6-10-6-8-1M24 16c4-6 10-6 8-1"],
+    ["Économes", "Un projet financé", reached, "M10 30h28v8H10zM14 30V20h20v10M24 20v-8M19 14h10"],
     ["Niveau 10", "Le couple atteint le niveau 10", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
   ];
 }
-export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#2a2236" : "#18152a"}" stroke="${on ? "#d8b27a" : "#2a2540"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#d8b27a" : "#6d6787"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#1d2b4a" : "#121c31"}" stroke="${on ? "#dcc38e" : "#22314f"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#dcc38e" : "#63708b"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 
 /* ---------- photos ---------- */
 const urlCache = new Map();
@@ -188,13 +210,15 @@ export function win(title, sub, xp) {
   const before = levelInfo().L;
   $("#winT").textContent = title;
   $("#winS").textContent = sub; $("#winX").textContent = "0";
+  const bub = $("#win .bubbles");
+  if (bub && !bub.children.length) bub.innerHTML = Array.from({ length: 22 }, () => { const z = 4 + Math.random() * 9; return `<i style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;--d:${(1.6 + Math.random() * 1.6).toFixed(2)}s;--w:${(Math.random() * 1.2).toFixed(2)}s;--x:${(Math.random() * 40 - 20).toFixed(0)}px"></i>`; }).join("");
   $("#win").classList.add("on"); blip("win");
   if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let n = 0; const step = () => { n = Math.min(xp, n + Math.ceil(xp / 18)); $("#winX").textContent = n; if (n < xp) setTimeout(step, reduce ? 0 : 40); };
   setTimeout(step, reduce ? 0 : 350);
   clearTimeout(win.t);
-  win.t = setTimeout(() => { $("#win").classList.remove("on"); }, 2400);
+  win.t = setTimeout(() => { $("#win").classList.remove("on"); }, 2800);
   return before;
 }
 export function checkLevelUp(before) {

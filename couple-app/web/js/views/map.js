@@ -1,6 +1,9 @@
-import { $, esc, state, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
+import { $, esc, state, ABBEY, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
 
-const KIND = { date: "Date", voyage: "Voyage", moment: "Moment" };
+const KIND = { date: "Date", voyage: "Voyage", moment: "Moment", resto: "Resto" };
+const COL = { date: "#a9b46c", voyage: "#8fa6c8", moment: "#d9a86c", resto: "#dcc38e" };
+import { stars } from "./missions.js";
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>';
 let map = null, layer = null, picking = false, tmp = null, fitted = false;
 
 const icon = (k) => window.L.divIcon({ className: "", html: `<div class="pin ${k}"><i></i></div>`, iconSize: [30, 30], iconAnchor: [15, 30] });
@@ -9,9 +12,10 @@ export function render(root) {
   if (!$("#lmap", root)) {
     root.innerHTML = `<div class="page">
       <div class="ph"><h1>Carte</h1><button class="btn g" id="locate" style="flex:none;min-height:40px">Autour de moi</button></div>
-      <div class="sub2" style="margin-bottom:10px">Nos dates, nos voyages, nos moments.</div>
+      <div class="sub2" style="margin-bottom:10px">Paris et l’Abbaye : nos dates, nos restos, nos moments.</div>
+      <div class="mapbtns"><button class="btn g" id="goParis">Paris</button><button class="btn g" id="goAbbey">L’Abbaye</button><button class="btn g" id="goAll">Tout voir</button></div>
       <div class="mapbox"><div id="lmap" role="application" aria-label="Carte des souvenirs"></div><div class="maphint" id="hint">Touchez la carte pour placer le souvenir</div></div>
-      <div class="legend"><span><i style="background:#e46a8c"></i>Date</span><span><i style="background:#7cc4b2"></i>Voyage</span><span><i style="background:#e59a62"></i>Moment</span></div>
+      <div class="legend">${Object.entries(KIND).map(([k, l]) => `<span><i style="background:${COL[k]}"></i>${l}${k === "resto" ? "s testés" : ""}</span>`).join("")}<span><i style="background:#121c31;border:1.5px solid #dcc38e"></i>Abbaye</span></div>
       <h2>Souvenirs <span class="lbl" id="mcount"></span></h2><div id="mlist"></div></div>`;
     initMap(root);
   }
@@ -19,8 +23,8 @@ export function render(root) {
   $("#mcount", root).textContent = state.memories.length ? `${state.memories.length} sur la carte` : "";
   $("#mlist", root).innerHTML = state.memories.length ? state.memories.map((m) => `<button class="mem" data-id="${m.id}">
       <span class="ph2" ${m.photo_path ? `data-photo="${esc(m.photo_path)}"` : ""}></span>
-      <span><span class="lbl" style="color:${{ date: "#e46a8c", voyage: "#7cc4b2", moment: "#e59a62" }[m.kind]}">${KIND[m.kind]} · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
-      <span class="qt" style="display:block">${esc(m.title)}</span>${m.note ? `<span class="sub2" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.note)}</span>` : ""}</span></button>`).join("")
+      <span><span class="lbl" style="color:${COL[m.kind]}">${KIND[m.kind]} · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
+      <span class="qt" style="display:block">${esc(m.title)}</span>${m.rating ? `<span class="sub2" style="display:block">${stars(m.rating)}${m.dish ? " · " + esc(m.dish) : ""}</span>` : ""}${m.note && !m.rating ? `<span class="sub2" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.note)}</span>` : ""}</span></button>`).join("")
     : `<div class="empty">Votre carte est vide. Ajoutez votre premier souvenir avec le bouton en bas.</div>`;
   fillPhotos($("#mlist", root));
   setTimeout(() => map && map.invalidateSize(), 50);
@@ -36,6 +40,11 @@ function initMap(root) {
   }).addTo(map);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   layer = L.layerGroup().addTo(map);
+  L.marker([ABBEY.lat, ABBEY.lng], { icon: L.divIcon({ className: "", html: '<div class="abbey"><svg viewBox="0 0 24 24" fill="none" stroke="#dcc38e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5"/></svg></div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 500 })
+    .bindTooltip("Abbaye des Vaux de Cernay · notre travail", { direction: "top", offset: [0, -16] }).addTo(map);
+  $("#goParis", root).onclick = () => map.setView([48.8566, 2.3522], 12);
+  $("#goAbbey", root).onclick = () => map.setView([ABBEY.lat, ABBEY.lng], 14);
+  $("#goAll", root).onclick = () => map.fitBounds(L.latLngBounds([[48.8566, 2.3522], [ABBEY.lat, ABBEY.lng], ...state.memories.map((m) => [m.lat, m.lng])]).pad(0.15));
   map.on("click", (e) => { if (picking) { setPicking(false); newMemory(e.latlng); } });
   $("#locate", root).onclick = () => {
     if (!navigator.geolocation) return toast("Localisation indisponible");
@@ -91,6 +100,7 @@ export function addMemory() {
 }
 
 function newMemory(ll, title = "") {
+  let rating = 0;
   if (map) { tmp && tmp.remove(); tmp = window.L.marker([ll.lat, ll.lng], { icon: icon("new") }).addTo(map); }
   let file = null;
   sheet(`
@@ -100,6 +110,8 @@ function newMemory(ll, title = "") {
     <div class="two"><label><span class="lbl">Date</span><input name="day" type="date" value="${today()}"></label>
       <label class="btn g" style="display:grid;place-items:center;align-self:end;min-height:46px" id="phl">Ajouter une photo<input type="file" name="photo" accept="image/*" hidden></label></div>
     <img id="prev" class="photo" hidden alt="">
+    <div id="restoF" hidden><div class="lbl" style="margin-bottom:6px">Note sur 5</div><div class="rate">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-r="${i}" aria-label="${i} sur 5">${STAR}</button>`).join("")}</div>
+      <label style="margin-top:10px"><span class="lbl">Le plat</span><input name="dish" maxlength="80" placeholder="Le plat qu’on a adoré"></label></div>
     <label><span class="lbl">Note</span><textarea name="note" maxlength="500" placeholder="Ce qu’on veut se rappeler"></textarea></label>
     <div class="err" id="ferr"></div>
     <div class="acts"><button type="button" class="btn g" data-close>Annuler</button><button type="submit" class="btn">Épingler</button></div>`,
@@ -108,7 +120,9 @@ function newMemory(ll, title = "") {
     if (!t) { $("#ferr", f).textContent = "Donne un titre au souvenir."; return false; }
     let photo_path = null;
     if (file) { toast("Envoi de la photo…"); photo_path = await uploadPhoto(file); }
-    await db(sb.from("memories").insert({ title: t, kind: chipVal(f, "kind"), day: f.day.value || today(), note: f.note.value.trim() || null, lat: ll.lat, lng: ll.lng, photo_path }));
+    const kind = chipVal(f, "kind");
+    if (kind === "resto" && !rating) { $("#ferr", f).textContent = "Donne une note au resto."; return false; }
+    await db(sb.from("memories").insert({ title: t, kind, day: f.day.value || today(), note: f.note.value.trim() || null, lat: ll.lat, lng: ll.lng, photo_path, rating: kind === "resto" ? rating : null, dish: kind === "resto" ? f.dish.value.trim() || null : null }));
     tmp && tmp.remove(); tmp = null;
     notify(`${name(state.me)} a épinglé un souvenir`, t, "/#carte");
     blip(); toast("Souvenir épinglé · +15 pts"); location.hash = "carte"; emit();
@@ -116,6 +130,8 @@ function newMemory(ll, title = "") {
   (f) => {
     f.photo.onchange = () => { file = f.photo.files[0] || null; const p = $("#prev", f); if (file) { p.src = URL.createObjectURL(file); p.hidden = false; $("#phl", f).firstChild.textContent = "Changer la photo"; } };
     $("[data-close]", f).addEventListener("click", () => { tmp && tmp.remove(); tmp = null; });
+    f.addEventListener("chipchange", () => ($("#restoF", f).hidden = chipVal(f, "kind") !== "resto"));
+    $(".rate", f).onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; rating = +b.dataset.r; for (const x of f.querySelectorAll(".rate button")) x.setAttribute("aria-pressed", +x.dataset.r <= rating); };
   });
 }
 
@@ -124,7 +140,8 @@ function openMemory(m) {
     <div class="lbl">${KIND[m.kind]} · ${fmtDay(m.day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</div>
     <div class="ttl">${esc(m.title)}</div>
     ${m.photo_path ? `<img class="photo" data-photo="${esc(m.photo_path)}" alt="${esc(m.title)}">` : ""}
-    ${m.note ? `<p class="msg">${esc(m.note)}</p>` : ""}
+    ${m.rating ? `<p class="msg" style="margin:0">${stars(m.rating)}${m.dish ? " · " + esc(m.dish) : ""}</p>` : ""}
+    ${m.note ? `<p class="msg" style="margin:0">${esc(m.note)}</p>` : ""}
     <div class="sub2">Épinglé par ${esc(name(m.created_by))}</div>
     <div class="acts"><button type="button" class="btn g" id="mdel">Supprimer</button><button type="button" class="btn" data-close>Fermer</button></div>`,
   () => true,

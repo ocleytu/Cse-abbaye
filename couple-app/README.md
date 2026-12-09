@@ -1,4 +1,4 @@
-# Duo — app privée du couple (PWA)
+# Ma Vie — app privée du couple (PWA)
 
 App iPhone (ajoutée à l'écran d'accueil) pour Cleyton et Garence : quêtes, carte des souvenirs,
 budget, agenda, XP du couple et trophées. Style « monde ouvert », Paris au crépuscule.
@@ -28,3 +28,9 @@ budget, agenda, XP du couple et trophées. Style « monde ouvert », Paris au cr
 ## Déployer une nouvelle version
 Depuis `web/` : `netlify deploy --prod --dir . --site 4529aaa7-08aa-46fa-b135-e7e8ca4fa5f7`.
 Pensez à changer `VERSION` dans `sw.js` quand vous modifiez la liste des fichiers.
+
+## Ma Vie (personnalisation)
+- Compteur « Jour X ensemble » depuis le 11/11/2025 ; chaque 11 du mois, mission « Mensiversaire » créée automatiquement + notification.
+- Catégories : Resto (lieu, plat, note /5 → épinglé sur la carte), Salle, Ciné, Abbaye, Apéro, Libre.
+- Carte : Paris + Abbaye des Vaux de Cernay, restos testés.
+- Badges : Critique gastronomique, Duo de choc, Cinéphiles, Bulles d’or, Collègues & amoureux, Fou rire (secret).

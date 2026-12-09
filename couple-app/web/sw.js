@@ -1,5 +1,5 @@
 // Service worker : app hors ligne (coquille) + notifications push
-const VERSION = "duo-v2";
+const VERSION = "mavie-v3";
 const SHELL = ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/js/app.js", "/js/core.js", "/js/config.js", "/js/scene.js", "/js/push.js",
   "/js/views/home.js", "/js/views/missions.js", "/js/views/map.js", "/js/views/budget.js", "/js/views/agenda.js", "/js/views/profile.js",
   "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
@@ -21,8 +21,8 @@ self.addEventListener("fetch", (e) => {
 
 self.addEventListener("push", (e) => {
   let d = {};
-  try { d = e.data.json(); } catch { d = { title: "Duo", body: e.data?.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Duo", {
+  try { d = e.data.json(); } catch { d = { title: "Ma Vie", body: e.data?.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Ma Vie", {
     body: d.body || "", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: d.tag, data: { url: d.url || "/" },
   }));
 });

@@ -24,11 +24,11 @@ export function render(root) {
     <div class="sub2" style="margin-top:6px">Missions validées. Les missions du couple comptent pour les deux.</div>
 
     <h2>Trophées</h2>
-    <div class="badges">${B.map(([t, d, on, p]) => `<div class="badge ${on ? "on" : "off"}">${badgeSvg(p, on)}<b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div>
+    <div class="badges">${B.map(([t, d, on, p, secret]) => secret && !on ? `<div class="badge off secret">${badgeSvg("M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V28M24 33v1", false)}<b>? ? ?</b>Badge secret</div>` : `<div class="badge ${on ? "on" : "off"}">${badgeSvg(p, on)}<b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div>
 
     <h2>Réglages</h2>
     <div class="card">
-      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Duo." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
+      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Ma Vie." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
         <button class="sw" id="push" aria-pressed="${ps === "on"}" aria-label="Notifications" ${ps === "unsupported" || ps === "denied" ? "disabled" : ""}></button></div>
       <div class="tog"><div><b>Sons</b><div class="sub2">Petits bruitages des animations</div></div><button class="sw" id="snd" aria-pressed="${sound.on}" aria-label="Sons"></button></div>
       <div class="tog"><div><b>Connecté</b><div class="sub2">${esc(state.email)}</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>

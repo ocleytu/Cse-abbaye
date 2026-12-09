@@ -66,7 +66,11 @@ Deno.serve(async (req) => {
           body, url: "/#agenda", tag: "evt-" + e.id,
         });
       }
-      return json({ reminders: due?.length ?? 0, sent });
+      const { data: mensi } = await admin.rpc("ensure_mensiversaire");
+      for (const q of mensi ?? []) {
+        sent += await sendTo(["c", "g"], { title: q.title, body: "Joyeux mensiversaire, ma vie. Votre mission du jour vous attend.", url: "/#missions", tag: "mensi-" + q.id });
+      }
+      return json({ reminders: due?.length ?? 0, mensiversaire: mensi?.length ?? 0, sent });
     }
 
     const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");

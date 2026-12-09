@@ -1,22 +1,25 @@
-import { $, $$, esc, state, name, other, ini, IL, ICON, DIFF, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
+import { $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
 
 const BAND = { new: "Nouvelle", accepted: "En cours", done: "À valider", validated: "Validée" };
-const IDEAS = [
-  ["Rapporte-moi un café", "Comme je l’aime, sans que j’aie à le demander deux fois", 0],
-  ["Récupère mon colis", "Il m’attend au point relais", 0],
-  ["Dîner sans téléphone", "Les deux téléphones dans le tiroir, tout le repas", 1, true],
-  ["Coucher de soleil sur les quais", "30 minutes de marche, main dans la main", 1, true],
-  ["Playlist pour nous deux", "10 morceaux qui nous ressemblent", 1],
-  ["Lettre à la main", "Au moins une demi-page, rien de copié", 2],
-  ["Cuisine-moi un plat jamais tenté", "Entrée, plat ou dessert, à toi de voir", 2],
-  ["Massage de 10 minutes", "Les épaules, chronométré, sans se presser", 1],
-  ["Un musée qu’on n’a jamais fait", "On choisit au hasard dans la liste", 2, true],
-  ["Petit-déjeuner au lit", "Simple, mais avec amour", 1],
-  ["Vaisselle surprise", "Toute la vaisselle du jour, sans qu’on te le demande", 0],
-  ["Pique-nique au parc", "Chacun apporte une surprise", 1, true],
-  ["Organise un week-end", "Destination secrète, budget raisonnable", 3],
-  ["Une question jamais posée", "Pose-moi une question profonde, et écoute vraiment", 0, true],
-];
+// idées par catégorie : [titre, message, difficulté, à deux ?]
+const IDEAS = {
+  libre: [["Rapporte-moi un café", "Comme je l’aime, sans que j’aie à le demander deux fois", 0], ["Lettre à la main", "Au moins une demi-page, rien de copié", 2],
+    ["Coucher de soleil sur les quais", "30 minutes de marche, main dans la main", 1, true], ["Petit-déjeuner au lit", "Simple, mais avec amour", 1],
+    ["Organise un week-end", "Destination secrète, budget raisonnable", 3], ["Une question jamais posée", "Pose-moi une question profonde, et écoute vraiment", 0, true]],
+  resto: [["Un resto qu’on n’a jamais testé", "Tu choisis, je note. Entrée, plat, dessert.", 2, true], ["Le meilleur brunch du quartier", "On compare et on note sur 5", 1, true],
+    ["Une table étoilée (ou presque)", "Pour une grande occasion", 3, true], ["Cuisine du monde", "Un pays qu’on n’a jamais goûté", 1, true], ["Trouve-moi une pépite", "Un petit bistrot que personne ne connaît", 2]],
+  salle: [["Séance jambes ensemble", "Pas d’excuse, on y va tous les deux", 1, true], ["Cardio du dimanche", "45 minutes, puis on s’étire", 1, true],
+    ["Nouveau cours collectif", "On teste un cours qu’on n’a jamais fait", 2, true], ["Record perso", "Bats ton record, je t’encourage", 2]],
+  cine: [["Soirée film à la maison", "Plaid, pop-corn, téléphones rangés", 0, true], ["Séance au cinéma", "Tu choisis le film, je choisis la place", 1, true],
+    ["Marathon d’une saga", "Tous les épisodes, un dimanche", 2, true], ["Un classique que je n’ai jamais vu", "Fais-moi découvrir ton film culte", 1]],
+  abbaye: [["Pause café surprise", "Un café posé sur mon bureau à 10 h", 0], ["Mot caché", "Cache un petit mot que je trouverai dans la journée", 1],
+    ["Déjeuner dans le parc de l’Abbaye", "Midi, au bord de l’étang", 1, true], ["Clin d’œil en réunion", "Discret, mais je dois le voir", 0], ["Balade de fin de journée", "Le tour de l’Abbaye avant de rentrer", 1, true]],
+  apero: [["Soirée champagne", "Une bouteille, deux coupes, et nous", 1, true], ["Gin tonic maison", "Tu me prépares ta meilleure recette", 1],
+    ["Apéro sur un toit de Paris", "Avec vue sur les toits en zinc", 2, true], ["Dégustation à l’aveugle", "Trois gins, je devine lequel est lequel", 2, true]],
+};
+const CAT_ORDER = ["resto", "salle", "cine", "abbaye", "apero", "libre"];
+const star = (on) => `<svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>`;
+export const stars = (n) => `<span class="stars" aria-label="${n} sur 5">${[1, 2, 3, 4, 5].map((i) => star(i <= n)).join("")}</span>`;
 let tab = "moi";
 const TABS = [
   ["moi", "Pour moi", (q) => (q.to_slot === state.me) && q.status !== "validated"],
@@ -45,10 +48,13 @@ export function questCard(q, compact = false) {
     else if (q.status === "accepted" && isSender) a = `<div class="lbl" style="padding:6px 0">Acceptée par ${esc(name(q.to_slot))} · en cours</div>`;
   }
   const band = both && q.status === "new" ? "À deux" : BAND[q.status];
-  return `<article class="q" data-st="${q.status}">
+  const c = CATS[q.category] || CATS.libre;
+  return `<article class="q" data-st="${q.status}" data-cat="${esc(q.category)}">
+  ${q.category && q.category !== "libre" ? `<div class="cat ${esc(q.category)}">${c.i}${c.l}</div>` : ""}
   <div class="qh"><span class="av ${q.from_slot === "g" ? "g" : ""}">${ini(q.from_slot)}</span><div class="qt">${esc(q.title)}</div><span class="band">${band}</span></div>
-  <div class="like">${ICON.heart}<b>${both ? "Bon pour le couple" : IL[q.from_slot]}</b></div>
+  <div class="like">+${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div>
   ${q.message && !compact ? `<p class="msg">${esc(q.message)}</p>` : ""}
+  ${q.rating ? `<p class="msg">${stars(q.rating)}${q.dish ? ` · ${esc(q.dish)}` : ""}</p>` : ""}
   ${q.proof_path && !compact ? `<img class="photo" style="margin-top:10px;max-height:240px" data-photo="${esc(q.proof_path)}" alt="Preuve photo">` : ""}
   <div class="foot"><span>${q.place ? ICON.pin + esc(q.place) : ICON.clock + esc(dueLabel(q))}</span>${q.place && q.due ? `<span>${ICON.clock}${esc(dueLabel(q))}</span>` : ""}<span class="xpb">${q.xp} pts</span></div>
   ${a ? `<div class="acts">${a}</div>` : ""}</article>`;
@@ -98,6 +104,7 @@ async function act(b) {
     toast("Mission annulée");
   }
   if (A === "done") {
+    if (q.category === "resto" && !q.rating) return restoSheet(q, () => act(b));
     if (q.to_slot === "both") {
       const before = win("Mission accomplie", q.title, q.xp);
       await db(sb.from("quests").update({ status: "validated", done_by: me, done_at: now, validated_at: now }).eq("id", q.id));
@@ -123,17 +130,18 @@ async function act(b) {
 }
 
 export function newQuest(preset = {}) {
-  let idea = Math.floor(Math.random() * IDEAS.length);
+  let cat = preset.cat || "resto", idea = 0;
   const o = other(state.me);
   const f = sheet(`
     <div class="ttl">Nouvelle mission</div>
     <div class="chips">${chip("to", o, "Pour " + name(o), !preset.both)}${chip("to", "both", "À faire ensemble", preset.both)}</div>
+    <div><div class="lbl" style="margin-bottom:6px">Catégorie</div><div class="chips">${CAT_ORDER.map((k) => chip("cat", k, CATS[k].l, k === cat)).join("")}</div></div>
     <div class="card" style="padding:10px 12px"><div class="row"><div><div class="lbl">Idée au hasard</div><div class="qt" id="idea" style="font-size:18px"></div></div>
       <button type="button" class="btn g" id="ideaNext" style="min-height:40px">Autre</button></div>
       <button type="button" class="btn" id="ideaUse" style="min-height:40px;margin-top:8px;width:100%">Utiliser cette idée</button></div>
     <label><span class="lbl">Titre</span><input name="title" required maxlength="80" placeholder="Rapporte-moi un iced latte"></label>
     <label><span class="lbl">Message</span><textarea name="message" maxlength="400" placeholder="Je suis trop fatigué(e), s’il te plaît"></textarea></label>
-    <div class="two"><label><span class="lbl">Lieu (optionnel)</span><input name="place" maxlength="60" placeholder="Rue Oberkampf"></label>
+    <div class="two"><label><span class="lbl" id="placeL">Lieu (optionnel)</span><input name="place" maxlength="60" placeholder="Rue Oberkampf"></label>
       <label><span class="lbl">Échéance</span><input name="due" type="date" min="${today()}"></label></div>
     <div><div class="lbl" style="margin-bottom:6px">Difficulté</div><div class="chips">${DIFF.map(([l, x], i) => chip("diff", i, `${l} · ${x} pts`, i === 1)).join("")}</div></div>
     <div class="err" id="ferr"></div>
@@ -142,20 +150,69 @@ export function newQuest(preset = {}) {
     const title = f.title.value.trim();
     if (!title) { $("#ferr", f).textContent = "Donne un titre à la mission."; return false; }
     const to = chipVal(f, "to"), d = Number(chipVal(f, "diff"));
-    const row = { to_slot: to, from_slot: state.me, title, message: f.message.value.trim() || null, place: f.place.value.trim() || null, due: f.due.value || null, difficulty: d, xp: DIFF[d][1] };
+    const row = { category: chipVal(f, "cat"), to_slot: to, from_slot: state.me, title, message: f.message.value.trim() || null, place: f.place.value.trim() || null, due: f.due.value || null, difficulty: d, xp: DIFF[d][1] };
     await db(sb.from("quests").insert(row));
     notify(to === "both" ? `${name(state.me)} propose une mission à deux` : `Nouvelle mission de ${name(state.me)}`, title, "/#missions");
     blip(); toast(to === "both" ? "Mission du couple créée" : `Mission envoyée à ${name(o)}`);
     tab = to === "both" ? "ensemble" : "envoyees";
     location.hash = "missions"; emit();
   });
-  const show = () => ($("#idea", f).textContent = IDEAS[idea][0]);
-  show();
-  $("#ideaNext", f).onclick = () => { idea = (idea + 1 + Math.floor(Math.random() * (IDEAS.length - 1))) % IDEAS.length; show(); };
+  const list = () => IDEAS[cat];
+  const show = () => ($("#idea", f).textContent = list()[idea % list().length][0]);
+  const syncCat = () => {
+    const c = chipVal(f, "cat");
+    if (c !== cat) { cat = c; idea = Math.floor(Math.random() * list().length); }
+    $("#placeL", f).textContent = cat === "resto" ? "Restaurant" : cat === "abbaye" ? "Où à l’Abbaye ?" : "Lieu (optionnel)";
+    f.place.placeholder = cat === "resto" ? "Nom du restaurant" : cat === "abbaye" ? "Cafétéria, jardin…" : "Rue Oberkampf";
+    show();
+  };
+  f.addEventListener("chipchange", syncCat);
+  idea = Math.floor(Math.random() * list().length); syncCat();
+  $("#ideaNext", f).onclick = () => { idea = (idea + 1 + Math.floor(Math.random() * (list().length - 1))) % list().length; show(); };
   $("#ideaUse", f).onclick = () => {
-    const [t, m, d, both] = IDEAS[idea];
+    const [t, m, d, both] = list()[idea % list().length];
     f.title.value = t; f.message.value = m;
+    if (cat === "abbaye" && !f.place.value) f.place.value = "Abbaye des Vaux de Cernay";
     for (const c of $$('[data-chip="diff"]', f)) c.setAttribute("aria-pressed", c.dataset.v == d);
     for (const c of $$('[data-chip="to"]', f)) c.setAttribute("aria-pressed", both ? c.dataset.v === "both" : c.dataset.v !== "both");
   };
+}
+
+// Resto accompli : plat, note sur 5, et repère sur la carte des souvenirs
+function restoSheet(q, then) {
+  let rating = 0, ll = null;
+  sheet(`
+    <div class="lbl">Resto testé</div><div class="ttl">${esc(q.place || q.title)}</div>
+    <div><div class="lbl" style="margin-bottom:6px">Ta note</div><div class="rate">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-r="${i}" aria-label="${i} sur 5">${star(true)}</button>`).join("")}</div></div>
+    <label><span class="lbl">Le plat</span><input name="dish" maxlength="80" placeholder="Tartare de bœuf, frites maison"></label>
+    <div><div class="lbl" style="margin-bottom:6px">Sur la carte</div>
+      <div class="search"><input id="q" value="${esc(q.place || "")}" placeholder="Nom ou adresse du resto" enterkeyhint="search"><button type="button" class="btn g" id="go">Chercher</button></div>
+      <div class="results" id="res" style="margin-top:6px"></div>
+      <button type="button" class="btn g" id="here" style="margin-top:6px;width:100%">J’y suis en ce moment</button></div>
+    <div class="err" id="ferr"></div>
+    <div class="acts"><button type="button" class="btn g" data-close>Plus tard</button><button type="submit" class="btn">Noter et accomplir</button></div>`,
+  async (f) => {
+    if (!rating) { $("#ferr", f).textContent = "Donne une note sur 5."; return false; }
+    const dish = f.dish.value.trim() || null;
+    await db(sb.from("quests").update({ rating, dish }).eq("id", q.id));
+    if (ll) await db(sb.from("memories").insert({ title: q.place || q.title, kind: "resto", lat: ll.lat, lng: ll.lng, rating, dish, quest_id: q.id, note: q.message || null }));
+    Object.assign(q, { rating, dish });
+    setTimeout(then, 50);
+  },
+  (f) => {
+    $(".rate", f).onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; rating = +b.dataset.r; for (const x of $$(".rate button", f)) x.setAttribute("aria-pressed", +x.dataset.r <= rating); };
+    const pick = (p, label) => { ll = p; $("#res", f).innerHTML = `<div class="sub2">Épinglé : ${esc(label)}</div>`; };
+    $("#here", f).onclick = () => navigator.geolocation?.getCurrentPosition((p) => pick({ lat: p.coords.latitude, lng: p.coords.longitude }, "ma position"), () => toast("Localisation refusée"), { enableHighAccuracy: true, timeout: 8000 });
+    const search = async () => {
+      const v = $("#q", f).value.trim(); if (!v) return;
+      $("#res", f).textContent = "Recherche…";
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=4&accept-language=fr&countrycodes=fr&q=${encodeURIComponent(v)}`).then((x) => x.json());
+        $("#res", f).innerHTML = r.length ? r.map((x, i) => `<button type="button" data-i="${i}">${esc(x.display_name)}</button>`).join("") : '<div class="sub2">Aucun résultat</div>';
+        $("#res", f).onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { const x = r[b.dataset.i]; pick({ lat: +x.lat, lng: +x.lon }, x.display_name.split(",").slice(0, 2).join(",")); } };
+      } catch { $("#res", f).textContent = "Recherche indisponible"; }
+    };
+    $("#go", f).onclick = search;
+    $("#q", f).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  });
 }
