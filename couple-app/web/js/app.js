@@ -1,5 +1,4 @@
 import { sb, $, $$, esc, state, loadAll, onChange, refresh, toast, closeSheet, ICON } from "./core.js";
-import { sky } from "./scene.js";
 import { refreshPush } from "./push.js";
 import * as home from "./views/home.js";
 import * as missions from "./views/missions.js";
@@ -23,7 +22,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").cat
 /* ---------- connexion par e-mail (code à 6 chiffres ou lien magique) ---------- */
 function loginScreen(msg = "") {
   $("#nav").hidden = true; $("#fab").hidden = true;
-  app.innerHTML = `<div class="login"><div class="hero">${sky()}<h1>Ma Vie<small>Paris & l’Abbaye · depuis le 11.11.2025</small></h1></div>
+  app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1>nous</h1><p>Cleyton & Garence · depuis le 11.11.2025</p></div>
     <form id="lf"><div class="lbl">Connexion</div>
       <label><span class="sub2">Ton adresse e-mail</span><input name="email" type="email" autocomplete="email" required placeholder="toi@exemple.fr"></label>
       <button class="btn">Recevoir mon code</button><div class="err" id="lerr">${esc(msg)}</div></form></div>`;
@@ -38,7 +37,7 @@ function loginScreen(msg = "") {
   };
 }
 function codeScreen(email) {
-  app.innerHTML = `<div class="login"><div class="hero">${sky()}<h1>Ma Vie<small>Paris & l’Abbaye · depuis le 11.11.2025</small></h1></div>
+  app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1>nous</h1><p>Cleyton & Garence · depuis le 11.11.2025</p></div>
     <form id="cf"><div class="lbl">Code reçu par e-mail</div>
       <div class="sub2">Envoyé à ${esc(email)}. Tape le code ici (ou ouvre le lien de l’e-mail sur cet appareil).</div>
       <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456" style="font-size:28px;letter-spacing:6px;text-align:center">
@@ -58,7 +57,7 @@ async function start(session) {
   app.innerHTML = '<div class="spinner">Chargement de la partie…</div>';
   state.email = session.user.email;
   const { data: slot } = await sb.rpc("my_slot");
-  if (!slot) { await sb.auth.signOut(); started = false; return loginScreen("Cette adresse n’a pas accès à Ma Vie."); }
+  if (!slot) { await sb.auth.signOut(); started = false; return loginScreen("Cette adresse n’a pas accès à nous."); }
   state.me = slot;
   await loadAll();
   app.innerHTML = Object.keys(VIEWS).map((k) => `<section class="view" id="v-${k}" hidden></section>`).join("");

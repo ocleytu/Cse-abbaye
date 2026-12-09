@@ -1,7 +1,7 @@
 {
-  "name": "Ma Vie",
-  "short_name": "Ma Vie",
-  "description": "Ma Vie — nos missions, nos restos, nos souvenirs à Paris et à l’Abbaye.",
+  "name": "nous",
+  "short_name": "nous",
+  "description": "nous — nos missions, nos restos, nos souvenirs à Paris et à l’Abbaye.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

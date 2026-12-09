@@ -1,12 +1,19 @@
-import { esc, state, name, ICON, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
-import { sky } from "../scene.js";
-import { questCard } from "./missions.js";
+import { esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
+import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
 
 const WEEK_GOAL = 5; // missions par semaine pour fermer son anneau
+export const GRAD = {
+  resto: "#FF9F0A,#FF375F", salle: "#34C759,#30B0C7", cine: "#BF5AF2,#5E5CE6", abbaye: "#5E5CE6,#0A84FF",
+  apero: "#FFD60A,#FF9F0A", libre: "#FF375F,#BF5AF2", mensi: "#FF375F,#FF9F0A",
+};
+export const tile = (k, size = "") => `<span class="tile ${size}" style="background:linear-gradient(160deg,${GRAD[k] || GRAD.libre})">${(CATS[k] || CATS.libre).i}</span>`;
+const PITCH = {
+  resto: "Une table à tester, une note sur 5", salle: "On s’entraîne à deux", cine: "Un film, un plaid, nous",
+  abbaye: "Petites quêtes au travail", apero: "Champagne ou gin ?", libre: "Tout ce qui fait plaisir",
+};
 
-// anneaux concentriques : [progression 0..1, couleur]
 function rings(list) {
   const R = [44, 33, 22];
   return `<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">${list.map(([p, col], i) => {
@@ -16,10 +23,21 @@ function rings(list) {
   }).join("")}</svg>`;
 }
 
+// ligne façon App Store : icône, titre, sous-titre, bouton capsule
+const row = (q) => {
+  const from = q.to_slot === "both" ? "À deux" : q.from_slot === state.me ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
+  const cta = { new: "Accepter", accepted: "Accomplir", done: "Valider" }[q.status] || "Voir";
+  return `<a class="ar" href="#missions">${tile(q.category)}<span class="at"><b>${esc(q.title)}</b><span>${esc(from)} · ${esc((CATS[q.category] || CATS.libre).l)}</span></span><span class="get">${cta}</span></a>`;
+};
+const shelf = (list) => {
+  const cols = []; for (let i = 0; i < list.length; i += 3) cols.push(list.slice(i, i + 3));
+  return `<div class="shelf">${cols.map((c) => `<div class="col">${c.map(row).join("")}</div>`).join("")}</div>`;
+};
+
 export function render(root) {
   const lv = levelInfo(), wk = startOfWeek();
   const c = questScore("c", wk), g = questScore("g", wk);
-  const active = state.quests.filter((q) => q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted")).slice(0, 3);
+  const mine = state.quests.filter((q) => q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
   const mensi = state.quests.find((q) => q.category === "mensi" && q.status !== "validated");
   const toValidate = state.quests.filter((q) => q.status === "done" && q.from_slot === state.me);
   const now = new Date();
@@ -29,20 +47,39 @@ export function render(root) {
   const ps = pushState();
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const today = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  // prochain mensiversaire (le 11)
+  const n11 = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 11 ? 1 : 0), 11);
+  const months = (n11.getFullYear() - 2025) * 12 + n11.getMonth() - 10;
+  const inDays = Math.round((n11 - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
 
   root.innerHTML = `
   <div class="page">
-    <div class="ah"><div><div class="today">${esc(today)}</div><h1>Ma Vie</h1></div>
+    <div class="ah"><div><div class="today">${esc(today)}</div><h1>Aujourd’hui</h1></div>
       <a class="me" href="#profil" aria-label="Profil et trophées"><span class="av ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span></a></div>
 
-    <a class="memory" href="#carte" aria-label="Ouvrir la carte des souvenirs">${sky()}
-      <div class="mtxt"><div class="mk">Ensemble depuis le 11 novembre 2025</div>
-        <div class="md">Jour ${dayCount()}</div></div></a>
+    <a class="feat" href="#agenda">
+      <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="fe">Ensemble depuis le 11 novembre 2025</div>
+      <div class="fd">Jour<br>${dayCount()}</div>
+      <div class="fbar"><span class="appicon" aria-hidden="true"></span>
+        <span class="at"><b>${inDays === 0 ? "Joyeux mensiversaire" : `Mensiversaire n° ${months}`}</b><span>${inDays === 0 ? `${months} mois aujourd’hui` : `Dans ${inDays} jour${inDays > 1 ? "s" : ""} · le 11`}</span></span>
+        <span class="get lt">Voir</span></div></a>
 
-    ${!standalone ? `<div class="banner"><p>Ajoute Ma Vie à l’écran d’accueil : bouton Partager de Safari, puis « Sur l’écran d’accueil ». Les notifications ne marchent qu’ainsi.</p></div>`
+    ${!standalone ? `<div class="banner"><p>Ajoute nous à l’écran d’accueil : bouton Partager de Safari, puis « Sur l’écran d’accueil ». Les notifications ne marchent qu’ainsi.</p></div>`
       : ps === "off" ? `<div class="banner"><p>Active les notifications pour savoir quand ${esc(name(state.me === "c" ? "g" : "c"))} t’envoie une mission.</p><a class="btn" href="#profil">Activer</a></div>` : ""}
 
-    <h2>Résumé</h2>
+    ${mensi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,${GRAD.mensi})">
+      <span class="pe">Mission du jour</span><span class="pt">${esc(mensi.title)}</span><span class="ps">${esc(mensi.message || "")}</span>
+      <span class="get lt">Ouvrir</span></a>` : ""}
+
+    ${mine.length ? `<h2>Pour toi <a href="#missions">Tout voir</a></h2>${shelf(mine)}` : ""}
+    ${toValidate.length ? `<h2>À valider <a href="#missions">Tout voir</a></h2>${shelf(toValidate)}` : ""}
+
+    <h2>Envoie une mission</h2>
+    <div class="cards">${["resto", "salle", "cine", "abbaye", "apero", "libre"].map((k) => `
+      <button class="cc" data-cat="${k}" style="background:linear-gradient(160deg,${GRAD[k]})">${CATS[k].i}<b>${CATS[k].l}</b><span>${PITCH[k]}</span></button>`).join("")}</div>
+
+    <h2>Résumé <a href="#profil">Trophées</a></h2>
     <a class="act" href="#profil" aria-label="Progression du couple">
       ${rings([[lv.cur / lv.need, "#FF375F"], [c / WEEK_GOAL, "#30D158"], [g / WEEK_GOAL, "#0A84FF"]])}
       <div class="al">
@@ -62,10 +99,6 @@ export function render(root) {
         <div class="wn sm">${owe ? euro(Math.abs(bal)) : "0 €"}</div>
         <div class="ws">${owe ? `${esc(name(owe))} doit à ${esc(name(owe === "c" ? "g" : "c"))}` : "Vous êtes à l’équilibre"}</div></a>
     </div>
-
-    ${mensi ? `<h2>Aujourd’hui</h2>${questCard(mensi, true)}` : ""}
-    ${toValidate.length ? `<h2>À valider <a href="#missions">Voir</a></h2>${toValidate.slice(0, 2).map((q) => questCard(q, true)).join("")}` : ""}
-    <h2>Missions en cours <a href="#missions">Tout voir</a></h2>
-    ${active.length ? active.map((q) => questCard(q, true)).join("") : `<div class="empty">Aucune mission en cours. <a href="#missions">Envoie-en une</a>.</div>`}
   </div>`;
+  root.querySelectorAll(".cc").forEach((b) => (b.onclick = () => newQuest({ cat: b.dataset.cat, both: ["resto", "salle", "cine", "apero"].includes(b.dataset.cat) })));
 }

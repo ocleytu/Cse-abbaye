@@ -9,7 +9,8 @@ export function render(root) {
   const lw = lead(questScore("c", wk), questScore("g", wk)), lm = lead(questScore("c", mo), questScore("g", mo));
   const ps = pushState();
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Trophées</h1></div>
+    <div class="ph"><h1>Compte</h1><a class="done" href="#accueil">OK</a></div>
+    <div class="acct"><span class="av big ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span><div><b>${esc(name(state.me))}</b><span>${esc(state.email)}</span></div></div>
     <div class="card hl">
       <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} pts au total</div></div>
       <div style="text-align:right"><div class="big">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>

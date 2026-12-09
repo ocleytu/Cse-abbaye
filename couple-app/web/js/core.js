@@ -11,7 +11,7 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const NAMES = { c: "Cleyton", g: "Garence" };
 export const IL = { c: "Ma vie va apprécier", g: "Ma vie va apprécier" };
-export const APP = "Ma Vie";
+export const APP = "nous";
 export const START = "2025-11-11"; // premier jour du couple
 export function dayCount(d = new Date()) {
   const a = new Date(2025, 10, 11), b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
