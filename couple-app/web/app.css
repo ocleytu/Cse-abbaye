@@ -659,3 +659,46 @@ html{height:100%}
 .pwrap input{width:100%}
 .peye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:18px;line-height:1;padding:8px;cursor:pointer;opacity:.7}
 .login .hint{font:400 13px/1.35 var(--txt);color:#ffffff8c;margin-top:2px}
+
+/* Missions façon « quête » : carte sombre, épingle, cœurs de récompense, ruban */
+.quest{position:relative;margin:0 0 12px;padding:14px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#242d50,#191f3c);box-shadow:0 12px 28px #0007}
+.quest::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FF375F,#BF5AF2)}
+.quest.defi::before{background:linear-gradient(90deg,#FFD60A,#FF9F0A)}
+.qtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.qpin{position:relative;width:52px;height:58px;flex:none}
+.qpin-b{position:absolute;left:4px;top:2px;width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:radial-gradient(circle at 62% 38%,#36416e,#141a30);box-shadow:0 7px 14px #0009,inset 0 0 0 2px #ffffff22}
+.qpin-i{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg)}
+.qpin-i svg{width:22px;height:22px;stroke:#fff;fill:none}
+.qpin-h{position:absolute;right:-1px;top:-3px;width:20px;height:20px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px #0008}
+.qpin-h svg{width:12px;height:12px}
+.qpin::after{content:"";position:absolute;left:0;top:4px;width:52px;height:52px;border-radius:50%;border:2px solid #ffffff33;border-right-color:transparent;transform:rotate(-25deg)}
+.qmain{min-width:0}
+.qtitle{display:flex;align-items:center;gap:8px;padding-right:94px;min-height:28px}
+.qbadge{flex:none;width:26px;height:26px;border-radius:7px;background:#FF8AB0;color:#2a0c18;font:800 14px var(--round);display:grid;place-items:center}
+.quest.defi .qbadge{background:#FFD60A;color:#3a2a00}
+.qtitle h3{flex:1;min-width:0;margin:0;font:800 18px/1.06 var(--disp);letter-spacing:.01em;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.qappr{display:flex;align-items:center;gap:7px;margin-top:7px;font:500 13.5px var(--txt);color:#cdd4ee}
+.qhearts{display:inline-flex;align-items:center;gap:1px;color:#aeb6dc;font-weight:800}
+.qhrt{width:14px;height:14px}
+.qdesc{margin:8px 0 0;font:400 14.5px/1.4 var(--txt);color:#e9edf8}
+.qloc{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font:600 12.5px var(--txt);color:#aeb6dc}
+.qloc svg{width:12px;height:12px;vertical-align:-2px;opacity:.9}
+.qloc .qpts{color:#fff}
+.qby{margin-top:7px;font:500 12px var(--txt);color:#8b93b8}
+.qribbon{position:absolute;top:10px;right:-1px;background:#FF375F;color:#fff;font:800 10.5px var(--round);letter-spacing:.03em;text-transform:uppercase;padding:5px 12px;border-radius:999px 0 0 999px;box-shadow:0 4px 12px #0007;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quest.st-accepted .qribbon{background:#0A84FF}
+.quest.st-done .qribbon{background:#FF9F0A;color:#241400}
+.quest.st-validated .qribbon{background:#30D158;color:#06230f}
+.quest.defi.st-new .qribbon{background:#FFD60A;color:#3a2a00}
+.qphoto{display:block;width:100%;margin-top:12px;border-radius:14px;max-height:240px;object-fit:cover}
+.qrate{display:flex;align-items:center;gap:10px;margin-top:10px;color:#FFD60A}
+.qrate .stars svg{width:15px;height:15px}
+.qrate span{color:#cdd4ee;font:500 13px var(--txt)}
+.quest .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.quest .acts .btn{flex:1;min-width:120px}
+.quest .acts .btn.g{flex:none;min-width:46px}
+.quest .acts .lbl{color:#aeb6dc}
+/* Quêtes express dans le formulaire */
+.quickq{display:flex;flex-wrap:wrap;gap:8px}
+.qq{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:9px 13px;font:600 14px var(--txt);display:inline-flex;gap:6px;align-items:center;transition:transform .12s,background .15s}
+.qq:active{transform:scale(.95);background:var(--fill2)}

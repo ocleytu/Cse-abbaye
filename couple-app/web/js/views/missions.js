@@ -23,6 +23,17 @@ const IDEAS = {
     ["Apéro sur un toit de Paris", "Avec vue sur les toits en zinc", 2, true], ["Dégustation à l’aveugle", "Trois gins, je devine lequel est lequel", 2, true]],
 };
 const CAT_ORDER = ["resto", "salle", "cine", "abbaye", "apero", "intime", "libre"];
+// Quêtes express : un tap remplit la mission (émoji, libellé, catégorie, titre, message, à deux ?)
+const QUICK = [
+  { e: "🌸", l: "Fleurs", cat: "libre", t: "Rapporte-moi des fleurs", m: "Mes préférées si tu les trouves" },
+  { e: "☕", l: "Café", cat: "libre", t: "Rapporte-moi un café", m: "Comme je l’aime, je suis fatigué·e" },
+  { e: "🍰", l: "Dessert", cat: "resto", t: "Ramène-moi un dessert", m: "Une petite douceur en rentrant" },
+  { e: "🍽️", l: "Dîner", cat: "resto", t: "On se réserve un dîner", m: "Un endroit qu’on n’a jamais testé", both: true },
+  { e: "❤️", l: "Soirée", cat: "intime", t: "Une soirée rien qu’à nous", m: "Téléphones rangés, juste nous deux", both: true },
+  { e: "🚗", l: "Viens me chercher", cat: "libre", t: "Viens me chercher", m: "Je t’attends, fais vite" },
+  { e: "🛒", l: "Courses", cat: "libre", t: "Passe faire les courses", m: "La liste est sur le frigo" },
+  { e: "🚶", l: "Balade", cat: "libre", t: "On va marcher ensemble", m: "Un tour, main dans la main", both: true },
+];
 // titre affiché sur l'écran verrouillé : les missions intimes restent discrètes
 const pub = (q) => (q.category === "intime" ? "Mission intime · à découvrir dans l’app" : q.title);
 const star = (on) => `<svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>`;
@@ -41,33 +52,42 @@ export function dueLabel(q) {
   return (late ? "En retard · " : "") + (Math.abs((parseDay(q.due) - new Date()) / 864e5) < 6 ? relDays(parseDay(q.due)) : fmtDay(q.due));
 }
 
+const HEART = '<svg class="qhrt" viewBox="0 0 24 24" fill="#FF375F"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>';
+
 export function questCard(q, compact = false) {
   const me = state.me, both = q.to_slot === "both";
   const mine = q.to_slot === me || both, isSender = q.from_slot === me;
   let a = "";
   if (!compact) {
-    if (q.status === "new" && mine && !(both && isSender)) a = `<button class="btn" data-a="accept" data-id="${q.id}">Accepter</button>`;
+    if (q.status === "new" && mine && !(both && isSender)) a = `<button class="btn" data-a="accept" data-id="${q.id}">Accepter la quête</button>`;
     else if (q.status === "new" && both && isSender) a = `<button class="btn" data-a="accept" data-id="${q.id}">On y va</button><button class="btn g" data-a="del" data-id="${q.id}">Annuler</button>`;
-    else if (q.status === "accepted" && mine) a = `<button class="btn o" data-a="done" data-id="${q.id}">Accomplie</button><label class="btn g" aria-label="Ajouter une preuve photo" style="display:grid;place-items:center">${ICON.cam}<input type="file" accept="image/*" data-a="proof" data-id="${q.id}" hidden></label>`;
+    else if (q.status === "accepted" && mine) a = `<button class="btn o" data-a="done" data-id="${q.id}">Quête accomplie</button><label class="btn g" aria-label="Ajouter une preuve photo" style="display:grid;place-items:center">${ICON.cam}<input type="file" accept="image/*" data-a="proof" data-id="${q.id}" hidden></label>`;
     else if (q.status === "done" && isSender) a = `<button class="btn t" data-a="validate" data-id="${q.id}">Valider · +${q.xp} pts</button><button class="btn g" data-a="reject" data-id="${q.id}">Pas encore</button>`;
     else if (q.status === "done") a = `<div class="lbl" style="padding:6px 0">En attente de validation par ${esc(name(q.from_slot))}</div>`;
     else if (q.status === "new" && isSender) a = `<div class="lbl" style="padding:6px 0;flex:1">Envoyée · en attente</div><button class="btn g" data-a="del" data-id="${q.id}">Annuler</button>`;
     else if (q.status === "accepted" && isSender) a = `<div class="lbl" style="padding:6px 0">Acceptée par ${esc(name(q.to_slot))} · en cours</div>`;
   }
-  const band = q.auto && q.status === "new" ? "Défi" : both && q.status === "new" ? "À deux" : BAND[q.status];
+  const band = q.auto && q.status === "new" ? "Défi" : q.status === "new" ? "Nouveau" : BAND[q.status];
   const c = CATS[q.category] || CATS.libre;
   const who = q.auto ? (isSender ? `Défi de la semaine de ${name(q.to_slot)} · tu valides` : `Défi de la semaine · validé par ${name(q.from_slot)}`) : both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
-  return `<article class="q${q.auto ? " defi" : ""}" data-st="${q.status}" data-cat="${esc(q.category)}">
-  <div class="qh">${tile(q.category || "libre")}<div class="qhead"><div class="qt">${esc(q.title)}</div><div class="qs">${esc(who)} · ${esc(c.l)}</div>
-    <div class="like">${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div></div><span class="band">${band}</span></div>
-  ${q.message && !compact ? `<p class="msg">${esc(q.message)}</p>` : ""}
-  ${q.proof_path && !compact ? `<img class="photo" style="margin-top:10px;max-height:240px" data-photo="${esc(q.proof_path)}" alt="Preuve photo">` : ""}
-  <div class="info">
-    <div><span>Points</span><b>${q.xp}</b><small>${esc(DIFF[q.difficulty]?.[0] || "")}</small></div>
-    <div><span>Échéance</span><b class="sm">${esc(q.due ? dueLabel(q) : "Libre")}</b><small>${q.due ? fmtDay(q.due, { day: "numeric", month: "short" }) : "sans date"}</small></div>
-    ${q.rating ? `<div><span>Note</span><b>${q.rating},0</b><small>${stars(q.rating)}</small></div>` : `<div><span>Lieu</span><b class="sm">${q.place ? ICON.pin : "–"}</b><small>${esc(q.place || "partout")}</small></div>`}
+  const nh = Math.min(4, (q.difficulty ?? 1) + 1);
+  const hearts = Array.from({ length: nh }, () => HEART).join("");
+  const appr = both ? "Bon pour vous deux" : `${esc(name(q.from_slot))} va adorer ça`;
+  const loc = [c.l, q.place ? `${ICON.pin} ${esc(q.place)}` : "", q.due ? esc(dueLabel(q)) : "Sans échéance"].filter(Boolean);
+  return `<article class="quest st-${q.status}${q.auto ? " defi" : ""}" data-cat="${esc(q.category)}">
+  <div class="qtop">
+    <span class="qpin"><span class="qpin-b"><span class="qpin-i">${c.i}</span></span><span class="qpin-h">${HEART}</span></span>
+    <div class="qmain">
+      <div class="qtitle"><span class="qbadge">${ini(q.from_slot)}</span><h3>${esc(q.title)}</h3></div>
+      <div class="qappr"><span class="qhearts">+${hearts}</span>${esc(appr)}</div>
+      ${q.message && !compact ? `<p class="qdesc">${esc(q.message)}</p>` : ""}
+      ${q.proof_path && !compact ? `<img class="qphoto" data-photo="${esc(q.proof_path)}" alt="Preuve photo">` : ""}
+      ${q.rating ? `<div class="qrate">${stars(q.rating)}${q.dish ? `<span>${esc(q.dish)}</span>` : ""}</div>` : ""}
+      <div class="qloc"><span class="qpts">+${q.xp} pts</span>${loc.map((x) => `<span>${x}</span>`).join("")}</div>
+      <div class="qby">${esc(who)}</div>
+    </div>
+    <span class="qribbon">${esc(band)}</span>
   </div>
-  ${q.rating && q.dish ? `<p class="dish">Plat : ${esc(q.dish)}${q.place ? " · " + esc(q.place) : ""}</p>` : ""}
   ${a ? `<div class="acts">${a}</div>` : ""}</article>`;
 }
 
@@ -144,7 +164,8 @@ export function newQuest(preset = {}) {
   let cat = preset.cat || "resto", idea = 0;
   const o = other(state.me);
   const f = sheet(`
-    <div class="ttl">Nouvelle mission</div>
+    <div class="ttl">Nouvelle quête</div>
+    <div><div class="lbl" style="margin-bottom:6px">Quêtes express</div><div class="quickq">${QUICK.map((q, i) => `<button type="button" class="qq" data-i="${i}">${q.e} ${q.l}</button>`).join("")}</div></div>
     <div class="chips">${chip("to", o, "Pour " + name(o), !preset.both)}${chip("to", "both", "À faire ensemble", preset.both)}</div>
     <div><div class="lbl" style="margin-bottom:6px">Catégorie</div><div class="chips">${CAT_ORDER.map((k) => chip("cat", k, CATS[k].l, k === cat)).join("")}</div></div>
     <div class="card" style="padding:10px 12px"><div class="row"><div><div class="lbl">Idée au hasard</div><div class="qt" id="idea" style="font-size:18px"></div></div>
@@ -187,6 +208,15 @@ export function newQuest(preset = {}) {
     for (const c of $$('[data-chip="diff"]', f)) c.setAttribute("aria-pressed", c.dataset.v == d);
     for (const c of $$('[data-chip="to"]', f)) c.setAttribute("aria-pressed", both ? c.dataset.v === "both" : c.dataset.v !== "both");
   };
+  $$(".qq", f).forEach((btn) => (btn.onclick = () => {
+    const q = QUICK[+btn.dataset.i];
+    cat = q.cat;
+    for (const c of $$('[data-chip="cat"]', f)) c.setAttribute("aria-pressed", c.dataset.v === q.cat);
+    if (q.both != null) for (const c of $$('[data-chip="to"]', f)) c.setAttribute("aria-pressed", q.both ? c.dataset.v === "both" : c.dataset.v !== "both");
+    f.title.value = q.t; f.message.value = q.m;
+    syncCat();
+    blip("tick");
+  }));
 }
 
 // Resto accompli : plat et note sur 5
