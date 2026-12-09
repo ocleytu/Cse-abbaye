@@ -1,4 +1,4 @@
-import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win, paceInfo, IDLE_PENALTY } from "../core.js";
+import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win, paceInfo, IDLE_PENALTY, moodNow } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -53,7 +53,7 @@ export async function redeem(stage) {
 }
 
 export function render(root) {
-  const lv = levelInfo(), wk = startOfWeek(), pace = paceInfo();
+  const lv = levelInfo(), wk = startOfWeek(), pace = paceInfo(), mood = moodNow();
   const c = questScore("c", wk), g = questScore("g", wk);
   const defi = state.quests.find((q) => q.auto && q.to_slot === state.me && q.status !== "validated");
   const mine = state.quests.filter((q) => q !== defi && q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
@@ -101,6 +101,11 @@ export function render(root) {
       <div class="fbar"><span class="appicon" aria-hidden="true"></span>
         <span class="at"><b>${A.days <= 14 ? `Votre ${yl(A.nextYears)} approche` : inDays === 0 ? "Joyeux mensiversaire" : `Mensiversaire n° ${months}`}</b><span>${A.days <= 14 ? `Dans ${A.days} jour${A.days > 1 ? "s" : ""} · le 11 novembre` : inDays === 0 ? `${months} mois aujourd’hui` : `Dans ${inDays} jour${inDays > 1 ? "s" : ""} · le 11`}</span></span>
         <span class="get lt">Voir</span></div></a>`}
+
+    <a class="mood ${mood.key}" href="${mood.href}">
+      <span class="memo" aria-hidden="true">${mood.emoji}</span>
+      <span class="mtx"><span class="ml">Statut du moment</span><b>${esc(mood.title)}</b><span class="ms">${esc(mood.sub)}</span></span>
+      <span class="mglow" aria-hidden="true" style="background:radial-gradient(circle,${mood.grad.split(",")[0]}66,transparent 70%)"></span></a>
 
     ${A.todayIsAnniv ? `<a class="promo anniv" href="#missions" style="background:linear-gradient(135deg,#FF375F,#FF9F0A 55%,#BF5AF2)">
       <span class="pe">Votre jour</span><span class="pt">Fêtez vos ${yl(A.years)} ensemble</span><span class="ps">Une attention, un souvenir, un moment rien qu’à vous. Aujourd’hui mérite d’être marqué.</span>

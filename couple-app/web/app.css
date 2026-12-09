@@ -691,3 +691,18 @@ body{touch-action:pan-x pan-y}
 .ryt.warn .rh span{color:var(--amber)}
 .ryt.warn .ryb i{background:linear-gradient(90deg,#d9534f,#d9a86c)}
 .ryt .sub2{margin-top:2px}
+
+/* Statut du moment : card sobre, lueur colorée selon l'humeur, emoji en vedette */
+.mood{position:relative;display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:20px;margin-bottom:14px;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.mood .memo{position:relative;z-index:1;font-size:38px;line-height:1;filter:drop-shadow(0 3px 8px #0006)}
+.mood .mtx{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mood .ml{font:700 11px var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mood .mtx b{font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.15}
+.mood .ms{font-size:13.5px;color:var(--mute);line-height:1.3}
+.mood .mglow{position:absolute;z-index:0;right:-30px;top:-46px;width:210px;height:210px;opacity:.65;pointer-events:none}
+.mood.hot{border-color:#FF375F55}
+.mood.hot .ml{color:#FF8FA3}
+.mood.hot .mtx b{color:#fff}
+.mood.hot .memo{animation:flamepulse 1.5s ease-in-out infinite}
+@keyframes flamepulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.17) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.mood.hot .memo{animation:none}}

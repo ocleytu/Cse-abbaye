@@ -163,6 +163,45 @@ export function paceInfo() {
   };
 }
 export function coupleXP() { return paceInfo().xp; }
+
+/* Statut du moment : on lit l'activité récente du couple (missions demandées,
+   validées, souvenirs) et on en tire une humeur, affichée de façon attirante.
+   Ex. : une série de missions coquines coup sur coup → « en feu » 🔥. */
+export function moodNow() {
+  const now = Date.now(), H = 3600e3, D = 24 * H;
+  const Q = state.quests || [];
+  const madeAge = (q) => now - +new Date(q.created_at || now);
+  const sentIntime = (slot, win) => Q.filter((q) => q.category === "intime" && q.from_slot === slot && q.created_at && madeAge(q) <= win).length;
+  const g3 = sentIntime("g", 3 * D), c3 = sentIntime("c", 3 * D), g1 = sentIntime("g", H * 24), c1 = sentIntime("c", H * 24);
+  const gHot = g3 >= 3 || g1 >= 2, cHot = c3 >= 3 || c1 >= 2;
+
+  // 🔥 l'un·e ou les deux : des idées coquines coup sur coup
+  if (gHot && cHot)
+    return { key: "hot", emoji: "🔥", title: "Vous êtes en feu tous les deux", sub: "Les idées coquines fusent des deux côtés… la soirée promet.", grad: "#FF2D55,#BF5AF2", href: "#missions" };
+  if (gHot || cHot) {
+    const s = gHot ? "g" : "c", n = gHot ? g3 : c3;
+    return { key: "hot", emoji: "🔥", slot: s, title: `${name(s)} est d’humeur coquine`,
+      sub: n >= 4 ? "Plusieurs attentions brûlantes en très peu de temps. Carrément en feu." : "Des idées coquines coup sur coup… ça chauffe entre vous.", grad: "#FF375F,#FF2D55", href: "#missions" };
+  }
+  // 💕 une parenthèse intime validée récemment
+  if (Q.some((q) => q.category === "intime" && q.status === "validated" && q.validated_at && now - +new Date(q.validated_at) <= 5 * D))
+    return { key: "love", emoji: "💕", title: "Vous filez le parfait amour", sub: "Une parenthèse rien qu’à vous, tout récemment.", grad: "#FF375F,#BF5AF2", href: "#accueil" };
+  // 🥂 un apéro se prépare
+  if (Q.some((q) => q.category === "apero" && q.created_at && madeAge(q) <= 3 * D))
+    return { key: "fete", emoji: "🥂", title: "Ambiance bulles", sub: "Un apéro se prépare. Au champagne, forcément.", grad: "#FFD60A,#FF9F0A", href: "#missions" };
+  // ⭐ semaine productive
+  const valWeek = Q.filter((q) => q.status === "validated" && q.validated_at && new Date(q.validated_at) >= startOfWeek()).length;
+  if (valWeek >= 4)
+    return { key: "top", emoji: "⭐", title: "Au sommet cette semaine", sub: `${valWeek} missions validées. Quel duo.`, grad: "#30D158,#0A84FF", href: "#profil" };
+  // 🍽️ gourmands
+  if (Q.some((q) => q.category === "resto" && q.created_at && madeAge(q) <= 7 * D))
+    return { key: "food", emoji: "🍽️", title: "Mode gourmand", sub: "Une belle table en vue.", grad: "#FF9F0A,#FF375F", href: "#missions" };
+  // 🌸 souvenirs récents
+  if ((state.memories || []).some((m) => m.day && now - +parseDay(m.day) <= 7 * D))
+    return { key: "soft", emoji: "🌸", title: "Des souvenirs plein la tête", sub: "Vous avez immortalisé un moment tout récemment.", grad: "#BF5AF2,#5E5CE6", href: "#agenda" };
+  // 🌙 tout calme
+  return { key: "calm", emoji: "🌙", title: "Tout doux en ce moment", sub: "Un petit geste, et l’étincelle repart.", grad: "#5E5CE6,#30B0C7", href: "#missions" };
+}
 export function levelInfo(xp = coupleXP()) {
   let L = 1, rest = xp;
   while (rest >= need(L)) { rest -= need(L); L++; }
