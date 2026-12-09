@@ -1,4 +1,4 @@
-import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
+import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -70,19 +70,43 @@ export function render(root) {
   const n11 = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 11 ? 1 : 0), 11);
   const months = (n11.getFullYear() - 2025) * 12 + n11.getMonth() - 10;
   const inDays = Math.round((n11 - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  // anniversaire annuel : le 11 novembre
+  const A = (() => {
+    const m = now.getMonth(), d = now.getDate(), y = now.getFullYear();
+    const today0 = new Date(y, m, d);
+    const todayIsAnniv = m === 10 && d === 11;
+    const ny = today0 > new Date(y, 10, 11) ? y + 1 : y;
+    return { todayIsAnniv, years: y - 2025, nextYears: ny - 2025, days: Math.round((new Date(ny, 10, 11) - today0) / 864e5) };
+  })();
+  const yl = (n) => `${n} an${n > 1 ? "s" : ""}`;
 
   root.innerHTML = `
   <div class="page">
     <div class="ah"><div><div class="today">${esc(today)}</div><h1>Aujourd’hui</h1></div>
       ${avatar()}</div>
 
-    <a class="feat" href="#agenda">
+    ${A.todayIsAnniv ? `<a class="feat anniv" href="#agenda">
+      <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hearts" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<span style="left:${(i * 7 + 3) % 100}%;--d:${(3 + (i % 5) * .6).toFixed(1)}s;--delay:${(i * .4).toFixed(1)}s;--s:${(10 + (i % 4) * 5)}px"></span>`).join("")}</div>
+      <div class="fe">11 novembre ${now.getFullYear()} · votre anniversaire</div>
+      <div class="fd big">${A.years}<small>${A.years > 1 ? "ans" : "an"}</small></div>
+      <div class="fsub">ensemble — et ce n’est que le début</div>
+      <div class="fbar"><span class="appicon" aria-hidden="true"></span>
+        <span class="at"><b>Joyeux anniversaire ❤️</b><span>Jour ${dayCount()} · depuis le 11.11.2025</span></span>
+        <span class="get lt">Fêter</span></div></a>`
+    : `<a class="feat" href="#agenda">
       <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="fe">Ensemble depuis le 11 novembre 2025</div>
       <div class="fd">Jour<br>${dayCount()}</div>
       <div class="fbar"><span class="appicon" aria-hidden="true"></span>
-        <span class="at"><b>${inDays === 0 ? "Joyeux mensiversaire" : `Mensiversaire n° ${months}`}</b><span>${inDays === 0 ? `${months} mois aujourd’hui` : `Dans ${inDays} jour${inDays > 1 ? "s" : ""} · le 11`}</span></span>
-        <span class="get lt">Voir</span></div></a>
+        <span class="at"><b>${A.days <= 14 ? `Votre ${yl(A.nextYears)} approche` : inDays === 0 ? "Joyeux mensiversaire" : `Mensiversaire n° ${months}`}</b><span>${A.days <= 14 ? `Dans ${A.days} jour${A.days > 1 ? "s" : ""} · le 11 novembre` : inDays === 0 ? `${months} mois aujourd’hui` : `Dans ${inDays} jour${inDays > 1 ? "s" : ""} · le 11`}</span></span>
+        <span class="get lt">Voir</span></div></a>`}
+
+    ${A.todayIsAnniv ? `<a class="promo anniv" href="#missions" style="background:linear-gradient(135deg,#FF375F,#FF9F0A 55%,#BF5AF2)">
+      <span class="pe">Votre jour</span><span class="pt">Fêtez vos ${yl(A.years)} ensemble</span><span class="ps">Une attention, un souvenir, un moment rien qu’à vous. Aujourd’hui mérite d’être marqué.</span>
+      <span class="get lt">Créer un moment</span></a>` : A.days > 0 && A.days <= 14 ? `<a class="promo" href="#agenda" style="background:linear-gradient(135deg,#5E5CE6,#FF375F)">
+      <span class="pe">Bientôt</span><span class="pt">Dans ${A.days} jour${A.days > 1 ? "s" : ""} : votre ${yl(A.nextYears)}</span><span class="ps">Le 11 novembre. De quoi préparer une petite surprise…</span>
+      <span class="get lt">Noter une idée</span></a>` : ""}
 
     ${!standalone ? `<div class="banner"><p>Ajoute Nous à l’écran d’accueil : bouton Partager de Safari, puis « Sur l’écran d’accueil ». Les notifications ne marchent qu’ainsi.</p></div>`
       : ps === "off" ? `<div class="banner"><p>Active les notifications pour savoir quand ${esc(name(state.me === "c" ? "g" : "c"))} t’envoie une mission.</p><a class="btn" href="#profil">Activer</a></div>` : ""}
@@ -126,4 +150,9 @@ export function render(root) {
   </div>`;
   root.querySelectorAll("[data-redeem]").forEach((b) => (b.onclick = () => redeem(+b.dataset.redeem)));
   root.querySelectorAll(".cc").forEach((b) => (b.onclick = () => newQuest({ cat: b.dataset.cat, both: ["resto", "salle", "cine", "apero", "intime"].includes(b.dataset.cat) })));
+  // le jour de l'anniversaire : une petite fête, une seule fois dans la journée
+  if (A.todayIsAnniv) {
+    const k = "nous-anniv-" + now.getFullYear();
+    try { if (!localStorage.getItem(k)) { localStorage.setItem(k, "1"); setTimeout(() => win("Joyeux anniversaire 💕", `${yl(A.years)} ensemble, ma vie`, 0), 450); } } catch {}
+  }
 }
