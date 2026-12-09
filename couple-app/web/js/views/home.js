@@ -23,7 +23,7 @@ export function render(root) {
       <button class="icb" id="snd" aria-pressed="${sound.on}" aria-label="Son des animations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" opacity="${sound.on ? 1 : 0.3}"/></svg></button></div>
     <div class="lvl"><div>
       <div class="lbl">Ensemble depuis le 11 novembre 2025</div>
-      <h1>Jour ${dayCount()}<small>ensemble</small></h1>
+      <h1><span class="jn">Jour ${dayCount()}</span><small>ensemble</small></h1>
       <div class="days"><b>Niveau ${lv.L}</b><span>${esc(lv.title)}</span></div>
       <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div>
       <div class="xpn">${lv.cur} sur ${lv.need} points · niveau ${lv.L + 1} dans ${lv.need - lv.cur}</div></div>
