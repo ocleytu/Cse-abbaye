@@ -143,7 +143,7 @@ export function render(root) {
     <h2>Envoie une mission</h2>
     <div class="cards">${["resto", "salle", "cine", "abbaye", "apero", "intime", "libre"].map((k) => `
       <button class="cc" data-cat="${k}" style="background:linear-gradient(160deg,${GRAD[k]})">${CATS[k].i}<b>${CATS[k].l}</b><span>${PITCH[k]}</span></button>`).join("")}</div>
-    <div class="sub2" style="margin-top:6px">Nous s’en charge aussi : un défi pour chacun le vendredi, un défi à deux le dimanche, et la mission du mensiversaire le 11.</div>
+    <div class="sub2" style="margin-top:6px">Nous s’en charge aussi : un défi pour chacun le vendredi, un défi à deux le jeudi matin, et la mission du mensiversaire le 11.</div>
 
     ${parcours(lv)}
 
