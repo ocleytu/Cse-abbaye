@@ -62,7 +62,8 @@ export function render(root) {
   const lv = levelInfo(), wk = startOfWeek(), pace = paceInfo(), mood = moodNow();
   const c = questScore("c", wk), g = questScore("g", wk);
   const defi = state.quests.find((q) => q.auto && q.to_slot === state.me && q.status !== "validated");
-  const mine = state.quests.filter((q) => q !== defi && q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
+  const coupleDefi = state.quests.find((q) => q.auto && q.to_slot === "both" && q.status !== "validated");
+  const mine = state.quests.filter((q) => q !== defi && q !== coupleDefi && q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
   const mensi = state.quests.find((q) => q.category === "mensi" && q.status !== "validated");
   const toValidate = state.quests.filter((q) => q.status === "done" && q.from_slot === state.me);
   const now = new Date();
@@ -125,6 +126,9 @@ export function render(root) {
     ${defi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,#0A84FF,#5E5CE6)">
       <span class="pe">Ton défi de la semaine · ${defi.status === "done" ? "en attente de validation" : "jusqu’à vendredi"}</span><span class="pt">${esc(defi.title)}</span><span class="ps">${esc(defi.message || "")}</span>
       <span class="get lt">${{ new: "Accepter", accepted: "Accomplir", done: "Voir" }[defi.status] || "Voir"} · ${defi.xp} pts</span></a>` : ""}
+    ${coupleDefi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,#FF2D55,#BF5AF2)">
+      <span class="pe">Votre défi du couple · proposé par Nous</span><span class="pt">${esc(coupleDefi.title)}</span><span class="ps">${esc(coupleDefi.message || "")}</span>
+      <span class="get lt">${{ new: "On y va", accepted: "Accomplir", done: "Voir" }[coupleDefi.status] || "Voir"} · ${coupleDefi.xp} pts, à deux</span></a>` : ""}
     ${mensi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,${GRAD.mensi})">
       <span class="pe">Mission du jour</span><span class="pt">${esc(mensi.title)}</span><span class="ps">${esc(mensi.message || "")}</span>
       <span class="get lt">Ouvrir</span></a>` : ""}
@@ -139,6 +143,7 @@ export function render(root) {
     <h2>Envoie une mission</h2>
     <div class="cards">${["resto", "salle", "cine", "abbaye", "apero", "intime", "libre"].map((k) => `
       <button class="cc" data-cat="${k}" style="background:linear-gradient(160deg,${GRAD[k]})">${CATS[k].i}<b>${CATS[k].l}</b><span>${PITCH[k]}</span></button>`).join("")}</div>
+    <div class="sub2" style="margin-top:6px">Nous s’en charge aussi : un défi pour chacun le vendredi, un défi à deux le dimanche, et la mission du mensiversaire le 11.</div>
 
     ${parcours(lv)}
 

@@ -71,7 +71,7 @@ export function questCard(q, compact = false) {
   }
   const band = q.auto && q.status === "new" ? "Défi" : both && q.status === "new" ? "À deux" : BAND[q.status];
   const c = CATS[q.category] || CATS.libre;
-  const who = q.auto ? (isSender ? `Défi de la semaine de ${name(q.to_slot)} · tu valides` : `Défi de la semaine · validé par ${name(q.from_slot)}`) : both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
+  const who = q.auto ? (both ? "Défi du couple · proposé par Nous" : isSender ? `Défi de la semaine de ${name(q.to_slot)} · tu valides` : `Défi de la semaine · validé par ${name(q.from_slot)}`) : both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
   return `<article class="q${q.auto ? " defi" : ""}" data-st="${q.status}" data-cat="${esc(q.category)}">
   <div class="qh">${tile(q.category || "libre")}<div class="qhead"><div class="qt">${esc(q.title)}</div><div class="qs">${esc(who)} · ${esc(c.l)}</div>
     <div class="like">${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div></div><span class="band">${band}</span></div>
