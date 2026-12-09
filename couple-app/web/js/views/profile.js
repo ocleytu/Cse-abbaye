@@ -10,25 +10,25 @@ export function render(root) {
   const ps = pushState();
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Trophées</h1></div>
-    <div class="card" style="background:linear-gradient(120deg,#3a1460,#1b1838 70%)">
-      <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} XP au total</div></div>
-      <div style="text-align:right"><div class="big" style="color:var(--gold)">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>
+    <div class="card hl">
+      <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} pts au total</div></div>
+      <div style="text-align:right"><div class="big">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>
       <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div></div>
 
-    <h2>Le duel amical</h2>
+    <h2>Qui a accompli le plus</h2>
     <div class="grid2">${["c", "g"].map((s) => `<div class="card">
       <div class="row"><span class="av ${s === "g" ? "g" : ""}">${s.toUpperCase()}</span><div class="lbl">${esc(name(s))}</div></div>
-      <div style="margin-top:10px" class="row"><span class="sub2">Semaine</span><b>${questScore(s, wk)}${lw === s ? ' <span style="color:var(--gold)">★</span>' : ""}</b></div>
-      <div class="row"><span class="sub2">Mois</span><b>${questScore(s, mo)}${lm === s ? ' <span style="color:var(--gold)">★</span>' : ""}</b></div>
+      <div style="margin-top:10px" class="row"><span class="sub2">Semaine</span><b>${questScore(s, wk)}${lw === s ? ' <span style="color:var(--gold)">●</span>' : ""}</b></div>
+      <div class="row"><span class="sub2">Mois</span><b>${questScore(s, mo)}${lm === s ? ' <span style="color:var(--gold)">●</span>' : ""}</b></div>
       <div class="row"><span class="sub2">Total</span><b>${total(s)}</b></div></div>`).join("")}</div>
-    <div class="sub2" style="margin-top:6px">Quêtes validées. Les quêtes du couple comptent pour les deux.</div>
+    <div class="sub2" style="margin-top:6px">Missions validées. Les missions du couple comptent pour les deux.</div>
 
     <h2>Trophées</h2>
     <div class="badges">${B.map(([t, d, on, p]) => `<div class="badge ${on ? "on" : "off"}">${badgeSvg(p, on)}<b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div>
 
     <h2>Réglages</h2>
     <div class="card">
-      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Duo." : "Quêtes, validations, souvenirs, dates et rappels."}</div></div>
+      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Duo." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
         <button class="sw" id="push" aria-pressed="${ps === "on"}" aria-label="Notifications" ${ps === "unsupported" || ps === "denied" ? "disabled" : ""}></button></div>
       <div class="tog"><div><b>Sons</b><div class="sub2">Petits bruitages des animations</div></div><button class="sw" id="snd" aria-pressed="${sound.on}" aria-label="Sons"></button></div>
       <div class="tog"><div><b>Connecté</b><div class="sub2">${esc(state.email)}</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>

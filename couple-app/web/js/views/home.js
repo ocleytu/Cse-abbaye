@@ -12,7 +12,7 @@ export function render(root) {
   const now = new Date();
   const next = state.events.filter((e) => e.kind !== "idee" && e.starts_at)
     .map((e) => ({ e, at: nextOccurrence(e) })).filter((x) => x.at >= new Date(now - 2 * 3600e3)).sort((a, b) => a.at - b.at)[0];
-  const blips = state.memories.slice(0, 5).map((m) => ({ date: "#ff2e88", voyage: "#22e3d0", moment: "#ff8a3d" }[m.kind]));
+  const blips = state.memories.slice(0, 5).map((m) => ({ date: "#e46a8c", voyage: "#7cc4b2", moment: "#e59a62" }[m.kind]));
   const ps = pushState();
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 
@@ -21,17 +21,17 @@ export function render(root) {
     <div class="topbar"><div class="hi">Salut ${esc(name(state.me))}</div>
       <button class="icb" id="snd" aria-pressed="${sound.on}" aria-label="Son des animations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" opacity="${sound.on ? 1 : 0.3}"/></svg></button></div>
     <div class="lvl"><div>
-      <div class="lbl" style="color:#fff">Niveau du couple</div>
+      <div class="lbl">Niveau du couple</div>
       <h1>Niveau ${lv.L}<small>${esc(lv.title)}</small></h1>
       <div class="xp"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div>
-      <div class="xpn">${lv.cur} / ${lv.need} XP · encore ${lv.need - lv.cur} avant le niveau ${lv.L + 1}</div></div>
+      <div class="xpn">${lv.cur} sur ${lv.need} points · niveau ${lv.L + 1} dans ${lv.need - lv.cur}</div></div>
       <a class="mm" href="#carte" aria-label="Ouvrir la carte des souvenirs">${minimap(blips)}</a></div>
   </div>
   ${!standalone ? `<div class="banner"><p>Ajoute Duo à l’écran d’accueil : bouton Partager de Safari, puis « Sur l’écran d’accueil ». Les notifications ne marchent qu’ainsi.</p></div>`
-    : ps === "off" ? `<div class="banner"><p>Active les notifications pour savoir quand ${esc(name(state.me === "c" ? "g" : "c"))} t’envoie une quête.</p><a class="btn" href="#profil">Activer</a></div>` : ""}
+    : ps === "off" ? `<div class="banner"><p>Active les notifications pour savoir quand ${esc(name(state.me === "c" ? "g" : "c"))} t’envoie une mission.</p><a class="btn" href="#profil">Activer</a></div>` : ""}
   <a class="duo" href="#profil" style="color:inherit;text-decoration:none" aria-label="Score de la semaine">
     <div class="p"><span class="av">C</span><div><div class="sc">${c}</div><div class="lbl">${esc(name("c"))}</div></div></div>
-    <div class="vs">Quêtes<br>cette semaine</div>
+    <div class="vs">Missions<br>de la semaine</div>
     <div class="p r"><span class="av g">G</span><div><div class="sc">${g}</div><div class="lbl">${esc(name("g"))}</div></div></div>
   </a>
   ${toValidate.length ? `<h2>À valider <a href="#missions">Voir</a></h2>${toValidate.slice(0, 2).map((q) => questCard(q, true)).join("")}` : ""}

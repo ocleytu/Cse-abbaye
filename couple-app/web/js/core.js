@@ -16,7 +16,7 @@ export const ini = (s) => (s === "c" ? "C" : "G");
 export const name = (s) => state.members[s]?.name || NAMES[s];
 
 export const ICON = {
-  heart: '<svg viewBox="0 0 24 24" fill="#ff2e88"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="#e46a8c"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>',
@@ -109,11 +109,11 @@ export function badges() {
   const reached = state.goals.some((g) => goalSaved(g.id) >= Number(g.target));
   const coffee = V.filter((q) => /caf[ée]|latte|cappu|expresso|espresso/i.test(q.title)).length;
   return [
-    ["Premier pas", "Une quête validée", V.length >= 1, "M24 8l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z"],
-    ["Livreur de café", "3 quêtes café validées", coffee >= 3, "M12 18h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 21h3a4 4 0 0 1 0 8h-3M17 10c0 2 2 2 2 4M23 10c0 2 2 2 2 4"],
-    ["Chasseurs de quêtes", "25 quêtes validées", V.length >= 25, "M10 38l14-28 14 28zM24 22v7M24 33v1"],
-    ["Légendaire", "Une quête légendaire", V.some((q) => q.difficulty === 3), "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
-    ["Inséparables", "5 quêtes du couple", V.filter((q) => q.to_slot === "both").length >= 5, "M17 34s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12zM31 34s-9-5.5-9-12"],
+    ["Premier pas", "Une mission validée", V.length >= 1, "M24 8l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z"],
+    ["Livreur de café", "3 missions café validées", coffee >= 3, "M12 18h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 21h3a4 4 0 0 1 0 8h-3M17 10c0 2 2 2 2 4M23 10c0 2 2 2 2 4"],
+    ["Chasseurs de missions", "25 missions validées", V.length >= 25, "M10 38l14-28 14 28zM24 22v7M24 33v1"],
+    ["Légendaire", "Une mission légendaire", V.some((q) => q.difficulty === 3), "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
+    ["Inséparables", "5 missions du couple", V.filter((q) => q.to_slot === "both").length >= 5, "M17 34s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12zM31 34s-9-5.5-9-12"],
     ["10 dates ce mois-ci", "10 rendez-vous ce mois", datesMonth >= 10, "M9 12h30v26H9zM9 19h30M16 8v7M32 8v7M17 28l5 4 9-9"],
     ["Explorateurs", "10 souvenirs sur la carte", state.memories.length >= 10, "M24 6a10 10 0 0 0-10 10c0 8 10 22 10 22s10-14 10-22A10 10 0 0 0 24 6zM24 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"],
     ["Globe-trotteurs", "3 voyages", state.memories.filter((m) => m.kind === "voyage").length >= 3, "M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM8 24h32M24 8c-6 6-6 26 0 32M24 8c6 6 6 26 0 32"],
@@ -123,7 +123,7 @@ export function badges() {
     ["Niveau 10", "Le couple atteint le niveau 10", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
   ];
 }
-export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#2c1458" : "#1b1838"}" stroke="${on ? "#ffd447" : "#343062"}" stroke-width="2"/><path d="${d}" fill="none" stroke="${on ? "#ffd447" : "#aea3d4"}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#2a2236" : "#18152a"}" stroke="${on ? "#d8b27a" : "#2a2540"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#d8b27a" : "#6d6787"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 
 /* ---------- photos ---------- */
 const urlCache = new Map();
@@ -186,7 +186,7 @@ export function blip(kind = "tick") {
 
 export function win(title, sub, xp) {
   const before = levelInfo().L;
-  $("#winT").innerHTML = esc(title).replace(" ", "<br>");
+  $("#winT").textContent = title;
   $("#winS").textContent = sub; $("#winX").textContent = "0";
   $("#win").classList.add("on"); blip("win");
   if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
@@ -194,7 +194,7 @@ export function win(title, sub, xp) {
   let n = 0; const step = () => { n = Math.min(xp, n + Math.ceil(xp / 18)); $("#winX").textContent = n; if (n < xp) setTimeout(step, reduce ? 0 : 40); };
   setTimeout(step, reduce ? 0 : 350);
   clearTimeout(win.t);
-  win.t = setTimeout(() => { $("#win").classList.remove("on"); }, 2600);
+  win.t = setTimeout(() => { $("#win").classList.remove("on"); }, 2400);
   return before;
 }
 export function checkLevelUp(before) {

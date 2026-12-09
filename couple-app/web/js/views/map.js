@@ -11,7 +11,7 @@ export function render(root) {
       <div class="ph"><h1>Carte</h1><button class="btn g" id="locate" style="flex:none;min-height:40px">Autour de moi</button></div>
       <div class="sub2" style="margin-bottom:10px">Nos dates, nos voyages, nos moments.</div>
       <div class="mapbox"><div id="lmap" role="application" aria-label="Carte des souvenirs"></div><div class="maphint" id="hint">Touchez la carte pour placer le souvenir</div></div>
-      <div class="legend"><span><i style="background:#ff2e88"></i>Date</span><span><i style="background:#22e3d0"></i>Voyage</span><span><i style="background:#ff8a3d"></i>Moment</span></div>
+      <div class="legend"><span><i style="background:#e46a8c"></i>Date</span><span><i style="background:#7cc4b2"></i>Voyage</span><span><i style="background:#e59a62"></i>Moment</span></div>
       <h2>Souvenirs <span class="lbl" id="mcount"></span></h2><div id="mlist"></div></div>`;
     initMap(root);
   }
@@ -19,8 +19,8 @@ export function render(root) {
   $("#mcount", root).textContent = state.memories.length ? `${state.memories.length} sur la carte` : "";
   $("#mlist", root).innerHTML = state.memories.length ? state.memories.map((m) => `<button class="mem" data-id="${m.id}">
       <span class="ph2" ${m.photo_path ? `data-photo="${esc(m.photo_path)}"` : ""}></span>
-      <span><span class="lbl" style="color:${{ date: "#ff2e88", voyage: "#22e3d0", moment: "#ff8a3d" }[m.kind]}">${KIND[m.kind]} · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
-      <span class="qt" style="display:block;font-size:19px">${esc(m.title)}</span>${m.note ? `<span class="sub2" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.note)}</span>` : ""}</span></button>`).join("")
+      <span><span class="lbl" style="color:${{ date: "#e46a8c", voyage: "#7cc4b2", moment: "#e59a62" }[m.kind]}">${KIND[m.kind]} · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
+      <span class="qt" style="display:block">${esc(m.title)}</span>${m.note ? `<span class="sub2" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.note)}</span>` : ""}</span></button>`).join("")
     : `<div class="empty">Votre carte est vide. Ajoutez votre premier souvenir avec le bouton en bas.</div>`;
   fillPhotos($("#mlist", root));
   setTimeout(() => map && map.invalidateSize(), 50);
@@ -111,7 +111,7 @@ function newMemory(ll, title = "") {
     await db(sb.from("memories").insert({ title: t, kind: chipVal(f, "kind"), day: f.day.value || today(), note: f.note.value.trim() || null, lat: ll.lat, lng: ll.lng, photo_path }));
     tmp && tmp.remove(); tmp = null;
     notify(`${name(state.me)} a épinglé un souvenir`, t, "/#carte");
-    blip(); toast("Souvenir épinglé · +15 XP"); location.hash = "carte"; emit();
+    blip(); toast("Souvenir épinglé · +15 pts"); location.hash = "carte"; emit();
   },
   (f) => {
     f.photo.onchange = () => { file = f.photo.files[0] || null; const p = $("#prev", f); if (file) { p.src = URL.createObjectURL(file); p.hidden = false; $("#phl", f).firstChild.textContent = "Changer la photo"; } };

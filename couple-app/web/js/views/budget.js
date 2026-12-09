@@ -15,21 +15,21 @@ export function render(root) {
 
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Budget</h1></div>
-    <div class="card" style="background:linear-gradient(120deg,#3a1460,#1b1838 70%)">
+    <div class="card hl">
       <div class="lbl">Solde entre nous</div>
       ${Math.abs(bal) < 0.01 ? `<div class="big pos">Tout est réglé</div><div class="sub2">Personne ne doit rien à personne.</div>`
         : `<div class="big ${state.me === debtor ? "neg" : "pos"}">${euro(Math.abs(bal))}</div><div class="sub2">${esc(name(debtor))} doit à ${esc(name(creditor))}</div>
            <div class="acts"><button class="btn t" data-a="settle">Marquer comme réglé</button></div>`}
     </div>
 
-    <h2>Gros coups à financer <a href="#" data-a="goal">+ Nouveau</a></h2>
+    <h2>Nos projets à financer <a href="#" data-a="goal">Nouveau</a></h2>
     ${goals.length ? goals.map((g) => { const s = goalSaved(g.id), p = Math.min(100, (s / g.target) * 100);
-      return `<div class="goal" style="margin-bottom:12px"><span class="band">${p >= 100 ? "Financé" : "Gros coup"}</span>
+      return `<div class="goal" style="margin-bottom:12px"><span class="band">${p >= 100 ? "Financé" : Math.round(p) + " %"}</span>
         <div class="qt">${esc(g.title)}</div>${g.note ? `<div class="sub2">${esc(g.note)}</div>` : ""}
         <div class="prog"><i style="width:${p}%"></i></div>
-        <div class="row"><b>${euro(s)} <span class="sub2">sur ${euro(g.target)}</span></b><span class="xpb">${Math.round(p)} %${g.deadline ? " · " + fmtDay(g.deadline, { month: "short", year: "numeric" }) : ""}</span></div>
+        <div class="row"><b>${euro(s)} <span class="sub2">sur ${euro(g.target)}</span></b><span class="sub2">${g.deadline ? "Pour " + fmtDay(g.deadline, { month: "long", year: "numeric" }) : ""}</span></div>
         <div class="acts"><button class="btn o" data-a="contrib" data-id="${g.id}">Mettre de côté</button><button class="btn g" data-a="gdel" data-id="${g.id}">${p >= 100 ? "Archiver" : "Supprimer"}</button></div></div>`; }).join("")
-      : `<div class="empty">Un voyage, un canapé, un week-end… Créez votre premier gros coup et financez-le ensemble.</div>`}
+      : `<div class="empty">Un voyage, un canapé, un week-end… Créez votre premier projet et financez-le ensemble.</div>`}
 
     <h2>Ce mois-ci <span class="lbl">${euro(total)}</span></h2>
     ${byCat.length ? `<div class="card bars">${byCat.map(([c, v]) => `<div class="b"><span>${c}</span><span class="tr"><i style="width:${(v / max) * 100}%"></i></span><span>${euro(v)}</span></div>`).join("")}</div>` : `<div class="empty">Aucune dépense ce mois-ci.</div>`}
@@ -89,18 +89,18 @@ export function newExpense() {
 
 function newGoal() {
   sheet(`
-    <div class="ttl">Nouveau gros coup</div>
+    <div class="ttl">Nouveau projet</div>
     <label><span class="lbl">Objectif</span><input name="title" required maxlength="60" placeholder="Week-end à Lisbonne"></label>
     <div class="two"><label><span class="lbl">Montant visé (€)</span><input name="target" inputmode="decimal" required placeholder="800"></label>
       <label><span class="lbl">Pour quand ?</span><input name="deadline" type="date"></label></div>
     <label><span class="lbl">Le plan</span><textarea name="note" maxlength="200" placeholder="Billets, hôtel, et un bon resto"></textarea></label>
     <div class="err" id="ferr"></div>
-    <div class="acts"><button type="button" class="btn g" data-close>Annuler</button><button type="submit" class="btn">Lancer le coup</button></div>`,
+    <div class="acts"><button type="button" class="btn g" data-close>Annuler</button><button type="submit" class="btn">Créer le projet</button></div>`,
   async (f) => {
     const target = Number(f.target.value.replace(/\s/g, "").replace(",", "."));
     if (!f.title.value.trim() || !(target > 0)) { $("#ferr", f).textContent = "Indique un objectif et un montant."; return false; }
     await db(sb.from("goals").insert({ title: f.title.value.trim(), target: target.toFixed(2), deadline: f.deadline.value || null, note: f.note.value.trim() || null }));
-    blip(); toast("Gros coup lancé");
+    blip(); toast("Projet créé");
   });
 }
 
@@ -116,8 +116,8 @@ function contrib(g) {
     const was = goalSaved(g.id);
     await db(sb.from("goal_contribs").insert({ goal_id: g.id, amount: a.toFixed(2) }));
     if (was < g.target && was + a >= g.target) {
-      const before = win("Coup financé", g.title, 5);
-      notify("Gros coup financé", `${g.title} : ${euro(g.target)} réunis`, "/#budget");
+      const before = win("Projet financé", g.title, 5);
+      notify("Projet financé", `${g.title} : ${euro(g.target)} réunis`, "/#budget");
       checkLevelUp(before);
     } else { blip(); toast(`+${euro(a)} pour « ${g.title} »`); }
   });
