@@ -103,7 +103,7 @@ async function act(b) {
   const q = state.quests.find((x) => x.id === b.dataset.id);
   if (!q) return;
   const A = b.dataset.a, me = state.me, now = new Date().toISOString();
-  blip();
+  blip(A === "accept" ? "tick" : "done");
   if (A === "accept") {
     await db(sb.from("quests").update({ status: "accepted", accepted_at: now }).eq("id", q.id));
     if (q.from_slot !== me) notify(q.auto ? `${name(me)} relève son défi de la semaine` : `${name(me)} a accepté ta mission`, pub(q), "/#missions", "q-" + q.id);
@@ -164,7 +164,7 @@ export function newQuest(preset = {}) {
     const row = { category: chipVal(f, "cat"), to_slot: to, from_slot: state.me, title, message: f.message.value.trim() || null, place: f.place.value.trim() || null, due: f.due.value || null, difficulty: d, xp: DIFF[d][1] };
     await db(sb.from("quests").insert(row));
     notify(to === "both" ? `${name(state.me)} propose une mission à deux` : `Nouvelle mission de ${name(state.me)}`, pub(row), "/#missions");
-    blip(); toast(to === "both" ? "Mission du couple créée" : `Mission envoyée à ${name(o)}`);
+    blip("send"); toast(to === "both" ? "Mission du couple créée" : `Mission envoyée à ${name(o)}`);
     tab = to === "both" ? "ensemble" : "envoyees";
     location.hash = "missions"; emit();
   });

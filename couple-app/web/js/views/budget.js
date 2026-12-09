@@ -109,7 +109,7 @@ export function bind(root) {
     if (A === "all") { showAll = true; render(root); }
     if (A === "goal") newGoal();
     if (A === "contrib") contrib(state.goals.find((g) => g.id === b.dataset.id));
-    if (A === "feature") { localStorage.setItem("nous-goal", b.dataset.id); blip(); render(root); root.querySelector(".pj")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (A === "feature") { localStorage.setItem("nous-goal", b.dataset.id); blip("tick"); render(root); root.querySelector(".pj")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
     if (A === "quick") {
       const g = state.goals.find((x) => x.id === b.dataset.id);
       if (!confirmTap(b, `Ajouter ${b.dataset.v} € ?`)) return;
@@ -119,7 +119,7 @@ export function bind(root) {
       const bal = balance(), debtor = bal > 0 ? "g" : "c";
       if (!confirmTap(b, `Confirmer : ${name(debtor)} a remboursé ${euro(Math.abs(bal))}`)) return;
       await db(sb.from("expenses").insert({ label: "Remboursement", amount: Math.abs(bal).toFixed(2), paid_by: debtor, category: "Autre", split: "settle", day: today() }));
-      blip(); toast("Comptes remis à zéro");
+      blip("pay"); toast("Comptes remis à zéro");
     }
     if (A === "edel") { if (!confirmTap(b, "Confirmer")) return; await db(sb.from("expenses").delete().eq("id", b.dataset.id)); }
     if (A === "gdel") {
@@ -147,7 +147,7 @@ export function newExpense() {
     const label = f.label.value.trim();
     if (!label || !(amount > 0)) { $("#ferr", f).textContent = "Indique un libellé et un montant valide."; return false; }
     await db(sb.from("expenses").insert({ label, amount: amount.toFixed(2), paid_by: chipVal(f, "by"), split: chipVal(f, "split"), category: chipVal(f, "cat"), day: f.day.value || today() }));
-    blip(); toast("Dépense ajoutée"); location.hash = "budget"; emit();
+    blip("pay"); toast("Dépense ajoutée"); location.hash = "budget"; emit();
   });
 }
 
@@ -190,5 +190,5 @@ async function addContrib(g, a) {
     notify("Projet financé", `${g.title} : ${euro(T)} réunis`, "/#budget");
     checkLevelUp(before);
   } else if (crossed) { blip(); toast(`${crossed} % de « ${g.title} » ✨`); notify("Notre projet avance", `${g.title} : ${crossed} % atteints`, "/#budget"); }
-  else { blip(); toast(`+${euro(a)} pour « ${g.title} »`); }
+  else { blip("pay"); toast(`+${euro(a)} pour « ${g.title} »`); }
 }

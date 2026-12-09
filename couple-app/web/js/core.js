@@ -216,21 +216,61 @@ export function toast(t) {
 let soundOn = false;
 try { soundOn = localStorage.getItem("duo-sound") === "1"; } catch {}
 export const sound = { get on() { return soundOn; }, set on(v) { soundOn = v; try { localStorage.setItem("duo-sound", v ? "1" : "0"); } catch {} } };
-let ac = null;
-export function blip(kind = "tick") {
+// Sons synthétisés dans l'esprit des sons système Apple : doux, cristallins, très courts
+let ac = null, bus = null;
+function audio() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ac.createDynamicsCompressor(); comp.connect(ac.destination);
+    bus = ac.createGain(); bus.gain.value = 0.9; bus.connect(comp);
+    // petite réverbération « pièce » pour l'espace et la brillance
+    const len = ac.sampleRate * 0.9, ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const rv = ac.createConvolver(); rv.buffer = ir; const wet = ac.createGain(); wet.gain.value = 0.22;
+    bus.connect(rv).connect(wet).connect(comp);
+  }
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+}
+// Cloche de verre : fondamentale + partiels inharmoniques qui s'éteignent vite
+function bell(f, at, dur, vol, parts = [[1, 1], [2.76, 0.28], [5.4, 0.08]]) {
+  parts.forEach(([m, v]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f * m;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol * v, at + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur / (m > 1 ? m * 0.7 : 1));
+    o.connect(g).connect(bus); o.start(at); o.stop(at + dur + 0.05);
+  });
+}
+function noise(at, dur, vol, f0, f1, q = 1.2) {
+  const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  n.buffer = buf;
+  const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = q;
+  bp.frequency.setValueAtTime(f0, at); bp.frequency.exponentialRampToValueAtTime(f1, at + dur);
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  n.connect(bp).connect(g).connect(bus); n.start(at); n.stop(at + dur);
+}
+const SOUNDS = {
+  // clic de clavier / interrupteur
+  tick: (t) => { bell(1800, t, 0.035, 0.05, [[1, 1]]); noise(t, 0.02, 0.05, 4000, 3000, 0.8); },
+  // validation douce, deux notes montantes
+  done: (t) => { bell(1318.5, t, 0.45, 0.11); bell(1975.5, t + 0.085, 0.7, 0.1); },
+  // paiement réussi : ding clair et net
+  pay: (t) => { bell(1567.98, t, 0.5, 0.1); bell(2093, t + 0.11, 0.9, 0.12); },
+  // envoi : « swoosh » descendant comme l'envoi d'un e-mail
+  send: (t) => { noise(t, 0.38, 0.22, 2600, 500, 0.9); bell(880, t + 0.26, 0.25, 0.03, [[1, 1]]); },
+  // réussite : petit arpège cristallin et une étincelle
+  win: (t) => {
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, t + i * 0.075, i === 3 ? 1.6 : 0.6, 0.1));
+    bell(4186, t + 0.34, 0.9, 0.025, [[1, 1], [1.5, 0.4]]);
+  },
+};
+export function blip(kind = "done") {
   if (!soundOn) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const t = ac.currentTime, notes = kind === "win" ? [523, 659, 784, 1047] : [660];
-    notes.forEach((f, i) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = "square"; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t + i * 0.11);
-      g.gain.exponentialRampToValueAtTime(0.08, t + i * 0.11 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + (kind === "win" && i === 3 ? 0.5 : 0.12));
-      o.connect(g).connect(ac.destination); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.6);
-    });
-  } catch {}
+  try { audio(); (SOUNDS[kind] || SOUNDS.done)(ac.currentTime + 0.01); } catch {}
 }
 
 export function win(title, sub, xp) {
