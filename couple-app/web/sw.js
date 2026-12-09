@@ -1,5 +1,5 @@
 // Service worker : app hors ligne (coquille) + notifications push
-const VERSION = "nous-v19";
+const VERSION = "nous-v20";
 const SHELL = ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/js/app.js", "/js/core.js", "/js/config.js", "/js/push.js",
   "/js/views/home.js", "/js/views/missions.js", "/js/views/budget.js", "/js/views/agenda.js", "/js/views/profile.js",
   "/icons/icon-192.png", "/icons/apple-touch-icon.png", "/apple-touch-icon.png"];
