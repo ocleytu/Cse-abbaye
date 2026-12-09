@@ -133,7 +133,7 @@ export const goalSaved = (id) => state.goal_contribs.filter((c) => c.goal_id ===
 export function badges() {
   const V = state.quests.filter((q) => q.status === "validated");
   const cat = (c) => V.filter((q) => q.category === c);
-  const restos = state.memories.filter((m) => m.kind === "resto" && m.rating).length;
+  const restos = state.quests.filter((q) => q.category === "resto" && q.rating).length;
   const reached = state.goals.some((g) => goalSaved(g.id) >= Number(g.target));
   const coffee = V.filter((q) => /caf[ée]|latte|cappu|expresso|espresso/i.test(q.title)).length;
   const champagne = cat("apero").some((q) => /champ|bulles/i.test(q.title + " " + (q.message || "")));
@@ -149,7 +149,7 @@ export function badges() {
     ["Fou rire", "Badge secret", laughs >= 3, "M16 20h2M30 20h2M15 28c4 6 14 6 18 0M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36z", true],
     ["Livreur de café", "3 missions café", coffee >= 3, "M12 18h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 21h3a4 4 0 0 1 0 8h-3M17 10c0 2 2 2 2 4M23 10c0 2 2 2 2 4"],
     ["Mensiversaires", "6 mensiversaires fêtés", cat("mensi").length >= 6, "M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"],
-    ["Explorateurs", "10 souvenirs sur la carte", state.memories.length >= 10, "M24 6a10 10 0 0 0-10 10c0 8 10 22 10 22s10-14 10-22A10 10 0 0 0 24 6zM24 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"],
+    ["Habitués des dates", "10 rendez-vous passés", state.events.filter((e) => e.kind === "rdv" && e.starts_at && new Date(e.starts_at) < new Date()).length >= 10, "M10 12h28v26H10zM10 20h28M17 8v8M31 8v8"],
     ["Économes", "Un projet financé", reached, "M10 30h28v8H10zM14 30V20h20v10M24 20v-8M19 14h10"],
     ["Niveau 10", "Le couple atteint le niveau 10", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
   ];

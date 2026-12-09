@@ -1,7 +1,7 @@
 // Service worker : app hors ligne (coquille) + notifications push
-const VERSION = "nous-v10";
-const SHELL = ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/js/app.js", "/js/core.js", "/js/config.js", "/js/scene.js", "/js/push.js",
-  "/js/views/home.js", "/js/views/missions.js", "/js/views/map.js", "/js/views/budget.js", "/js/views/agenda.js", "/js/views/profile.js",
+const VERSION = "nous-v11";
+const SHELL = ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/js/app.js", "/js/core.js", "/js/config.js", "/js/push.js",
+  "/js/views/home.js", "/js/views/missions.js", "/js/views/budget.js", "/js/views/agenda.js", "/js/views/profile.js",
   "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

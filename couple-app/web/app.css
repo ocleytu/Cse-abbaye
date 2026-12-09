@@ -564,3 +564,4 @@ button.get{border:0;cursor:pointer}
 .q.defi{box-shadow:inset 0 0 0 1px #0a84ff59!important}
 .q.defi[data-st=new] .band{color:#fff;background:var(--blue)}
 .promo+.promo{margin-top:12px}
+.nav{grid-template-columns:repeat(4,minmax(0,1fr))}

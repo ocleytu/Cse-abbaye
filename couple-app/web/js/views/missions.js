@@ -182,41 +182,23 @@ export function newQuest(preset = {}) {
   };
 }
 
-// Resto accompli : plat, note sur 5, et repère sur la carte des souvenirs
+// Resto accompli : plat et note sur 5
 function restoSheet(q, then) {
-  let rating = 0, ll = null;
+  let rating = 0;
   sheet(`
     <div class="lbl">Resto testé</div><div class="ttl">${esc(q.place || q.title)}</div>
     <div><div class="lbl" style="margin-bottom:6px">Ta note</div><div class="rate">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-r="${i}" aria-label="${i} sur 5">${star(true)}</button>`).join("")}</div></div>
     <label><span class="lbl">Le plat</span><input name="dish" maxlength="80" placeholder="Tartare de bœuf, frites maison"></label>
-    <div><div class="lbl" style="margin-bottom:6px">Sur la carte</div>
-      <div class="search"><input id="q" value="${esc(q.place || "")}" placeholder="Nom ou adresse du resto" enterkeyhint="search"><button type="button" class="btn g" id="go">Chercher</button></div>
-      <div class="results" id="res" style="margin-top:6px"></div>
-      <button type="button" class="btn g" id="here" style="margin-top:6px;width:100%">J’y suis en ce moment</button></div>
     <div class="err" id="ferr"></div>
     <div class="acts"><button type="button" class="btn g" data-close>Plus tard</button><button type="submit" class="btn">Noter et accomplir</button></div>`,
   async (f) => {
     if (!rating) { $("#ferr", f).textContent = "Donne une note sur 5."; return false; }
     const dish = f.dish.value.trim() || null;
     await db(sb.from("quests").update({ rating, dish }).eq("id", q.id));
-    if (ll) await db(sb.from("memories").insert({ title: q.place || q.title, kind: "resto", lat: ll.lat, lng: ll.lng, rating, dish, quest_id: q.id, note: q.message || null }));
     Object.assign(q, { rating, dish });
     setTimeout(then, 50);
   },
   (f) => {
     $(".rate", f).onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; rating = +b.dataset.r; for (const x of $$(".rate button", f)) x.setAttribute("aria-pressed", +x.dataset.r <= rating); };
-    const pick = (p, label) => { ll = p; $("#res", f).innerHTML = `<div class="sub2">Épinglé : ${esc(label)}</div>`; };
-    $("#here", f).onclick = () => navigator.geolocation?.getCurrentPosition((p) => pick({ lat: p.coords.latitude, lng: p.coords.longitude }, "ma position"), () => toast("Localisation refusée"), { enableHighAccuracy: true, timeout: 8000 });
-    const search = async () => {
-      const v = $("#q", f).value.trim(); if (!v) return;
-      $("#res", f).textContent = "Recherche…";
-      try {
-        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=4&accept-language=fr&countrycodes=fr&q=${encodeURIComponent(v)}`).then((x) => x.json());
-        $("#res", f).innerHTML = r.length ? r.map((x, i) => `<button type="button" data-i="${i}">${esc(x.display_name)}</button>`).join("") : '<div class="sub2">Aucun résultat</div>';
-        $("#res", f).onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { const x = r[b.dataset.i]; pick({ lat: +x.lat, lng: +x.lon }, x.display_name.split(",").slice(0, 2).join(",")); } };
-      } catch { $("#res", f).textContent = "Recherche indisponible"; }
-    };
-    $("#go", f).onclick = search;
-    $("#q", f).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); search(); } });
   });
 }

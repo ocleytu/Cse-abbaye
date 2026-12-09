@@ -2,15 +2,13 @@ import { sb, $, $$, esc, state, loadAll, onChange, refresh, toast, closeSheet, I
 import { refreshPush } from "./push.js";
 import * as home from "./views/home.js";
 import * as missions from "./views/missions.js";
-import * as carte from "./views/map.js";
 import * as budget from "./views/budget.js";
 import * as agenda from "./views/agenda.js";
 import * as profil from "./views/profile.js";
 
-const VIEWS = { accueil: home, missions, carte, budget, agenda, profil };
+const VIEWS = { accueil: home, missions, budget, agenda, profil };
 const FAB = {
   missions: ["Nouvelle mission", () => missions.newQuest()],
-  carte: ["Souvenir", () => carte.addMemory()],
   budget: ["Dépense", () => budget.newExpense()],
   agenda: ["Date", () => agenda.newEvent()],
 };
