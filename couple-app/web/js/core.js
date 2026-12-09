@@ -35,7 +35,7 @@ export const ini = (s) => (s === "c" ? "C" : "G");
 export const name = (s) => state.members[s]?.name || NAMES[s];
 
 export const ICON = {
-  heart: '<svg viewBox="0 0 24 24" fill="#a9b46c"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="#FF375F"><path d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>',
@@ -145,7 +145,7 @@ export function badges() {
     ["Niveau 10", "Le couple atteint le niveau 10", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
   ];
 }
-export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#1d2b4a" : "#121c31"}" stroke="${on ? "#dcc38e" : "#22314f"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#dcc38e" : "#63708b"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#3a3000" : "#1c1c1e"}" stroke="${on ? "#FFD60A" : "#38383a"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#FFD60A" : "#636366"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 
 /* ---------- photos ---------- */
 const urlCache = new Map();

@@ -1,7 +1,7 @@
 import { $, esc, state, ABBEY, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
 
 const KIND = { date: "Date", voyage: "Voyage", moment: "Moment", resto: "Resto" };
-const COL = { date: "#a9b46c", voyage: "#8fa6c8", moment: "#d9a86c", resto: "#dcc38e" };
+const COL = { date: "#FF375F", voyage: "#0A84FF", moment: "#BF5AF2", resto: "#FF9F0A" };
 import { stars } from "./missions.js";
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>';
 let map = null, layer = null, picking = false, tmp = null, fitted = false;
@@ -15,7 +15,7 @@ export function render(root) {
       <div class="sub2" style="margin-bottom:10px">Paris et l’Abbaye : nos dates, nos restos, nos moments.</div>
       <div class="mapbtns"><button class="btn g" id="goParis">Paris</button><button class="btn g" id="goAbbey">L’Abbaye</button><button class="btn g" id="goAll">Tout voir</button></div>
       <div class="mapbox"><div id="lmap" role="application" aria-label="Carte des souvenirs"></div><div class="maphint" id="hint">Touchez la carte pour placer le souvenir</div></div>
-      <div class="legend">${Object.entries(KIND).map(([k, l]) => `<span><i style="background:${COL[k]}"></i>${l}${k === "resto" ? "s testés" : ""}</span>`).join("")}<span><i style="background:#121c31;border:1.5px solid #dcc38e"></i>Abbaye</span></div>
+      <div class="legend">${Object.entries(KIND).map(([k, l]) => `<span><i style="background:${COL[k]}"></i>${l}${k === "resto" ? "s testés" : ""}</span>`).join("")}<span><i style="background:#1c1c1e;border:1.5px solid #dcc38e"></i>Abbaye</span></div>
       <h2>Souvenirs <span class="lbl" id="mcount"></span></h2><div id="mlist"></div></div>`;
     initMap(root);
   }
@@ -40,7 +40,7 @@ function initMap(root) {
   }).addTo(map);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   layer = L.layerGroup().addTo(map);
-  L.marker([ABBEY.lat, ABBEY.lng], { icon: L.divIcon({ className: "", html: '<div class="abbey"><svg viewBox="0 0 24 24" fill="none" stroke="#dcc38e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5"/></svg></div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 500 })
+  L.marker([ABBEY.lat, ABBEY.lng], { icon: L.divIcon({ className: "", html: '<div class="abbey"><svg viewBox="0 0 24 24" fill="none" stroke="#5E5CE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5"/></svg></div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 500 })
     .bindTooltip("Abbaye des Vaux de Cernay · notre travail", { direction: "top", offset: [0, -16] }).addTo(map);
   $("#goParis", root).onclick = () => map.setView([48.8566, 2.3522], 12);
   $("#goAbbey", root).onclick = () => map.setView([ABBEY.lat, ABBEY.lng], 14);
