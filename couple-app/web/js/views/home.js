@@ -9,13 +9,19 @@ const PITCH = {
   abbaye: "Petites quêtes au travail", apero: "Champagne ou gin ?", intime: "Rien que nous deux", libre: "Tout ce qui fait plaisir",
 };
 
-function rings(list) {
-  const R = [44, 33, 22];
-  return `<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">${list.map(([p, col], i) => {
-    const r = R[i], c = 2 * Math.PI * r, v = Math.min(p, 1) * c;
-    return `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="9"/>
-      <circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${v.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>`;
-  }).join("")}</svg>`;
+// Emblème « Notre lien » : deux anneaux entrelacés (Cleyton, Garence) formant le
+// symbole du couple — comme l'icône de Nous — avec un cœur au centre. Signature maison.
+function bond(cp, gp) {
+  const r = 26, C = 2 * Math.PI * r;
+  const ring = (cx, col, p) => {
+    const v = Math.min(Math.max(p, 0), 1) * C;
+    return `<circle cx="${cx}" cy="42" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="7.5"/>
+      <circle cx="${cx}" cy="42" r="${r}" fill="none" stroke="${col}" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="${v.toFixed(1)} ${(C - v).toFixed(1)}" transform="rotate(-90 ${cx} 42)"/>`;
+  };
+  return `<svg class="bondsvg" viewBox="0 0 120 84" aria-hidden="true">
+    ${ring(40, "#0A84FF", cp)}${ring(80, "#FF375F", gp)}
+    <g transform="translate(48 30)"><path class="bh" d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z" fill="#dcc38e"/></g>
+  </svg>`;
 }
 
 // ligne façon App Store : icône, titre, sous-titre, bouton capsule
@@ -136,14 +142,14 @@ export function render(root) {
 
     ${parcours(lv)}
 
-    <h2>Résumé <a href="#profil">Trophées</a></h2>
-    <a class="act" href="#profil" aria-label="Progression du couple">
-      ${rings([[lv.cur / lv.need, "#FF375F"], [c / WEEK_GOAL, "#30D158"], [g / WEEK_GOAL, "#0A84FF"]])}
-      <div class="al">
-        <div><span>Couple · niveau ${lv.L}</span><b style="color:#FF375F">${lv.cur}<small>/${lv.need} pts</small></b></div>
-        <div><span>${esc(name("c"))} · semaine</span><b style="color:#30D158">${c}<small>/${WEEK_GOAL} missions</small></b></div>
-        <div><span>${esc(name("g"))} · semaine</span><b style="color:#0A84FF">${g}<small>/${WEEK_GOAL} missions</small></b></div>
-        <div><span>Points de la semaine</span><b style="color:var(--gold)">${pace.weekPts}<small>/${pace.weekCap} max</small></b></div>
+    <h2>Notre lien <a href="#profil">Trophées</a></h2>
+    <a class="bond" href="#profil" aria-label="Progression du couple">
+      <div class="bonde">${bond(c / WEEK_GOAL, g / WEEK_GOAL)}</div>
+      <div class="bondtx">
+        <div class="bl"><span>Niveau du couple</span><b>${lv.L} · ${esc(lv.title)}</b></div>
+        <div class="bstat"><span class="d c"></span>${esc(name("c"))}<b>${c}</b><small>/${WEEK_GOAL}</small></div>
+        <div class="bstat"><span class="d g"></span>${esc(name("g"))}<b>${g}</b><small>/${WEEK_GOAL}</small></div>
+        <div class="bweek">${lv.cur}/${lv.need} pts · cette semaine ${pace.weekPts}/${pace.weekCap}</div>
       </div></a>
     <div class="sub2" style="margin-top:6px">Chaque semaine compte : jusqu’à ${pace.weekCap} pts, pas plus (on ne monte pas de niveau en une soirée). Une semaine entière sans mission, et le couple perd ${IDLE_PENALTY} pts.</div>
 

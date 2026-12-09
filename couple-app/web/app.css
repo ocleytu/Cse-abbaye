@@ -706,3 +706,20 @@ body{touch-action:pan-x pan-y}
 .mood.hot .memo{animation:flamepulse 1.5s ease-in-out infinite}
 @keyframes flamepulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.17) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.mood.hot .memo{animation:none}}
+
+/* « Notre lien » : emblème maison, deux anneaux entrelacés + cœur (remplace l'anneau d'activité) */
+.bond{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.bonde{flex:none;width:118px}
+.bondsvg{width:118px;height:82px;display:block;overflow:visible}
+.bondsvg .bh{transform-box:fill-box;transform-origin:center;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.18)}16%{transform:scale(1)}24%{transform:scale(1.12)}32%{transform:scale(1)}}
+.bondtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.bondtx .bl span{font-size:12px;color:var(--mute)}
+.bondtx .bl b{display:block;font-size:16.5px;letter-spacing:-.2px;line-height:1.2}
+.bstat{display:flex;align-items:baseline;gap:8px;font-size:14.5px;color:var(--mute)}
+.bstat .d{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
+.bstat .d.c{background:#0A84FF}.bstat .d.g{background:#FF375F}
+.bstat b{color:var(--ink);font-size:16px;margin-left:auto}
+.bstat small{color:var(--faint)}
+.bweek{margin-top:2px;font-size:12.5px;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.bondsvg .bh{animation:none}}
