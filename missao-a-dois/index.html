@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão a Dois</title>
+<meta name="claude:search" content="Um app de celular para casais que transforma gentilezas e programas a dois em missões secundárias de jogo de mundo aberto. Cada um envia missões ao outro, aceita, cumpre e ganha pontos de respeito, com um medidor de carência em estrelas. Visual neon de pôr do sol, minimapa e cartões de missão como em um HUD de videogame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brincalhão, cúmplice, como um jogo que os dois jogam juntos
+   IDEA: o HUD de um jogo de mundo aberto — minimapa, cartões de "nova missão", tela de missão cumprida
+   PICTURE: minimapa circular com ruas e o ponto do casal, cartões de missão escuros com faixa rosa
+   COLOUR and TYPE: noite de pôr do sol (magenta, laranja, azul petróleo), Anton para títulos, Barlow Condensed nos rótulos
+   LAYOUT: app de celular de uma coluna, barra de abas embaixo, tudo em até 520px */
+:root{color-scheme:dark;--bg:#120a24;--bg2:#1d1238;--panel:#23214a;--panel2:#2c2a5c;--ink:#f6f1ff;--mute:#b3a9d6;--pink:#ff3d8b;--orange:#ff9a3c;--teal:#2fd6c8;--gold:#ffd23f;--line:#3b3870}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(180deg,#ff7a3d 0,#e93a7d 120px,#5b1f78 300px,var(--bg) 520px)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px;align-items:center}
+h1{font:400 clamp(34px,10vw,46px)/1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 3px 0 #0006}
+h1 span{display:block;font-size:.55em;color:#fff;opacity:.9}
+.who{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:600 15px 'Barlow Condensed',sans-serif}
+.who select{background:#0005;border:1px solid #fff5;border-radius:8px;padding:6px 8px;min-height:36px}
+.map{width:112px;height:112px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 20px #0008;overflow:hidden;background:#6f7fd0}
+.map svg{display:block;width:100%;height:100%}
+.sync{font:600 13px 'Barlow Condensed',sans-serif;color:#fffc;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.stat{background:#0007;border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px)}
+.stat b{font:400 15px Anton,sans-serif;text-transform:uppercase;display:block}
+.lvl{font:600 13px 'Barlow Condensed',sans-serif;color:var(--mute)}
+.bar{height:8px;background:#ffffff22;border-radius:4px;margin:6px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--orange));border-radius:4px}
+.stars{display:flex;gap:2px;margin-top:4px}
+.stars button{background:none;border:0;padding:2px;min-width:26px;min-height:30px;cursor:pointer}
+.stars svg{width:22px;height:22px}
+h2{font:400 24px/1.1 Anton,sans-serif;text-transform:uppercase;margin:22px 0 10px;letter-spacing:.3px}
+.q{background:var(--panel);border-radius:6px;border-top:4px solid var(--pink);padding:12px 14px 12px;margin-bottom:12px;box-shadow:0 8px 22px #0006;position:relative}
+.q.done{border-top-color:var(--teal);opacity:.85}
+.tag{position:absolute;top:-4px;right:10px;background:var(--pink);color:#fff;font:700 11px 'Barlow Condensed',sans-serif;padding:2px 7px;text-transform:uppercase;letter-spacing:.5px}
+.q.done .tag{background:var(--teal);color:#06302d}
+.qh{display:flex;gap:10px;align-items:center}
+.av{flex:none;width:30px;height:30px;border-radius:5px;background:var(--pink);display:grid;place-items:center;font:400 17px Anton,sans-serif}
+.av.b{background:var(--teal);color:#062f2c}
+.qt{font:700 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.rw{color:var(--mute);font-size:14px;margin-top:6px;display:flex;gap:6px;align-items:center}
+.rw svg{width:14px;height:14px;flex:none}
+.note{margin:4px 0 0;font-size:15px}
+.loc{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--pink);color:#fff;font:700 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer;letter-spacing:.3px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.btn.teal{background:var(--teal);color:#06302d}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.empty{background:var(--panel);border-radius:6px;padding:18px;color:var(--mute);text-align:center}
+.form{background:var(--panel);border-radius:8px;padding:16px;display:grid;gap:12px}
+label{font:600 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--mute);display:grid;gap:4px}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;text-transform:none;color:var(--ink);font-family:Barlow,sans-serif}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font:600 15px 'Barlow Condensed',sans-serif}
+.chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#2a1200}
+.idea{background:linear-gradient(135deg,#3a2470,#23214a);border-radius:8px;padding:14px;margin-bottom:12px}
+.idea p{margin:4px 0 10px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(496px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);background:#0d0820ee;border:1px solid var(--line);border-radius:18px;padding:6px;backdrop-filter:blur(10px);z-index:5}
+.nav button{background:none;border:0;min-height:52px;border-radius:12px;color:var(--mute);font:600 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;display:grid;place-items:center;gap:2px;cursor:pointer}
+.nav button[aria-current=true]{background:var(--panel2);color:#fff}
+.nav svg{width:22px;height:22px}
+.pass{position:fixed;inset:0;display:none;place-items:center;background:#000a;z-index:10;text-align:center;padding:20px}
+.pass.on{display:grid}
+.pass h3{font:400 clamp(40px,13vw,64px)/1 Anton,sans-serif;color:var(--gold);margin:0;text-transform:uppercase;text-shadow:0 4px 0 #000}
+.pass p{font:700 22px 'Barlow Condensed',sans-serif;margin:8px 0 0}
+.pass.on>div{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pass.on>div{animation:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 90px);background:var(--panel2);padding:10px 16px;border-radius:10px;display:none;z-index:11;font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+.sec[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Missão<span>a dois</span></h1>
+      <div class="who">Eu sou:
+        <select id="me" aria-label="Quem está usando este celular"><option value="a">Jogador A</option><option value="b">Jogador B</option></select>
+      </div>
+      <div class="sync" id="sync">Conectando…</div>
+    </div>
+    <div class="map" aria-hidden="true"><svg viewBox="0 0 100 100" id="mapsvg"></svg></div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <main>
+    <section class="sec" id="s-quests">
+      <h2>Missões para mim</h2><div id="mine"></div>
+      <h2>Missões que enviei</h2><div id="sent"></div>
+    </section>
+
+    <section class="sec" id="s-new" hidden>
+      <h2>Nova missão</h2>
+      <div class="idea"><div class="small">Sem ideia? Missão aleatória:</div><p id="ideaTxt" class="qt"></p>
+        <button class="btn ghost" id="ideaNew" type="button">Outra</button> <button class="btn" id="ideaUse" type="button">Usar esta</button></div>
+      <form class="form" id="f">
+        <label>Título da missão<input id="ft" required maxlength="60" placeholder="Busque meu café"></label>
+        <label>Detalhes<textarea id="fn" maxlength="200" placeholder="Iced americano, por favor. Tô com muito sono"></textarea></label>
+        <div class="row">
+          <label>Local<input id="fl" maxlength="40" placeholder="Padaria da esquina"></label>
+          <label>Prazo<input id="fd" type="date"></label>
+        </div>
+        <div><label>Recompensa em respeito</label>
+          <div class="chips" id="rew"></div></div>
+        <div><label>Tipo</label><div class="chips" id="cats"></div></div>
+        <button class="btn" type="submit">Enviar missão</button>
+      </form>
+    </section>
+
+    <section class="sec" id="s-log" hidden>
+      <h2>Missões cumpridas</h2><div id="log"></div>
+    </section>
+
+    <section class="sec" id="s-cfg" hidden>
+      <h2>O casal</h2>
+      <form class="form" id="cf">
+        <div class="row">
+          <label>Nome do jogador A<input id="na" maxlength="20"></label>
+          <label>Nome do jogador B<input id="nb" maxlength="20"></label>
+        </div>
+        <label>Juntos desde<input id="since" type="date"></label>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+      <p class="small" id="days"></p>
+      <h2>Como jogar</h2>
+      <p class="small">Cada um abre este app no próprio celular e escolhe quem é em “Eu sou”. Envie missões um para o outro: pequenos favores, carinhos, programas. Quem cumpre ganha pontos de respeito e sobe de nível. As estrelas de carência mostram quanto de atenção você está precisando agora — toque nelas no seu cartão.</p>
+      <p class="small" id="modeNote"></p>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Seções">
+  <button data-s="quests" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Missões</button>
+  <button data-s="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Criar</button>
+  <button data-s="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Cumpridas</button>
+  <button data-s="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 14.5c3 0 6 1.5 6 5"/></svg>Casal</button>
+</nav>
+
+<div class="pass" id="pass" role="dialog" aria-live="assertive"><div><h3>Missão cumprida</h3><p id="passTxt"></p></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heart='<svg viewBox="0 0 24 24" fill="#ff3d8b"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>';
+const star=on=>`<svg viewBox="0 0 24 24" fill="${on?'#ffd23f':'none'}" stroke="${on?'#ffd23f':'#ffffff66'}" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+const REW=[5,10,25,50];
+const CATS=['Favor','Carinho','Encontro','Surpresa','Desafio'];
+const IDEAS=[
+ ['Busque meu café','Do jeito que eu gosto, sem eu precisar pedir duas vezes'],
+ ['Jantar sem celular','Uma refeição inteira, os dois de celular guardado'],
+ ['Playlist secreta','Monte 10 músicas que lembram a gente'],
+ ['Elogio surpresa','Me mande um áudio dizendo 3 coisas que você gosta em mim'],
+ ['Massagem de 10 minutos','Nos ombros, cronometrado, sem pressa'],
+ ['Encontro de turista','Visitar um lugar da cidade onde nunca fomos'],
+ ['Cozinhe pra mim','Uma receita que você nunca fez antes'],
+ ['Carta à mão','Pelo menos meio papel. Sem copiar da internet'],
+ ['Louça vencida','Lavar a louça de hoje inteira, sem eu pedir'],
+ ['Foto do dia','Me mande uma foto de algo que te lembrou de mim'],
+ ['Noite de filme','Você escolhe o filme, eu escolho o lanche'],
+ ['Pergunta profunda','Me faça uma pergunta que você nunca fez'],
+ ['Passeio ao pôr do sol','30 minutos andando juntos, de mãos dadas'],
+ ['Café da manhã na cama','Pode ser simples. Vale a intenção'],
+ ['Planejar uma viagem','Escolher destino e data, mesmo que seja daqui a um ano']];
+let S={names:{a:'Jogador A',b:'Jogador B'},need:{a:0,b:0},since:''},Q=[],db=null,metaReady=false,me='a',rew=10,cat='Favor',idea=0;
+try{me=localStorage.getItem('mad-me')||'a'}catch(e){}
+$('#me').value=me;
+
+/* minimapa */
+{let g='<rect width="100" height="100" fill="#7b8bd8"/>';
+ for(let i=-40;i<140;i+=9)g+=`<path d="M${i} -10 L${i+30} 110" stroke="#dfe4ff" stroke-width="${i%27?1.6:3.4}"/><path d="M-10 ${i} L110 ${i-22}" stroke="#dfe4ff" stroke-width="${i%36?1.4:3}"/>`;
+ g+='<rect x="58" y="20" width="16" height="12" fill="#6fcf73" transform="rotate(-11 66 26)"/><rect x="14" y="62" width="12" height="9" fill="#6fcf73" transform="rotate(-11 20 66)"/>';
+ g+='<circle cx="50" cy="50" r="9" fill="#ff3d8b" stroke="#fff" stroke-width="2.5"/><path d="M50 55s-4-2.6-4-5.6a2.2 2.2 0 0 1 4-1.4 2.2 2.2 0 0 1 4 1.4c0 3-4 5.6-4 5.6z" fill="#fff"/>';
+ $('#mapsvg').innerHTML=g}
+
+const other=p=>p==='a'?'b':'a';
+const nm=p=>S.names[p]||('Jogador '+p.toUpperCase());
+const ini=p=>esc((nm(p)[0]||p).toUpperCase());
+const rep=p=>Q.filter(q=>q.to===p&&q.status==='done').reduce((s,q)=>s+(+q.reward||0),0);
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${d}/${m}`};
+
+function render(){
+ for(const o of $('#me').options)o.textContent=nm(o.value);
+ $('#stats').innerHTML=['a','b'].map(p=>{const r=rep(p),lv=Math.floor(r/100)+1,pc=r%100;const mine=p===me;
+  return `<div class="stat"><b>${esc(nm(p))}</b><div class="lvl">Nível ${lv} · ${r} de respeito</div><div class="bar"><i style="width:${pc}%"></i></div>
+  <div class="lvl">Carência</div><div class="stars" data-p="${p}">${[1,2,3,4,5].map(n=>mine?`<button type="button" data-n="${n}" aria-label="Carência ${n} de 5">${star(n<=(S.need[p]||0))}</button>`:`<span style="padding:2px">${star(n<=(S.need[p]||0))}</span>`).join('')}</div></div>`}).join('');
+ const card=(q,mode)=>{const dn=q.status==='done';
+  return `<article class="q ${dn?'done':''}"><span class="tag">${dn?'Cumprida':q.status==='active'?'Em andamento':'Nova missão'}</span>
+  <div class="qh"><span class="av ${q.from}">${ini(q.from)}</span><div class="qt">${esc(q.title)}</div></div>
+  <div class="rw">+${heart}<span>${esc(nm(q.from))} vai gostar disso · ${+q.reward||0} de respeito · ${esc(q.cat)}</span></div>
+  ${q.note?`<p class="note">${esc(q.note)}</p>`:''}
+  ${q.place||q.due?`<div class="loc"><span>${q.place?'Local: '+esc(q.place):''}</span><span>${q.due?'Até '+esc(fmtD(q.due)):''}</span></div>`:''}
+  <div class="acts">${mode==='mine'&&q.status==='new'?`<button class="btn" data-a="accept" data-id="${esc(q.id)}">Aceitar</button>`:''}
+  ${mode==='mine'&&q.status==='active'?`<button class="btn teal" data-a="done" data-id="${esc(q.id)}">Missão cumprida</button>`:''}
+  ${mode==='sent'&&!dn?`<button class="btn ghost" data-a="del" data-id="${esc(q.id)}">Cancelar</button>`:''}</div></article>`};
+ const open=Q.filter(q=>q.status!=='done').sort((a,b)=>b.created-a.created);
+ const mine=open.filter(q=>q.to===me),sent=open.filter(q=>q.from===me);
+ $('#mine').innerHTML=mine.length?mine.map(q=>card(q,'mine')).join(''):`<div class="empty">Nenhuma missão no radar. Peça uma para ${esc(nm(other(me)))}.</div>`;
+ $('#sent').innerHTML=sent.length?sent.map(q=>card(q,'sent')).join(''):`<div class="empty">Você ainda não enviou missões. Toque em Criar.</div>`;
+ const done=Q.filter(q=>q.status==='done').sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+ $('#log').innerHTML=done.length?done.map(q=>card(q,'log')).join(''):'<div class="empty">Nenhuma missão cumprida ainda. A primeira é a mais especial.</div>';
+ $('#na').value=S.names.a||'';$('#nb').value=S.names.b||'';$('#since').value=S.since||'';
+ if(S.since){const d=Math.floor((Date.now()-new Date(S.since+'T00:00'))/864e5);$('#days').textContent=d>=0?`${d} dias de campanha juntos · ${done.length} missões cumpridas`:''}else $('#days').textContent='';
+}
+
+$('#rew').innerHTML=REW.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===rew}">+${r}</button>`).join('');
+$('#cats').innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('#rew').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rew=+b.dataset.r;for(const x of $('#rew').children)x.setAttribute('aria-pressed',x===b)};
+$('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;for(const x of $('#cats').children)x.setAttribute('aria-pressed',x===b)};
+const showIdea=()=>{idea=Math.floor(Math.random()*IDEAS.length);$('#ideaTxt').textContent=IDEAS[idea][0]};showIdea();
+$('#ideaNew').onclick=showIdea;
+$('#ideaUse').onclick=()=>{$('#ft').value=IDEAS[idea][0];$('#fn').value=IDEAS[idea][1];$('#ft').focus()};
+
+function go(s){for(const sec of document.querySelectorAll('.sec'))sec.hidden=sec.id!=='s-'+s;
+ for(const b of document.querySelectorAll('.nav button'))b.setAttribute('aria-current',b.dataset.s===s);window.scrollTo(0,0)}
+document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
+$('#me').onchange=e=>{me=e.target.value;try{localStorage.setItem('mad-me',me)}catch(_){}render()};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
+
+/* armazenamento: banco compartilhado se disponível, senão só neste aparelho */
+function saveLocal(){try{localStorage.setItem('mad-data',JSON.stringify({S,Q}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('mad-data')||'null');if(d){S=Object.assign(S,d.S);Q=d.Q||[]}}catch(e){}
+async function putQuest(q){Q=Q.filter(x=>x.id!==q.id).concat(q);render();
+ if(db){try{await db.collection('quests').doc(q.id).set(q)}catch(e){toast('Não foi possível salvar. Tente de novo.')}}else saveLocal()}
+async function delQuest(id){Q=Q.filter(x=>x.id!==id);render();
+ if(db){try{await db.collection('quests').doc(id).delete()}catch(e){toast('Não foi possível cancelar.')}}else saveLocal()}
+async function putMeta(){render();
+ if(db){if(!metaReady){toast('Aguarde a sincronização…');return}try{await db.doc('meta/couple').set(S)}catch(e){toast('Não foi possível salvar.')}}else saveLocal()}
+
+$('#f').onsubmit=e=>{e.preventDefault();const t=$('#ft').value.trim();if(!t)return;
+ const q={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),from:me,to:other(me),title:t,note:$('#fn').value.trim(),place:$('#fl').value.trim(),due:$('#fd').value,reward:rew,cat,status:'new',created:Date.now()};
+ putQuest(q);e.target.reset();toast('Missão enviada para '+nm(other(me)));go('quests')};
+$('#cf').onsubmit=e=>{e.preventDefault();S={...S,names:{a:$('#na').value.trim()||'Jogador A',b:$('#nb').value.trim()||'Jogador B'},since:$('#since').value};putMeta();toast('Salvo')};
+
+document.body.addEventListener('click',e=>{
+ const st=e.target.closest('.stars button');
+ if(st){const n=+st.dataset.n;const cur=S.need[me]||0;S={...S,need:{...S.need,[me]:cur===n?n-1:n}};putMeta();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const q=Q.find(x=>x.id===b.dataset.id);if(!q)return;
+ if(b.dataset.a==='accept'){putQuest({...q,status:'active'});toast('Missão aceita. Boa sorte.')}
+ if(b.dataset.a==='done'){putQuest({...q,status:'done',doneAt:Date.now()});
+  $('#passTxt').innerHTML=`+${+q.reward||0} de respeito com ${esc(nm(q.from))}`;$('#pass').classList.add('on');setTimeout(()=>$('#pass').classList.remove('on'),2600)}
+ if(b.dataset.a==='del'){if(b.dataset.c){delQuest(q.id)}else{b.dataset.c=1;b.textContent='Toque de novo para cancelar'}}
+});
+$('#pass').onclick=()=>$('#pass').classList.remove('on');
+
+render();
+const setSync=(t,note)=>{$('#sync').textContent=t;$('#modeNote').textContent=note};
+setSync('Salvo neste aparelho','Enquanto a sincronização não liga, as missões ficam só neste celular.');
+(async()=>{
+ const tm=setTimeout(()=>setSync('Modo offline · só neste aparelho','A sincronização não respondeu, então as missões ficam só neste celular.'),10000);
+ let d=null;try{d=window.claude&&await window.claude.use('db')}catch(e){}
+ if(!d){clearTimeout(tm);return}
+ db=d;
+ db.collection('quests').onSnapshot(snap=>{clearTimeout(tm);Q=snap.docs.map(x=>({...x.data(),id:x.id}));setSync('Sincronizado com o casal','As missões aparecem nos dois celulares em tempo real.');render()},()=>{setSync('Erro de sincronização','')});
+ db.doc('meta/couple').onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;metaReady=true;if(snap.exists){const m=snap.data();S={names:{...S.names,...(m.names||{})},need:{...S.need,...(m.need||{})},since:m.since||''}}render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
