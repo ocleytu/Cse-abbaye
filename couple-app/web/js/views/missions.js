@@ -1,4 +1,4 @@
-import { tile, avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit, paceInfo, IDLE_PENALTY } from "../core.js";
+import { tile, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit, paceInfo, IDLE_PENALTY } from "../core.js";
 
 // bandeau « rythme de la semaine » : plafond hebdomadaire + perte si on reste sans rien faire
 export function paceBanner() {
@@ -90,7 +90,7 @@ export function render(root) {
   const counts = (f) => state.quests.filter(f).filter((q) => (q.status === "new" && q.from_slot !== state.me) || (q.status === "done" && q.from_slot === state.me)).length;
   const L = state.quests.filter(TABS.find((t) => t[0] === tab)[2]);
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Missions</h1>${avatar()}</div>
+    <div class="ph"><h1>Missions</h1></div>
     <div class="seg">${TABS.map(([k, l, f]) => { const n = k === "finies" ? 0 : counts(f); return `<button data-t="${k}" aria-pressed="${k === tab}">${l}${n ? `<em>${n}</em>` : ""}</button>`; }).join("")}</div>
     ${paceBanner()}
     <div>${L.length ? L.map((q) => questCard(q)).join("") : `<div class="empty">${tab === "finies" ? "Aucune mission validée pour l’instant. La première est la plus belle." : "Rien sur le radar. Envoie une mission pour lancer la partie."}</div>`}</div>

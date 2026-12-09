@@ -1,4 +1,4 @@
-import { glyph, calTile, avatar, $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
+import { glyph, calTile, $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
 
 const KIND = { rdv: "Rendez-vous", anniv: "Anniversaire", idee: "Idée de sortie", rappel: "Rappel" };
 const REMIND = [["", "Aucun"], ["60", "1 h avant"], ["1440", "1 jour avant"], ["10080", "1 semaine avant"]];
@@ -41,7 +41,7 @@ export function render(root) {
   };
   const L = lists[tab];
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Agenda</h1>${avatar()}</div>
+    <div class="ph"><h1>Agenda</h1></div>
     <div class="seg">${[["avenir", "À venir"], ["idees", "Idées de sorties"], ["passes", "Passés"]].map(([k, l]) => `<button data-t="${k}" aria-pressed="${k === tab}">${l}${k === "idees" && lists.idees.length ? `<em>${lists.idees.length}</em>` : ""}</button>`).join("")}</div>
     ${tab === "avenir" && L[0] ? (() => { const e = L[0], at = nextOccurrence(e); return `<div class="promo" style="background:linear-gradient(135deg,${e.kind === "anniv" ? "#FF375F,#FF9F0A" : "#0A84FF,#5E5CE6"})">
       <span class="pe">Prochainement · ${relDays(at)}</span><span class="pt">${esc(e.title)}</span>

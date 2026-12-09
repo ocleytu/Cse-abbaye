@@ -1,4 +1,4 @@
-import { glyph, tile, avatar, $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
+import { glyph, tile, $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
 
 const CATS = ["Resto", "Courses", "Sorties", "Voyage", "Maison", "Transport", "Cadeaux", "Autre"];
 let showAll = false;
@@ -72,7 +72,7 @@ export function render(root) {
   const cc = (c) => (CI[c] || CI.Autre)[0];
   const ci = (c) => { const [col, d] = CI[c] || CI.Autre; return glyph(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`, col); };
   root.innerHTML = `<div class="page">
-    <div class="ph"><h1>Budget</h1>${avatar()}</div>
+    <div class="ph"><h1>Budget</h1></div>
 
     ${main ? hero(main) : `<section class="pj empty-pj" style="--a:#FF375F;--b:#BF5AF2;--c:#0A84FF"><span class="pe">Notre projet</span><h2 class="pj-t">Un rêve à deux ?</h2><p class="pj-n">Un voyage, un canapé, un week-end… Fixez un montant, épargnez ensemble et suivez votre anneau se remplir.</p><div class="quick"><button class="qa" data-a="goal">Créer notre projet</button></div></section>`}
 
