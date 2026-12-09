@@ -1,7 +1,7 @@
 {
-  "name": "nous",
-  "short_name": "nous",
-  "description": "nous — nos missions, nos restos, nos souvenirs à Paris et à l’Abbaye.",
+  "name": "Nous",
+  "short_name": "Nous",
+  "description": "Nous — nos missions, nos restos, nos souvenirs à Paris et à l’Abbaye.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

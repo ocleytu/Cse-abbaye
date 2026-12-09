@@ -29,7 +29,7 @@ export function render(root) {
 
     <h2>Réglages</h2>
     <div class="card">
-      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › nous." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
+      <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Nous." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
         <button class="sw" id="push" aria-pressed="${ps === "on"}" aria-label="Notifications" ${ps === "unsupported" || ps === "denied" ? "disabled" : ""}></button></div>
       <div class="tog"><div><b>Sons</b><div class="sub2">Petits bruitages des animations</div></div><button class="sw" id="snd" aria-pressed="${sound.on}" aria-label="Sons"></button></div>
       <div class="tog"><div><b>Connecté</b><div class="sub2">${esc(state.email)}</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>

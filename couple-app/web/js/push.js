@@ -27,7 +27,7 @@ async function save(sub) {
 export async function enablePush() {
   if (!supported()) { toast("Ajoute d’abord l’app à l’écran d’accueil (iOS 16.4 ou plus)."); return false; }
   const perm = await Notification.requestPermission();
-  if (perm !== "granted") { toast("Notifications refusées. Réglages > Notifications > nous pour changer."); return false; }
+  if (perm !== "granted") { toast("Notifications refusées. Réglages > Notifications > Nous pour changer."); return false; }
   const reg = await navigator.serviceWorker.ready;
   current = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC) }));
   await save(current);
