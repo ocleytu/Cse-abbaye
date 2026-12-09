@@ -1,6 +1,6 @@
 // Envoie les notifications Web Push du couple.
 // - Appel depuis l'app (jeton utilisateur) : prévient l'autre personne.
-// - Appel du cron (en-tête x-cron-secret) : envoie les rappels d'agenda aux deux.
+// - Appel du cron (en-tête x-cron-secret) : rappels d’agenda, mensiversaire, défis de la semaine.
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 import webpush from "npm:web-push@3.6.7";
 
@@ -70,7 +70,16 @@ Deno.serve(async (req) => {
       for (const q of mensi ?? []) {
         sent += await sendTo(["c", "g"], { title: q.title, body: "Joyeux mensiversaire, ma vie. Votre mission du jour vous attend.", url: "/#missions", tag: "mensi-" + q.id });
       }
-      return json({ reminders: due?.length ?? 0, mensiversaire: mensi?.length ?? 0, sent });
+      // défi de la semaine : vendredi 11 h, un pour chacun ; rappel 2 jours avant la fin
+      const { data: defis } = await admin.rpc("ensure_weekly_challenges");
+      for (const q of defis ?? []) {
+        sent += await sendTo([q.to_slot], { title: "Ton défi de la semaine", body: `${q.title} · ${q.xp} pts, jusqu'à vendredi prochain`, url: "/#missions", tag: "defi-" + q.id });
+      }
+      const { data: rappels } = await admin.rpc("take_challenge_reminders");
+      for (const q of rappels ?? []) {
+        sent += await sendTo([q.to_slot], { title: "Plus que 2 jours", body: `Ton défi de la semaine : ${q.title}`, url: "/#missions", tag: "defi-" + q.id });
+      }
+      return json({ reminders: due?.length ?? 0, mensiversaire: mensi?.length ?? 0, defis: defis?.length ?? 0, rappels: rappels?.length ?? 0, sent });
     }
 
     const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");

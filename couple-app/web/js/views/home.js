@@ -20,7 +20,7 @@ function rings(list) {
 
 // ligne façon App Store : icône, titre, sous-titre, bouton capsule
 const row = (q) => {
-  const from = q.to_slot === "both" ? "À deux" : q.from_slot === state.me ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
+  const from = q.auto ? "Défi de la semaine" : q.to_slot === "both" ? "À deux" : q.from_slot === state.me ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
   const cta = { new: "Accepter", accepted: "Accomplir", done: "Valider" }[q.status] || "Voir";
   return `<a class="ar" href="#missions">${tile(q.category)}<span class="at"><b>${esc(q.title)}</b><span>${esc(from)} · ${esc((CATS[q.category] || CATS.libre).l)}</span></span><span class="get">${cta}</span></a>`;
 };
@@ -32,7 +32,8 @@ const shelf = (list) => {
 export function render(root) {
   const lv = levelInfo(), wk = startOfWeek();
   const c = questScore("c", wk), g = questScore("g", wk);
-  const mine = state.quests.filter((q) => q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
+  const defi = state.quests.find((q) => q.auto && q.to_slot === state.me && q.status !== "validated");
+  const mine = state.quests.filter((q) => q !== defi && q.category !== "mensi" && (q.to_slot === state.me || q.to_slot === "both") && (q.status === "new" || q.status === "accepted"));
   const mensi = state.quests.find((q) => q.category === "mensi" && q.status !== "validated");
   const toValidate = state.quests.filter((q) => q.status === "done" && q.from_slot === state.me);
   const now = new Date();
@@ -63,6 +64,9 @@ export function render(root) {
     ${!standalone ? `<div class="banner"><p>Ajoute Nous à l’écran d’accueil : bouton Partager de Safari, puis « Sur l’écran d’accueil ». Les notifications ne marchent qu’ainsi.</p></div>`
       : ps === "off" ? `<div class="banner"><p>Active les notifications pour savoir quand ${esc(name(state.me === "c" ? "g" : "c"))} t’envoie une mission.</p><a class="btn" href="#profil">Activer</a></div>` : ""}
 
+    ${defi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,#0A84FF,#5E5CE6)">
+      <span class="pe">Ton défi de la semaine · ${defi.status === "done" ? "en attente de validation" : "jusqu’à vendredi"}</span><span class="pt">${esc(defi.title)}</span><span class="ps">${esc(defi.message || "")}</span>
+      <span class="get lt">${{ new: "Accepter", accepted: "Accomplir", done: "Voir" }[defi.status] || "Voir"} · ${defi.xp} pts</span></a>` : ""}
     ${mensi ? `<a class="promo" href="#missions" style="background:linear-gradient(135deg,${GRAD.mensi})">
       <span class="pe">Mission du jour</span><span class="pt">${esc(mensi.title)}</span><span class="ps">${esc(mensi.message || "")}</span>
       <span class="get lt">Ouvrir</span></a>` : ""}

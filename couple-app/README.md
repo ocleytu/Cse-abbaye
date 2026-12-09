@@ -34,3 +34,9 @@ Pensez à changer `VERSION` dans `sw.js` quand vous modifiez la liste des fichie
 - Catégories : Resto (lieu, plat, note /5 → épinglé sur la carte), Salle, Ciné, Abbaye, Apéro, Libre.
 - Carte : Paris + Abbaye des Vaux de Cernay, restos testés.
 - Badges : Critique gastronomique, Duo de choc, Cinéphiles, Bulles d’or, Collègues & amoureux, Fou rire (secret).
+
+## Défi de la semaine (automatique)
+- Chaque vendredi à 11 h (heure de Paris), l'app crée un défi pour Cleyton et un pour Garence, tirés d'une banque de 25 idées (`challenge_ideas`), sans répéter les 12 derniers.
+- Le défi vaut les points de sa difficulté + 25, échéance une semaine. C'est l'autre qui valide.
+- Rappel push le mercredi à 11 h s'il n'est pas accompli. Un défi jamais accepté disparaît à l'échéance, sans pénalité.
+- Logique : `ensure_weekly_challenges()` et `take_challenge_reminders()` (migration 004), appelées par la fonction `notify` toutes les 5 minutes.

@@ -47,10 +47,10 @@ export function questCard(q, compact = false) {
     else if (q.status === "new" && isSender) a = `<div class="lbl" style="padding:6px 0;flex:1">Envoyée · en attente</div><button class="btn g" data-a="del" data-id="${q.id}">Annuler</button>`;
     else if (q.status === "accepted" && isSender) a = `<div class="lbl" style="padding:6px 0">Acceptée par ${esc(name(q.to_slot))} · en cours</div>`;
   }
-  const band = both && q.status === "new" ? "À deux" : BAND[q.status];
+  const band = q.auto && q.status === "new" ? "Défi" : both && q.status === "new" ? "À deux" : BAND[q.status];
   const c = CATS[q.category] || CATS.libre;
-  const who = both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
-  return `<article class="q" data-st="${q.status}" data-cat="${esc(q.category)}">
+  const who = q.auto ? (isSender ? `Défi de la semaine de ${name(q.to_slot)} · tu valides` : `Défi de la semaine · validé par ${name(q.from_slot)}`) : both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
+  return `<article class="q${q.auto ? " defi" : ""}" data-st="${q.status}" data-cat="${esc(q.category)}">
   <div class="qh">${tile(q.category || "libre")}<div class="qhead"><div class="qt">${esc(q.title)}</div><div class="qs">${esc(who)} · ${esc(c.l)}</div>
     <div class="like">${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div></div><span class="band">${band}</span></div>
   ${q.message && !compact ? `<p class="msg">${esc(q.message)}</p>` : ""}
@@ -99,7 +99,7 @@ async function act(b) {
   blip();
   if (A === "accept") {
     await db(sb.from("quests").update({ status: "accepted", accepted_at: now }).eq("id", q.id));
-    if (q.from_slot !== me) notify(`${name(me)} a accepté ta mission`, q.title, "/#missions", "q-" + q.id);
+    if (q.from_slot !== me) notify(q.auto ? `${name(me)} relève son défi de la semaine` : `${name(me)} a accepté ta mission`, q.title, "/#missions", "q-" + q.id);
     toast("Mission acceptée");
   }
   if (A === "del") {
@@ -116,7 +116,7 @@ async function act(b) {
       checkLevelUp(before);
     } else {
       await db(sb.from("quests").update({ status: "done", done_by: me, done_at: now }).eq("id", q.id));
-      notify(`${name(me)} a accompli ta mission`, `${q.title} · à toi de valider`, "/#missions", "q-" + q.id);
+      notify(q.auto ? `${name(me)} a relevé son défi` : `${name(me)} a accompli ta mission`, `${q.title} · à toi de valider`, "/#missions", "q-" + q.id);
       toast(`Envoyée à ${name(q.from_slot)} pour validation`);
     }
   }
