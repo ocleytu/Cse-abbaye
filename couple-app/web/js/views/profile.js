@@ -1,4 +1,4 @@
-import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip } from "../core.js";
+import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip, sheet, toast } from "../core.js";
 import { pushState, enablePush, disablePush } from "../push.js";
 import { redeem } from "./home.js";
 
@@ -11,7 +11,7 @@ export function render(root) {
   const ps = pushState();
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Compte</h1><a class="done" href="#accueil">OK</a></div>
-    <div class="acct"><span class="av big ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span><div><b>${esc(name(state.me))}</b><span>${esc(state.email)}</span></div></div>
+    <div class="acct"><span class="av big ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span><div><b>${esc(name(state.me))}</b><span>Connecté·e sur cet iPhone</span></div></div>
     <div class="card hl">
       <div class="row"><div><div class="lbl">Couple</div><div class="big">Niveau ${lv.L}</div><div class="sub2">${esc(lv.title)} · ${lv.xp} pts au total</div></div>
       <div style="text-align:right"><div class="big">${got}/${B.length}</div><div class="sub2">trophées</div></div></div>
@@ -40,11 +40,31 @@ export function render(root) {
       <div class="tog"><div><b>Notifications</b><div class="sub2">${ps === "unsupported" ? "Ajoute l’app à l’écran d’accueil (iOS 16.4+) pour les activer." : ps === "denied" ? "Refusées : Réglages iPhone › Notifications › Nous." : "Missions, validations, souvenirs, dates et rappels."}</div></div>
         <button class="sw" id="push" aria-pressed="${ps === "on"}" aria-label="Notifications" ${ps === "unsupported" || ps === "denied" ? "disabled" : ""}></button></div>
       <div class="tog"><div><b>Sons</b><div class="sub2">Sons doux façon iPhone : clic, envoi, paiement, réussite</div></div><button class="sw" id="snd" aria-pressed="${sound.on}" aria-label="Sons"></button></div>
-      <div class="tog"><div><b>Connecté</b><div class="sub2">${esc(state.email)}</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>
+      <div class="tog"><div><b>Mot de passe</b><div class="sub2">Pour entrer dans Nous sur un iPhone.</div></div><button class="btn g" id="pw" style="flex:none;min-height:40px">Modifier</button></div>
+      <div class="tog"><div><b>Compte</b><div class="sub2">Connecté·e en tant que ${esc(name(state.me))}.</div></div><button class="btn g" id="out" style="flex:none;min-height:40px">Déconnexion</button></div>
     </div>
   </div>`;
   root.querySelectorAll("[data-redeem]").forEach((b) => (b.onclick = () => redeem(+b.dataset.redeem)));
   $("#push", root).onclick = async () => { if (ps === "on") await disablePush(); else await enablePush(); render(root); };
   $("#snd", root).onclick = () => { sound.on = !sound.on; blip("tick"); render(root); };
+  $("#pw", root).onclick = changePw;
   $("#out", root).onclick = async () => { await disablePush().catch(() => {}); await sb.auth.signOut(); location.reload(); };
+}
+
+function changePw() {
+  sheet(`
+    <div class="ttl">Changer le mot de passe</div>
+    <div class="sub2">Choisis un mot de passe que vous êtes seuls à connaître, d’au moins 6 caractères.</div>
+    <label><span class="lbl">Nouveau mot de passe</span><input name="p1" type="password" autocomplete="new-password" required minlength="6" placeholder="••••••••"></label>
+    <label><span class="lbl">Encore une fois</span><input name="p2" type="password" autocomplete="new-password" required minlength="6" placeholder="••••••••"></label>
+    <div class="err" id="ferr"></div>
+    <div class="acts"><button type="button" class="btn g" data-close>Annuler</button><button type="submit" class="btn">Enregistrer</button></div>`,
+  async (f) => {
+    const p1 = f.p1.value, p2 = f.p2.value;
+    if (p1.length < 6) { $("#ferr", f).textContent = "Au moins 6 caractères."; return false; }
+    if (p1 !== p2) { $("#ferr", f).textContent = "Les deux mots de passe ne sont pas identiques."; return false; }
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    if (error) { $("#ferr", f).textContent = /same|différent|should be different/i.test(error.message) ? "C’est déjà ton mot de passe actuel." : "Impossible pour l’instant. Réessaie."; return false; }
+    blip("pay"); toast("Mot de passe changé");
+  });
 }

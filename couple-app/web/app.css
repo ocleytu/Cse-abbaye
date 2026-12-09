@@ -646,3 +646,16 @@ html{height:100%}
 .cash-i svg{width:22px;height:22px}
 .cash .at{flex:1;min-width:0;display:grid}.cash .at b{font-weight:600}.cash .at span{font-size:13px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){.pring circle+circle{transition:none}}
+
+/* Connexion par nom + mot de passe */
+.login .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 4px}
+.whob{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;border:1px solid #ffffff1f;background:#ffffff0f;color:#fff;font:600 16px var(--txt);text-align:left;transition:transform .12s,background .15s,box-shadow .15s}
+.whob:active{transform:scale(.97)}
+.whob .wa{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 14px var(--round);background:linear-gradient(135deg,#0A84FF,#5E5CE6);color:#fff}
+.whob[data-slot=g] .wa{background:linear-gradient(135deg,#FF375F,#BF5AF2)}
+.whob.on{background:#fff;color:#000;box-shadow:0 8px 22px #0006}
+.whob.on .wa{color:#fff}
+.pwrap{position:relative;display:block}
+.pwrap input{width:100%}
+.peye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:18px;line-height:1;padding:8px;cursor:pointer;opacity:.7}
+.login .hint{font:400 13px/1.35 var(--txt);color:#ffffff8c;margin-top:2px}

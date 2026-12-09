@@ -17,62 +17,62 @@ let current = null;
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
-/* ---------- connexion par e-mail (code à 6 chiffres ou lien magique) ---------- */
+/* ---------- connexion par mot de passe (un nom + un mot de passe, sans e-mail) ---------- */
+// Identifiants internes : ne servent qu'à la connexion, aucun e-mail n'est envoyé.
+const ACCOUNTS = [
+  { slot: "c", name: "Cleyton", email: "cleyton@nous.app" },
+  { slot: "g", name: "Garence", email: "garence@nous.app" },
+];
+const LAST = "nous-who";
+
 function loginScreen(msg = "") {
   $("#nav").hidden = true; $("#fab").hidden = true;
+  let who = ACCOUNTS.find((a) => a.slot === localStorage.getItem(LAST)) || ACCOUNTS[0];
   app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1 class="wordmark">Nous<i></i></h1><p>Cleyton & Garence · depuis le 11.11.2025</p></div>
-    <form id="lf"><div class="lbl">Connexion</div>
-      <label><span class="sub2">Ton adresse e-mail</span><input name="email" type="email" autocomplete="email" required placeholder="toi@exemple.fr"></label>
-      <button class="btn">Recevoir mon code</button><div class="err" id="lerr">${esc(msg)}</div></form></div>`;
+    <form id="lf"><div class="lbl">Qui se connecte ?</div>
+      <div class="who" role="group" aria-label="Qui se connecte">
+        ${ACCOUNTS.map((a) => `<button type="button" class="whob${a.slot === who.slot ? " on" : ""}" data-slot="${a.slot}" aria-pressed="${a.slot === who.slot}"><span class="wa" aria-hidden="true">${esc(a.name[0])}</span>${esc(a.name)}</button>`).join("")}
+      </div>
+      <label><span class="sub2">Mot de passe</span>
+        <span class="pwrap"><input name="pw" type="password" autocomplete="current-password" required minlength="6" placeholder="Votre mot de passe">
+        <button type="button" class="peye" id="peye" aria-label="Afficher le mot de passe">👁</button></span></label>
+      <button class="btn">Entrer</button>
+      <div class="hint" id="lhint">Première fois ? Le mot de passe que vous tapez devient le vôtre.</div>
+      <div class="err" id="lerr">${esc(msg)}</div></form></div>`;
+
+  const setWho = (slot) => { who = ACCOUNTS.find((a) => a.slot === slot); $$(".whob", app).forEach((b) => { const on = b.dataset.slot === slot; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); };
+  $$(".whob", app).forEach((b) => (b.onclick = () => setWho(b.dataset.slot)));
+  $("#peye").onclick = () => { const i = $("input[name=pw]", app); i.type = i.type === "password" ? "text" : "password"; };
+
   $("#lf").onsubmit = async (e) => {
     e.preventDefault();
-    const email = e.target.email.value.trim().toLowerCase();
-    const btn = $("button", e.target); btn.disabled = true; btn.textContent = "Envoi…";
-    const err = await sendCode(email);
-    btn.disabled = false; btn.textContent = "Recevoir mon code";
-    if (err) { $("#lerr").textContent = err; return; }
-    codeScreen(email);
-  };
-}
-// Code en attente gardé 1 h : sur iPhone, l'app peut se recharger pendant qu'on lit l'e-mail
-const PENDING = "nous-pending";
-const pending = () => { try { const p = JSON.parse(localStorage.getItem(PENDING)); return p && Date.now() - p.t < 36e5 ? p : null; } catch { return null; } };
-async function sendCode(email) {
-  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin } });
-  if (error) return /database|not allowed|autoris/i.test(error.message) ? "Cette adresse n’est pas autorisée." : /rate|seconds|security/i.test(error.message) ? "Trop de demandes. Réessaie dans une minute." : "Envoi impossible. Vérifie l’adresse.";
-  localStorage.setItem(PENDING, JSON.stringify({ email, t: Date.now() }));
-  return "";
-}
-function codeScreen(email) {
-  app.innerHTML = `<div class="login"><div class="hello"><span class="appicon xl" aria-hidden="true"></span><h1 class="wordmark">Nous<i></i></h1><p>Cleyton & Garence · depuis le 11.11.2025</p></div>
-    <form id="cf"><div class="lbl">Code reçu par e-mail</div>
-      <div class="sub2">Envoyé à ${esc(email)}. Tape les chiffres du <b>dernier</b> e-mail reçu (vérifie aussi les spams).</div>
-      <input name="code" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="10" required placeholder="123456" style="font-size:28px;letter-spacing:6px;text-align:center">
-      <button class="btn">Entrer</button><button type="button" class="btn g" id="again">Renvoyer un code</button><button type="button" class="btn g" id="back">Changer d’adresse</button><div class="err" id="lerr"></div></form></div>`;
-  $("#back").onclick = () => { localStorage.removeItem(PENDING); loginScreen(); };
-  const again = $("#again");
-  const cool = (n) => { again.disabled = n > 0; again.textContent = n > 0 ? `Renvoyer un code (${n} s)` : "Renvoyer un code"; if (n > 0) setTimeout(() => cool(n - 1), 1000); };
-  cool(Math.max(0, 60 - Math.round((Date.now() - (pending()?.t || 0)) / 1000)));
-  again.onclick = async () => {
-    again.disabled = true;
-    const err = await sendCode(email);
-    $("#lerr").textContent = err || "Nouveau code envoyé. Utilise celui-ci, l’ancien ne marche plus.";
-    if (!err) cool(60); else again.disabled = false;
-  };
-  $("#cf").onsubmit = async (e) => {
-    e.preventDefault();
-    const token = e.target.code.value.replace(/\D/g, "");
-    if (token.length < 6) { $("#lerr").textContent = "Le code contient au moins 6 chiffres."; return; }
-    const btn = $("button", e.target); btn.disabled = true; btn.textContent = "Vérification…";
-    let error;
-    for (const type of ["email", "magiclink", "signup"]) {
-      ({ error } = await sb.auth.verifyOtp({ email, token, type }));
-      if (!error || /rate|seconds/i.test(error.message)) break;
-    }
+    const pw = e.target.pw.value;
+    if (pw.length < 6) { $("#lerr").textContent = "Le mot de passe fait au moins 6 caractères."; return; }
+    const btn = $("button.btn", e.target); btn.disabled = true; btn.textContent = "Connexion…";
+    $("#lerr").textContent = "";
+    localStorage.setItem(LAST, who.slot);
+    const err = await signIn(who.email, pw);
     btn.disabled = false; btn.textContent = "Entrer";
-    if (error) $("#lerr").textContent = /rate|seconds/i.test(error.message) ? "Trop d’essais. Attends une minute." : "Ce code ne marche pas. Vérifie que c’est celui du dernier e-mail, ou demande-en un nouveau.";
-    else localStorage.removeItem(PENDING);
+    if (err) $("#lerr").textContent = err;
   };
+}
+
+// 1re connexion d'un compte = création du mot de passe ; ensuite = vérification.
+async function signIn(email, password) {
+  let { error } = await sb.auth.signInWithPassword({ email, password });
+  if (!error) return "";
+  if (/confirm/i.test(error.message)) return "Compte à activer côté réglages. Préviens Cleyton.";
+  if (!/invalid login|credentials/i.test(error.message)) return "Connexion impossible. Réessaie dans un instant.";
+  // Identifiants refusés : soit c'est la toute première fois (on crée le compte), soit le mot de passe est faux.
+  const up = await sb.auth.signUp({ email, password });
+  if (!up.error) {
+    if (up.data.session) return "";                 // compte créé et connecté
+    return "Compte presque prêt : il reste à activer la connexion côté réglages (je t’explique).";
+  }
+  if (/already|registered|exists/i.test(up.error.message)) return "Mot de passe incorrect.";
+  if (/not allowed|autoris|member/i.test(up.error.message)) return "Ce compte n’a pas accès à Nous.";
+  if (/at least|6 char|weak|short/i.test(up.error.message)) return "Mot de passe trop court (6 caractères minimum).";
+  return "Connexion impossible. Réessaie dans un instant.";
 }
 
 /* ---------- démarrage ---------- */
@@ -82,7 +82,7 @@ async function start(session) {
   app.innerHTML = '<div class="spinner">Chargement de la partie…</div>';
   state.email = session.user.email;
   const { data: slot } = await sb.rpc("my_slot");
-  if (!slot) { await sb.auth.signOut(); started = false; return loginScreen("Cette adresse n’a pas accès à Nous."); }
+  if (!slot) { await sb.auth.signOut(); started = false; return loginScreen("Ce compte n’a pas accès à Nous."); }
   state.me = slot;
   await loadAll();
   app.innerHTML = Object.keys(VIEWS).map((k) => `<section class="view" id="v-${k}" hidden></section>`).join("");
@@ -116,5 +116,5 @@ $("#win").onclick = () => $("#win").classList.remove("on");
 
 sb.auth.onAuthStateChange((ev, session) => { if (session && !started) start(session); });
 const { data: { session } } = await sb.auth.getSession();
-if (session) start(session); else if (pending()) codeScreen(pending().email); else loginScreen();
+if (session) start(session); else loginScreen();
 addEventListener("offline", () => toast("Hors connexion : les changements ne seront pas enregistrés"));
