@@ -1,4 +1,4 @@
-import { avatar, $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
+import { glyph, tile, avatar, $, esc, state, name, other, ini, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, confirmTap, euro, today, fmtDay, balance, goalSaved, startOfMonth, emit } from "../core.js";
 
 const CATS = ["Resto", "Courses", "Sorties", "Voyage", "Maison", "Transport", "Cadeaux", "Autre"];
 let showAll = false;
@@ -13,31 +13,34 @@ export function render(root) {
   const goals = state.goals.filter((g) => !g.archived);
   const list = showAll ? state.expenses : state.expenses.slice(0, 15);
 
+  const CI = { Resto: ["#FF9F0A", "M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 7h3"], Courses: ["#30D158", "M4 5h2l2 11h10l2-8H7"], Sorties: ["#BF5AF2", "M4 8h16v11H4zM4 8l3-4M10 8l3-4M16 8l3-4"],
+    Voyage: ["#0A84FF", "M2 16l20-8-8 12-2-5z"], Maison: ["#FF9F0A", "M4 11l8-7 8 7v9H4z"], Transport: ["#64D2FF", "M6 4h12v12H6zM6 12h12M8 20l1-4M16 20l-1-4"], Cadeaux: ["#FF375F", "M4 10h16v10H4zM2 7h20v3H2zM12 7v13"], Autre: ["#8E8E93", "M5 12h.01M12 12h.01M19 12h.01"] };
+  const ci = (c) => { const [col, d] = CI[c] || CI.Autre; return glyph(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`, col); };
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Budget</h1>${avatar()}</div>
-    <div class="card hl">
-      <div class="lbl">Solde entre nous</div>
-      ${Math.abs(bal) < 0.01 ? `<div class="big pos">Tout est réglé</div><div class="sub2">Personne ne doit rien à personne.</div>`
-        : `<div class="big ${state.me === debtor ? "neg" : "pos"}">${euro(Math.abs(bal))}</div><div class="sub2">${esc(name(debtor))} doit à ${esc(name(creditor))}</div>
-           <div class="acts"><button class="btn t" data-a="settle">Marquer comme réglé</button></div>`}
+    <div class="promo" style="background:linear-gradient(135deg,#30D158,#0A84FF)">
+      <span class="pe">Solde entre nous</span>
+      ${Math.abs(bal) < 0.01 ? `<span class="pt">Tout est réglé</span><span class="ps">Personne ne doit rien à personne.</span>`
+        : `<span class="pt big2">${euro(Math.abs(bal))}</span><span class="ps">${esc(name(debtor))} doit à ${esc(name(creditor))}</span><button class="get lt" data-a="settle">Marquer comme réglé</button>`}
     </div>
 
-    <h2>Nos projets à financer <a href="#" data-a="goal">Nouveau</a></h2>
-    ${goals.length ? goals.map((g) => { const s = goalSaved(g.id), p = Math.min(100, (s / g.target) * 100);
-      return `<div class="goal" style="margin-bottom:12px"><span class="band">${p >= 100 ? "Financé" : Math.round(p) + " %"}</span>
-        <div class="qt">${esc(g.title)}</div>${g.note ? `<div class="sub2">${esc(g.note)}</div>` : ""}
+    <div class="stats"><div><span>Ce mois-ci</span><b>${euro(total)}</b></div><div><span>Dépenses</span><b>${month.length}</b></div><div><span>Projets</span><b>${goals.length}</b></div></div>
+
+    <h2>Nos projets <a href="#" data-a="goal">Nouveau</a></h2>
+    ${goals.length ? `<div class="shelf${goals.length === 1 ? " one" : ""}">${goals.map((g) => { const s = goalSaved(g.id), p = Math.min(100, (s / g.target) * 100);
+      return `<div class="col"><div class="gcard">
+        <div class="qh">${tile("libre")}<div class="qhead"><div class="qt">${esc(g.title)}</div><div class="qs">${g.note ? esc(g.note) : g.deadline ? "Pour " + fmtDay(g.deadline, { month: "long", year: "numeric" }) : "Projet commun"}</div></div><span class="band">${p >= 100 ? "Financé" : Math.round(p) + " %"}</span></div>
         <div class="prog"><i style="width:${p}%"></i></div>
-        <div class="row"><b>${euro(s)} <span class="sub2">sur ${euro(g.target)}</span></b><span class="sub2">${g.deadline ? "Pour " + fmtDay(g.deadline, { month: "long", year: "numeric" }) : ""}</span></div>
-        <div class="acts"><button class="btn o" data-a="contrib" data-id="${g.id}">Mettre de côté</button><button class="btn g" data-a="gdel" data-id="${g.id}">${p >= 100 ? "Archiver" : "Supprimer"}</button></div></div>`; }).join("")
+        <div class="row"><b>${euro(s)} <span class="sub2">sur ${euro(g.target)}</span></b><span class="phr"><button class="get" data-a="gdel" data-id="${g.id}" style="min-width:0;color:var(--mute)">${p >= 100 ? "Archiver" : "Retirer"}</button><button class="get" data-a="contrib" data-id="${g.id}">Épargner</button></span></div></div></div>`; }).join("")}</div>`
       : `<div class="empty">Un voyage, un canapé, un week-end… Créez votre premier projet et financez-le ensemble.</div>`}
 
-    <h2>Ce mois-ci <span class="lbl">${euro(total)}</span></h2>
-    ${byCat.length ? `<div class="card bars">${byCat.map(([c, v]) => `<div class="b"><span>${c}</span><span class="tr"><i style="width:${(v / max) * 100}%"></i></span><span>${euro(v)}</span></div>`).join("")}</div>` : `<div class="empty">Aucune dépense ce mois-ci.</div>`}
+    <h2>Par catégorie</h2>
+    ${byCat.length ? `<div class="lst">${byCat.map(([c, v]) => `<div class="ar">${ci(c)}<span class="at"><b>${c}</b><span class="tr"><i style="width:${(v / max) * 100}%;background:${(CI[c] || CI.Autre)[0]}"></i></span></span><span class="amt">${euro(v)}</span></div>`).join("")}</div>` : `<div class="empty">Aucune dépense ce mois-ci.</div>`}
 
     <h2>Dépenses</h2>
-    <div class="list">${list.map((e) => `<div class="item"><span class="av ${e.paid_by === "g" ? "g" : ""}" style="width:40px;height:40px">${ini(e.paid_by)}</span>
-      <div><div class="t">${esc(e.label)}</div><div class="s">${e.split === "settle" ? "Remboursement" : esc(e.category)} · ${fmtDay(e.day)} · ${e.split === "half" ? "50/50" : e.split === "settle" ? `${esc(name(e.paid_by))} → ${esc(name(other(e.paid_by)))}` : "pour " + esc(name(other(e.paid_by)))}</div></div>
-      <div><div class="amt">${euro(e.amount)}</div><button class="del" data-a="edel" data-id="${e.id}">Supprimer</button></div></div>`).join("") || `<div class="empty">Ajoutez votre première dépense partagée.</div>`}</div>
+    ${list.length ? `<div class="lst">${list.map((e) => `<div class="ar">${ci(e.split === "settle" ? "Autre" : e.category)}
+      <span class="at"><b>${esc(e.label)}</b><span>${esc(name(e.paid_by))} · ${fmtDay(e.day)} · ${e.split === "half" ? "50/50" : e.split === "settle" ? "remboursement" : "pour " + esc(name(other(e.paid_by)))}</span></span>
+      <span class="amtc"><span class="amt">${euro(e.amount)}</span><button class="del" data-a="edel" data-id="${e.id}">Supprimer</button></span></div>`).join("")}</div>` : `<div class="empty">Ajoutez votre première dépense partagée.</div>`}
     ${!showAll && state.expenses.length > 15 ? `<button class="btn g" data-a="all" style="width:100%;margin-top:10px">Tout afficher (${state.expenses.length})</button>` : ""}
   </div>`;
 }

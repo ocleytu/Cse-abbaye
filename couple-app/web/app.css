@@ -493,3 +493,66 @@ input:focus,textarea:focus{box-shadow:0 0 0 2px var(--blue)}
 .phr{display:flex;gap:10px;align-items:center}
 .icb.loc{background:var(--fill2);color:var(--blue);width:36px;height:36px}
 .icb.loc svg{width:17px;height:17px}
+
+/* ——— écrans façon App Store : listes, fiches, infos ——— */
+.tile.sm{width:40px;height:40px;border-radius:10px}.tile.sm svg{width:22px;height:22px}
+.lst{background:var(--card);border-radius:22px;padding:4px 16px}
+.lst>.ar,.lst>.ev{padding:10px 0}
+.lst .ar+.ar::before,.lst .ev+.ev::before{left:52px}
+.lst .ev+.ev{position:relative}.lst .ev+.ev::before{content:"";position:absolute;left:68px;right:0;top:0;height:.5px;background:var(--sep)}
+.ar .amt{font:600 16px var(--round);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.amtc{display:grid;justify-items:end;gap:0}
+.at .tr{display:block;height:5px;border-radius:3px;background:var(--fill);margin-top:7px;overflow:hidden}.at .tr i{display:block;height:100%;border-radius:3px}
+.at em{font-style:normal;font-weight:600}
+.chev{color:var(--faint);font-size:22px;line-height:1}
+/* fiche mission */
+.q{padding:16px}
+.q .qh{gap:14px;align-items:flex-start}
+.qhead{flex:1;min-width:0}
+.q .qt{font:600 17px/1.25 var(--txt)}
+.qs{font:400 13px/1.3 var(--txt);color:var(--mute);margin-top:2px}
+.q .like{margin:6px 0 0;font-size:13px}
+.q .msg{margin:12px 0 0;font-size:15px}
+.q .photo{margin-left:0;width:100%}
+.q .acts{margin:14px 0 0}
+.q .acts .btn{min-height:44px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:12px;border-top:.5px solid var(--sep)}
+.info>div{display:grid;justify-items:center;text-align:center;gap:2px;padding:0 6px}
+.info>div+div{border-left:.5px solid var(--sep)}
+.info span{font:600 10.5px var(--txt);text-transform:uppercase;letter-spacing:.03em;color:var(--faint)}
+.info b{font:700 20px/1.2 var(--round);color:var(--mute);letter-spacing:-.02em}
+.info b.sm{font-size:15px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.info b svg{width:18px;height:18px;vertical-align:-3px}
+.info small{font:400 12px var(--txt);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.info .stars svg{width:11px;height:11px}
+.dish{margin:10px 0 0;font-size:13.5px;color:var(--mute)}
+.q[data-cat=mensi] .tile{box-shadow:0 0 0 2px #ff375f66}
+/* budget */
+.pt.big2{font:700 40px/1.05 var(--round);letter-spacing:-.03em}
+.promo button.get{border:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;background:var(--card);border-radius:22px;padding:14px 0}
+.stats>div{display:grid;justify-items:center;gap:2px}.stats>div+div{border-left:.5px solid var(--sep)}
+.stats span{font:600 10.5px var(--txt);text-transform:uppercase;letter-spacing:.03em;color:var(--faint)}
+.stats b{font:700 19px var(--round);letter-spacing:-.02em;color:var(--mute);white-space:nowrap}
+.gcard{background:var(--card);border-radius:22px;padding:16px}
+.gcard .qh{display:flex;gap:12px;align-items:flex-start}
+.gcard .band{background:#30d15826;color:var(--green)}
+button.get{border:0;cursor:pointer}
+/* agenda */
+.caltile{flex:none;width:56px;height:56px;border-radius:22.5%;background:#fff;display:grid;grid-template-rows:auto 1fr;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 .5px #0000001a}
+.caltile i{font:600 10px/1 var(--txt);font-style:normal;color:#FF3B30;text-transform:capitalize;padding-top:7px}
+.caltile b{font:300 30px/1.1 var(--disp);color:#000;letter-spacing:-.03em}
+.ev .ar{padding:0}
+.ev .at span{white-space:normal}
+.evn{margin:8px 0 0 68px;font-size:14px;color:#ebebf5cc}
+.evf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0 68px;font-size:12.5px;color:var(--faint)}
+.evf .del{min-height:28px;font-size:13px}
+/* carte */
+.mapbox{margin:0;border-radius:22px;overflow:hidden;height:min(48dvh,400px)}
+.mrow{width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit}
+.thumb{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background-size:cover;background-position:center}
+.thumb svg{width:26px;height:26px}
+.mrow .at span{white-space:nowrap}
+.shelf.one{grid-auto-columns:100%}
+.gcard .row{flex-wrap:wrap;row-gap:8px}
+.gcard .row b{white-space:nowrap}

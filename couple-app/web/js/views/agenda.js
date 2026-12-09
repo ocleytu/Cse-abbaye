@@ -1,4 +1,4 @@
-import { avatar, $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
+import { glyph, calTile, avatar, $, esc, state, name, ICON, db, sb, notify, toast, blip, sheet, chip, chipVal, confirmTap, relDays, emit } from "../core.js";
 
 const KIND = { rdv: "Rendez-vous", anniv: "Anniversaire", idee: "Idée de sortie", rappel: "Rappel" };
 const REMIND = [["", "Aucun"], ["60", "1 h avant"], ["1440", "1 jour avant"], ["10080", "1 semaine avant"]];
@@ -16,22 +16,19 @@ export function nextOccurrence(e) {
 
 const localDT = (d) => { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 
+const KCOL = { rdv: "#0A84FF", anniv: "#FF375F", idee: "#30D158", rappel: "#FF9F0A" };
 function card(e) {
   const at = e.starts_at ? nextOccurrence(e) : null;
   const years = e.kind === "anniv" && at ? at.getFullYear() - new Date(e.starts_at).getFullYear() : 0;
-  const cal = at ? `<div class="cal"><span>${at.toLocaleDateString("fr-FR", { weekday: "short" })}</span><b>${at.getDate()}</b><span>${at.toLocaleDateString("fr-FR", { month: "short" })}</span></div>`
-    : `<div class="cal"><span>Idée</span><b>?</b><span>à caler</span></div>`;
-  return `<div class="evt ${e.kind}">${cal}<div>
-    <div class="lbl">${KIND[e.kind]}${years > 0 ? ` · ${years} an${years > 1 ? "s" : ""}` : ""}</div>
-    <div class="ttl">${esc(e.title)}</div>
-    ${at ? `<div class="meta">${ICON.clock}${e.kind === "anniv" ? relDays(at) : at.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + " · " + relDays(at)}</div>` : ""}
-    ${e.place ? `<div class="meta">${ICON.pin}${esc(e.place)}</div>` : ""}
-    ${e.note ? `<p class="msg" style="font-size:14px">${esc(e.note)}</p>` : ""}
-    ${e.remind_minutes && e.kind !== "anniv" && at && at > new Date() ? `<div class="meta">Rappel ${REMIND.find((r) => r[0] == e.remind_minutes)?.[1].toLowerCase() || ""}</div>` : ""}
-    <div class="acts">${e.kind === "idee" ? `<button class="btn o" data-a="plan" data-id="${e.id}">Planifier</button>` : `<button class="btn g" data-a="edit" data-id="${e.id}">Modifier</button>`}
-      <button class="btn g" data-a="del" data-id="${e.id}">Supprimer</button></div>
-    <div class="sub2" style="margin-top:6px">Ajouté par ${esc(name(e.created_by))}</div>
-  </div></div>`;
+  const when = at ? (e.kind === "anniv" ? relDays(at) : at.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + " · " + relDays(at)) : "À caler";
+  return `<div class="ev">
+    <div class="ar">${at ? calTile(at) : glyph('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>', KCOL.idee)}
+      <span class="at"><b>${esc(e.title)}</b><span><em style="color:${KCOL[e.kind]}">${KIND[e.kind]}${years > 0 ? ` · ${years} an${years > 1 ? "s" : ""}` : ""}</em> · ${esc(when)}</span>
+      ${e.place ? `<span>${esc(e.place)}</span>` : ""}</span>
+      ${e.kind === "idee" ? `<button class="get" data-a="plan" data-id="${e.id}">Planifier</button>` : `<button class="get" data-a="edit" data-id="${e.id}">Modifier</button>`}</div>
+    ${e.note ? `<p class="evn">${esc(e.note)}</p>` : ""}
+    <div class="evf"><span>${e.remind_minutes && e.kind !== "anniv" && at && at > new Date() ? `Rappel ${REMIND.find((r) => r[0] == e.remind_minutes)?.[1].toLowerCase() || ""} · ` : ""}Ajouté par ${esc(name(e.created_by))}</span><button class="del" data-a="del" data-id="${e.id}">Supprimer</button></div>
+  </div>`;
 }
 
 export function render(root) {
@@ -46,7 +43,11 @@ export function render(root) {
   root.innerHTML = `<div class="page">
     <div class="ph"><h1>Agenda</h1>${avatar()}</div>
     <div class="seg">${[["avenir", "À venir"], ["idees", "Idées de sorties"], ["passes", "Passés"]].map(([k, l]) => `<button data-t="${k}" aria-pressed="${k === tab}">${l}${k === "idees" && lists.idees.length ? `<em>${lists.idees.length}</em>` : ""}</button>`).join("")}</div>
-    ${L.length ? L.map(card).join("") : `<div class="empty">${tab === "idees" ? "Notez ici les sorties qui vous font envie, sans date." : tab === "passes" ? "Vos dates passées s’afficheront ici." : "Rien de prévu. Ajoutez une date, un anniversaire ou un rappel."}</div>`}
+    ${tab === "avenir" && L[0] ? (() => { const e = L[0], at = nextOccurrence(e); return `<div class="promo" style="background:linear-gradient(135deg,${e.kind === "anniv" ? "#FF375F,#FF9F0A" : "#0A84FF,#5E5CE6"})">
+      <span class="pe">Prochainement · ${relDays(at)}</span><span class="pt">${esc(e.title)}</span>
+      <span class="ps">${at.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}${e.kind !== "anniv" ? " à " + at.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : ""}${e.place ? " · " + esc(e.place) : ""}</span>
+      <button class="get lt" data-a="edit" data-id="${e.id}">Modifier</button></div>`; })() : ""}
+    ${L.length ? `<div class="lst">${L.map(card).join("")}</div>` : `<div class="empty">${tab === "idees" ? "Notez ici les sorties qui vous font envie, sans date." : tab === "passes" ? "Vos dates passées s’afficheront ici." : "Rien de prévu. Ajoutez une date, un anniversaire ou un rappel."}</div>`}
   </div>`;
 }
 

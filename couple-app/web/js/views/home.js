@@ -1,14 +1,9 @@
-import { avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
+import { GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
 
 const WEEK_GOAL = 5; // missions par semaine pour fermer son anneau
-export const GRAD = {
-  resto: "#FF9F0A,#FF375F", salle: "#34C759,#30B0C7", cine: "#BF5AF2,#5E5CE6", abbaye: "#5E5CE6,#0A84FF",
-  apero: "#FFD60A,#FF9F0A", libre: "#FF375F,#BF5AF2", mensi: "#FF375F,#FF9F0A",
-};
-export const tile = (k, size = "") => `<span class="tile ${size}" style="background:linear-gradient(160deg,${GRAD[k] || GRAD.libre})">${(CATS[k] || CATS.libre).i}</span>`;
 const PITCH = {
   resto: "Une table à tester, une note sur 5", salle: "On s’entraîne à deux", cine: "Un film, un plaid, nous",
   abbaye: "Petites quêtes au travail", apero: "Champagne ou gin ?", libre: "Tout ce qui fait plaisir",

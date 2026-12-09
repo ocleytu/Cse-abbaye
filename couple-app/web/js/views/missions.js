@@ -1,4 +1,4 @@
-import { avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
+import { tile, avatar, $, $$, esc, state, name, other, ini, IL, ICON, DIFF, CATS, ABBEY, db, sb, notify, toast, blip, win, checkLevelUp, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, relDays, parseDay, emit } from "../core.js";
 
 const BAND = { new: "Nouvelle", accepted: "En cours", done: "À valider", validated: "Validée" };
 // idées par catégorie : [titre, message, difficulté, à deux ?]
@@ -49,14 +49,18 @@ export function questCard(q, compact = false) {
   }
   const band = both && q.status === "new" ? "À deux" : BAND[q.status];
   const c = CATS[q.category] || CATS.libre;
+  const who = both ? (isSender ? "À deux · proposée par toi" : "À deux · de " + name(q.from_slot)) : isSender ? "Pour " + name(q.to_slot) : "De " + name(q.from_slot);
   return `<article class="q" data-st="${q.status}" data-cat="${esc(q.category)}">
-  ${q.category && q.category !== "libre" ? `<div class="cat ${esc(q.category)}">${c.i}${c.l}</div>` : ""}
-  <div class="qh"><span class="av ${q.from_slot === "g" ? "g" : ""}">${ini(q.from_slot)}</span><div class="qt">${esc(q.title)}</div><span class="band">${band}</span></div>
-  <div class="like">+${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div>
+  <div class="qh">${tile(q.category || "libre")}<div class="qhead"><div class="qt">${esc(q.title)}</div><div class="qs">${esc(who)} · ${esc(c.l)}</div>
+    <div class="like">${ICON.heart}<b>${both ? "Bon pour nous deux" : IL[q.from_slot]}</b></div></div><span class="band">${band}</span></div>
   ${q.message && !compact ? `<p class="msg">${esc(q.message)}</p>` : ""}
-  ${q.rating ? `<p class="msg">${stars(q.rating)}${q.dish ? ` · ${esc(q.dish)}` : ""}</p>` : ""}
   ${q.proof_path && !compact ? `<img class="photo" style="margin-top:10px;max-height:240px" data-photo="${esc(q.proof_path)}" alt="Preuve photo">` : ""}
-  <div class="foot"><span>${q.place ? ICON.pin + esc(q.place) : ICON.clock + esc(dueLabel(q))}</span>${q.place && q.due ? `<span>${ICON.clock}${esc(dueLabel(q))}</span>` : ""}<span class="xpb">${q.xp} pts</span></div>
+  <div class="info">
+    <div><span>Points</span><b>${q.xp}</b><small>${esc(DIFF[q.difficulty]?.[0] || "")}</small></div>
+    <div><span>Échéance</span><b class="sm">${esc(q.due ? dueLabel(q) : "Libre")}</b><small>${q.due ? fmtDay(q.due, { day: "numeric", month: "short" }) : "sans date"}</small></div>
+    ${q.rating ? `<div><span>Note</span><b>${q.rating},0</b><small>${stars(q.rating)}</small></div>` : `<div><span>Lieu</span><b class="sm">${q.place ? ICON.pin : "–"}</b><small>${esc(q.place || "partout")}</small></div>`}
+  </div>
+  ${q.rating && q.dish ? `<p class="dish">Plat : ${esc(q.dish)}${q.place ? " · " + esc(q.place) : ""}</p>` : ""}
   ${a ? `<div class="acts">${a}</div>` : ""}</article>`;
 }
 

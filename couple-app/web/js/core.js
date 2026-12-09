@@ -30,6 +30,14 @@ export const CATS = {
   apero: { l: "Apéro", i: ic("M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M9 21h6M10 6h4") },
   mensi: { l: "Mensiversaire", i: ic("M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z") },
 };
+export const GRAD = {
+  resto: "#FF9F0A,#FF375F", salle: "#34C759,#30B0C7", cine: "#BF5AF2,#5E5CE6", abbaye: "#5E5CE6,#0A84FF",
+  apero: "#FFD60A,#FF9F0A", libre: "#FF375F,#BF5AF2", mensi: "#FF375F,#FF9F0A",
+};
+export const tile = (k, size = "") => `<span class="tile ${size}" style="background:linear-gradient(160deg,${GRAD[k] || GRAD.libre})">${(CATS[k] || CATS.libre).i}</span>`;
+// pastille ronde de couleur avec pictogramme (listes façon iOS)
+export const glyph = (svg, col) => `<span class="tile sm" style="background:${col}">${svg}</span>`;
+export const calTile = (d) => `<span class="caltile"><i>${d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")}</i><b>${d.getDate()}</b></span>`;
 export const avatar = () => `<a class="me" href="#profil" aria-label="Compte, trophées et réglages"><span class="av ${state.me === "g" ? "g" : ""}">${state.me === "g" ? "G" : "C"}</span></a>`;
 export const other = (s) => (s === "c" ? "g" : "c");
 export const ini = (s) => (s === "c" ? "C" : "G");

@@ -1,6 +1,8 @@
 import { avatar, $, esc, state, ABBEY, name, db, sb, notify, toast, blip, sheet, chip, chipVal, uploadPhoto, fillPhotos, confirmTap, today, fmtDay, emit } from "../core.js";
 
 const KIND = { date: "Date", voyage: "Voyage", moment: "Moment", resto: "Resto" };
+const mi = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const MI = { date: mi("M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"), voyage: mi("M2 16l20-8-8 12-2-5z"), moment: mi("M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"), resto: mi("M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 7h3") };
 const COL = { date: "#FF375F", voyage: "#0A84FF", moment: "#BF5AF2", resto: "#FF9F0A" };
 import { stars } from "./missions.js";
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>';
@@ -13,18 +15,18 @@ export function render(root) {
     root.innerHTML = `<div class="page">
       <div class="ph"><h1>Carte</h1><span class="phr"><button class="icb loc" id="locate" aria-label="Autour de moi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3L3 10.5l7.5 2.9L13.4 21z"/></svg></button>${avatar()}</span></div>
       <div class="sub2" style="margin-bottom:10px">Paris et l’Abbaye : nos dates, nos restos, nos moments.</div>
-      <div class="mapbtns"><button class="btn g" id="goParis">Paris</button><button class="btn g" id="goAbbey">L’Abbaye</button><button class="btn g" id="goAll">Tout voir</button></div>
+      <div class="seg"><button id="goParis" aria-pressed="true">Paris</button><button id="goAbbey" aria-pressed="false">L’Abbaye</button><button id="goAll" aria-pressed="false">Tout voir</button></div>
       <div class="mapbox"><div id="lmap" role="application" aria-label="Carte des souvenirs"></div><div class="maphint" id="hint">Touchez la carte pour placer le souvenir</div></div>
-      <div class="legend">${Object.entries(KIND).map(([k, l]) => `<span><i style="background:${COL[k]}"></i>${l}${k === "resto" ? "s testés" : ""}</span>`).join("")}<span><i style="background:#1c1c1e;border:1.5px solid #dcc38e"></i>Abbaye</span></div>
+      <div class="legend">${Object.entries(KIND).map(([k, l]) => `<span><i style="background:${COL[k]}"></i>${l}${k === "resto" ? "s testés" : ""}</span>`).join("")}<span><i style="background:#1c1c1e;border:1.5px solid #5E5CE6"></i>Abbaye</span></div>
       <h2>Souvenirs <span class="lbl" id="mcount"></span></h2><div id="mlist"></div></div>`;
     initMap(root);
   }
   drawMarkers();
   $("#mcount", root).textContent = state.memories.length ? `${state.memories.length} sur la carte` : "";
-  $("#mlist", root).innerHTML = state.memories.length ? state.memories.map((m) => `<button class="mem" data-id="${m.id}">
-      <span class="ph2" ${m.photo_path ? `data-photo="${esc(m.photo_path)}"` : ""}></span>
-      <span><span class="lbl" style="color:${COL[m.kind]}">${KIND[m.kind]} · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
-      <span class="qt" style="display:block">${esc(m.title)}</span>${m.rating ? `<span class="sub2" style="display:block">${stars(m.rating)}${m.dish ? " · " + esc(m.dish) : ""}</span>` : ""}${m.note && !m.rating ? `<span class="sub2" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.note)}</span>` : ""}</span></button>`).join("")
+  $("#mlist", root).innerHTML = state.memories.length ? `<div class="lst">${state.memories.map((m) => `<button class="ar mrow" data-id="${m.id}">
+      <span class="thumb" style="background-color:${COL[m.kind]}" ${m.photo_path ? `data-photo="${esc(m.photo_path)}"` : ""}>${m.photo_path ? "" : MI[m.kind]}</span>
+      <span class="at"><b>${esc(m.title)}</b><span><em style="color:${COL[m.kind]}">${KIND[m.kind]}</em> · ${fmtDay(m.day, { day: "numeric", month: "long", year: "numeric" })}</span>
+      ${m.rating ? `<span>${stars(m.rating)}${m.dish ? " · " + esc(m.dish) : ""}</span>` : m.note ? `<span>${esc(m.note)}</span>` : ""}</span><span class="chev">›</span></button>`).join("")}</div>`
     : `<div class="empty">Votre carte est vide. Ajoutez votre premier souvenir avec le bouton en bas.</div>`;
   fillPhotos($("#mlist", root));
   setTimeout(() => map && map.invalidateSize(), 50);
@@ -42,6 +44,8 @@ function initMap(root) {
   layer = L.layerGroup().addTo(map);
   L.marker([ABBEY.lat, ABBEY.lng], { icon: L.divIcon({ className: "", html: '<div class="abbey"><svg viewBox="0 0 24 24" fill="none" stroke="#5E5CE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10M12 4V1M10.5 2.5h3M10 21v-5h4v5"/></svg></div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 500 })
     .bindTooltip("Abbaye des Vaux de Cernay · notre travail", { direction: "top", offset: [0, -16] }).addTo(map);
+  const segp = (id) => root.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.id === id));
+  root.querySelector(".seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) segp(b.id); });
   $("#goParis", root).onclick = () => map.setView([48.8566, 2.3522], 12);
   $("#goAbbey", root).onclick = () => map.setView([ABBEY.lat, ABBEY.lng], 14);
   $("#goAll", root).onclick = () => map.fitBounds(L.latLngBounds([[48.8566, 2.3522], [ABBEY.lat, ABBEY.lng], ...state.memories.map((m) => [m.lat, m.lng])]).pad(0.15));
@@ -51,7 +55,7 @@ function initMap(root) {
     navigator.geolocation.getCurrentPosition((p) => map.setView([p.coords.latitude, p.coords.longitude], 15), () => toast("Localisation refusée"), { enableHighAccuracy: true, timeout: 8000 });
   };
   $("#mlist", root).addEventListener("click", (e) => {
-    const b = e.target.closest(".mem"); if (!b) return;
+    const b = e.target.closest(".mrow"); if (!b) return;
     const m = state.memories.find((x) => x.id === b.dataset.id);
     if (m) { map.setView([m.lat, m.lng], 15); window.scrollTo({ top: 0, behavior: "smooth" }); openMemory(m); }
   });
