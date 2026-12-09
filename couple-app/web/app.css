@@ -587,3 +587,10 @@ button.get{border:0;cursor:pointer}
 .steps .lst .ar+.ar::before{left:48px}
 .get.used{color:var(--faint);background:none}
 .lock{font-size:14px;opacity:.5}
+
+/* Comme les apps Apple : pas de rebond quand il n'y a rien à faire défiler */
+html,body{overscroll-behavior:none}
+html{height:100%}
+.wrap:has(.login){padding-bottom:0}
+.sheet{overscroll-behavior:none;touch-action:none}
+.sheet form{overscroll-behavior:contain;touch-action:pan-y}
