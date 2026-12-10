@@ -159,13 +159,13 @@ export function render(root) {
     <div class="sub2" style="margin-top:6px">Chaque semaine compte : jusqu’à ${pace.weekCap} pts, pas plus (on ne monte pas de niveau en une soirée). Une semaine entière sans mission, et le couple perd ${IDLE_PENALTY} pts.</div>
 
     <div class="wg">
-      <a class="w" href="#agenda">
-        <div class="wh" style="color:#FF453A">${next ? esc(next.at.toLocaleDateString("fr-FR", { weekday: "long" })) : "Agenda"}</div>
+      <a class="w wev" href="#agenda">
+        <div class="wh">${next ? esc(next.at.toLocaleDateString("fr-FR", { weekday: "long" })) : "Agenda"}</div>
         ${next ? `<div class="wn">${next.at.getDate()}</div><div class="wt">${esc(next.e.title)}</div>
           <div class="ws">${next.e.kind === "anniv" ? "Anniversaire" : fmtTime(next.at.toISOString())} · ${relDays(next.at)}</div>`
         : `<div class="wn">–</div><div class="ws">Rien de prévu</div>`}</a>
-      <a class="w" href="#budget">
-        <div class="wh" style="color:#30D158">Budget</div>
+      <a class="w wbg" href="#budget">
+        <div class="wh">Budget</div>
         <div class="wn sm">${owe ? euro(Math.abs(bal)) : "0 €"}</div>
         <div class="ws">${owe ? `${esc(name(owe))} doit à ${esc(name(owe === "c" ? "g" : "c"))}` : "Vous êtes à l’équilibre"}</div></a>
     </div>
