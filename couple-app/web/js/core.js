@@ -117,6 +117,36 @@ export const STAGES = [
   [20, "Mariage", "Le grand oui. La suite, c’est à vous de l’écrire."],
 ];
 export const TITLES = STAGES.map(([l, t]) => [l, t]);
+/* Un bon « expérience » à CHAQUE niveau (2 → 20) : petites attentions fréquentes,
+   grandes récompenses aux paliers. coquin:true = bon intime, affiché avec tact. */
+export const LEVEL_REWARDS = {
+  2:  ["Massage express", "Un massage de 15 minutes, sans téléphone."],
+  3:  ["Petit-déjeuner au lit", "Servi par l’autre, un matin tranquille."],
+  4:  ["Soirée « oui à tout »", "L’autre choisit tout : film, dîner, plaid."],
+  5:  ["Soirée surprise", "Organisée par celui qui a le moins de points."],
+  6:  ["Cadeau surprise", "Un petit cadeau, budget fixé ensemble."],
+  7:  ["Dîner de rêve", "Le restaurant dont vous rêvez tous les deux."],
+  8:  ["Carte coquine", "Une soirée à deux, l’autre mène le jeu.", true],
+  9:  ["Bain à deux", "Bougies, musique, rien que vous."],
+  10: ["Week-end surprise", "Destination secrète, préparée par l’un pour l’autre."],
+  11: ["« Tu commandes ce soir »", "L’autre dit oui à une envie.", true],
+  12: ["Journée sans écrans", "24 heures rien que vous deux."],
+  13: ["Séance photo", "Un vrai moment de couple en images."],
+  14: ["Nuit à l’hôtel", "Changer de décor, juste une nuit."],
+  15: ["Un fantasme", "Choisi par celui qui franchit le palier.", true],
+  16: ["Les alliances", "Aller les regarder, juste pour rêver."],
+  17: ["Lettre d’amour", "Écrite à la main, lue à voix haute."],
+  18: ["Mini lune de miel", "Un week-end rien que pour l’amour."],
+  19: ["Première date, encore", "Refaire votre tout premier rendez-vous."],
+  20: ["Mariage", "Le grand oui. La suite, c’est à vous de l’écrire."],
+};
+export function rewardList(L = levelInfo().L) {
+  const used = new Set(state.rewards.map((r) => r.stage));
+  return Object.entries(LEVEL_REWARDS).map(([lv, [t, d, coquin]]) => {
+    const l = +lv;
+    return { level: l, title: t, desc: d, coquin: !!coquin, state: used.has(l) ? "used" : L >= l ? "ready" : "locked" };
+  });
+}
 export function stageInfo(L = levelInfo().L) {
   const i = STAGES.findLastIndex(([l]) => L >= l);
   return { cur: STAGES[i], next: STAGES[i + 1] || null, idx: i, unlocked: STAGES.slice(1, i + 1).filter((s) => s[2]) };
@@ -229,6 +259,15 @@ export function badges() {
   const coffee = V.filter((q) => /caf[ée]|latte|cappu|expresso|espresso/i.test(q.title)).length;
   const champagne = cat("apero").some((q) => /champ|bulles/i.test(q.title + " " + (q.message || "")));
   const laughs = state.quests.filter((q) => /fou rire|mdr|ptdr|😂|🤣|haha/i.test(q.title + " " + (q.message || ""))).length;
+  const leg = V.some((q) => (q.xp || 0) >= 100);
+  const triedAll = ["resto", "salle", "cine", "abbaye", "apero", "intime"].every((c) => cat(c).length >= 1);
+  const wkm = new Map();
+  for (const e of pointEvents()) wkm.set(weekIndex(e.t), (wkm.get(weekIndex(e.t)) || 0) + e.v);
+  let bestCap = 0, run = 0, prev = null;
+  for (const w of [...wkm.keys()].sort((a, b) => a - b)) {
+    if ((wkm.get(w) || 0) < WEEK_CAP) { run = 0; prev = w; continue; }
+    run = (prev !== null && w === prev + 1) ? run + 1 : 1; prev = w; if (run > bestCap) bestCap = run;
+  }
   // [titre, description, débloqué, dessin, secret]
   return [
     ["Premier pas", "Une mission validée", V.length >= 1, "M24 8l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z"],
@@ -245,6 +284,12 @@ export function badges() {
     ["Complicité", "10 missions intimes", cat("intime").length >= 10, "M24 40c-8 0-14-6-14-13 0-6 4-10 7-13 1 3 3 4 5 4-1-6 2-11 6-13 0 6 4 8 7 12 2 3 3 6 3 10 0 7-6 13-14 13z"],
     ["Âmes sœurs", "Atteindre l’étape Âmes sœurs", levelInfo().L >= 10, "M8 36l6-20 10 10 10-10 6 20z"],
     ["Prêts pour le mariage", "Atteindre le niveau 16", levelInfo().L >= 16, "M18 28a8 8 0 1 0 0 .1M30 28a8 8 0 1 0 0 .1M20 12l4-5 4 5-4 4z"],
+    ["En feu", "4 semaines d’affilée au plafond", bestCap >= 4, "M24 8c3 5 1 8 4 11 2 2 4 5 4 8a8 8 0 0 1-16 0c0-3 1-5 3-7 1 2 2 3 4 3-2-4-2-9 1-15z"],
+    ["Marathon de l’amour", "12 semaines d’affilée au plafond", bestCap >= 12, "M18 6l6 11 6-11M24 19a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM24 25l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z"],
+    ["Légende", "Une mission légendaire validée", leg, "M9 32l2-16 7 7 6-13 6 13 7-7 2 16zM9 34h30v4H9z"],
+    ["Increvables", "50 missions validées", V.length >= 50, "M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zM15 24l6 6 11-13"],
+    ["Centurions", "100 missions validées", V.length >= 100, "M14 10c-4 8-4 20 10 28M34 10c4 8 4 20-10 28M24 20v18"],
+    ["Touche-à-tout", "Toutes les catégories essayées", triedAll, "M24 6a18 18 0 1 0 2 36c3 0 3-4 1-5s-1-5 2-5h4a8 8 0 0 0 8-9C40 14 33 6 24 6zM16 21a2 2 0 1 0 0 .1M21 15a2 2 0 1 0 0 .1M28 15a2 2 0 1 0 0 .1M33 21a2 2 0 1 0 0 .1"],
   ];
 }
 export const badgeSvg = (d, on) => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on ? "#3a3000" : "#1c1c1e"}" stroke="${on ? "#FFD60A" : "#38383a"}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${on ? "#FFD60A" : "#636366"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -291,6 +336,28 @@ export function toast(t) {
 let soundOn = false;
 try { soundOn = localStorage.getItem("duo-sound") === "1"; } catch {}
 export const sound = { get on() { return soundOn; }, set on(v) { soundOn = v; try { localStorage.setItem("duo-sound", v ? "1" : "0"); } catch {} } };
+
+/* Personnalisation du couple : des palettes de l'emblème « Notre lien » et un nom
+   de couple se débloquent en montant de niveau. Choix gardé sur cet appareil. */
+export const PALETTES = [
+  { id: "ocean", name: "Océan & Rose", c: "#0A84FF", g: "#FF375F", lvl: 1 },
+  { id: "crepuscule", name: "Crépuscule", c: "#FF9F0A", g: "#BF5AF2", lvl: 5 },
+  { id: "neon", name: "Néon", c: "#64D2FF", g: "#FF2D55", lvl: 8 },
+  { id: "foret", name: "Forêt & Or", c: "#30D158", g: "#FFD60A", lvl: 11 },
+  { id: "amethyste", name: "Améthyste", c: "#5E5CE6", g: "#FF375F", lvl: 14 },
+  { id: "orrose", name: "Or rose", c: "#FFD60A", g: "#FF8FA3", lvl: 20 },
+];
+export const CNAME_LEVEL = 6; // niveau qui débloque le nom du couple personnalisé
+let paletteId = "ocean", cname = "";
+try { paletteId = localStorage.getItem("nous-palette") || "ocean"; } catch {}
+try { cname = localStorage.getItem("nous-cname") || ""; } catch {}
+export const activePalette = () => PALETTES.find((p) => p.id === paletteId) || PALETTES[0];
+export const paletteUnlocked = (p, L = levelInfo().L) => L >= p.lvl;
+export function applyPalette() { const p = activePalette(), s = document.documentElement && document.documentElement.style; if (!s) return; s.setProperty("--cc", p.c); s.setProperty("--gc", p.g); }
+export function setPalette(id) { if (!PALETTES.some((p) => p.id === id)) return; paletteId = id; try { localStorage.setItem("nous-palette", id); } catch {} applyPalette(); }
+export const coupleName = () => cname;
+export function setCoupleName(v) { cname = String(v || "").trim().slice(0, 24); try { localStorage.setItem("nous-cname", cname); } catch {} }
+applyPalette();
 // Sons synthétisés dans l'esprit des sons système Apple : doux, cristallins, très courts
 let ac = null, bus = null;
 function audio() {

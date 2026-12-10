@@ -1,4 +1,4 @@
-import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win, paceInfo, IDLE_PENALTY, moodNow } from "../core.js";
+import { STAGES, stageInfo, sb, db, toast, GRAD, tile, avatar, esc, state, name, CATS, dayCount, levelInfo, questScore, startOfWeek, fmtTime, relDays, balance, euro, win, paceInfo, IDLE_PENALTY, moodNow, rewardList, activePalette, coupleName } from "../core.js";
 import { newQuest } from "./missions.js";
 import { nextOccurrence } from "./agenda.js";
 import { pushState } from "../push.js";
@@ -18,8 +18,9 @@ function bond(cp, gp) {
     return `<circle cx="${cx}" cy="42" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="7.5"/>
       <circle cx="${cx}" cy="42" r="${r}" fill="none" stroke="${col}" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="${v.toFixed(1)} ${(C - v).toFixed(1)}" transform="rotate(-90 ${cx} 42)"/>`;
   };
+  const pal = activePalette();
   return `<svg class="bondsvg" viewBox="0 0 120 84" aria-hidden="true">
-    ${ring(40, "#0A84FF", cp)}${ring(80, "#FF375F", gp)}
+    ${ring(40, pal.c, cp)}${ring(80, pal.g, gp)}
     <g transform="translate(48 30)"><path class="bh" d="M12 21s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z" fill="#dcc38e"/></g>
   </svg>`;
 }
@@ -37,13 +38,15 @@ const shelf = (list) => {
 
 // carte « Notre parcours » : étape actuelle, prochaine étape, récompense à utiliser
 export function parcours(lv) {
-  const st = stageInfo(lv.L), used = new Set(state.rewards.map((r) => r.stage));
-  const ready = STAGES.filter(([l, , r]) => r && lv.L >= l && !used.has(l));
+  const st = stageInfo(lv.L);
+  const ready = rewardList(lv.L).filter((r) => r.state === "ready");
+  const top = ready[ready.length - 1], more = ready.length - 1;
   let left = 0; if (st.next) { left = lv.need - lv.cur; for (let L = lv.L + 1; L < st.next[0]; L++) left += 200 + 50 * (L - 1); }
   const from = st.cur[0], to = st.next ? st.next[0] : from, pct = st.next ? ((lv.L - from) + lv.cur / lv.need) / (to - from) * 100 : 100;
-  return `${ready.map(([l, t, r]) => `<div class="promo reward" style="background:linear-gradient(135deg,#FFD60A,#FF9F0A)">
-      <span class="pe">Récompense débloquée · ${esc(t)}</span><span class="pt">${esc(r)}</span>
-      <button class="get lt" data-redeem="${l}">Utiliser le bon</button></div>`).join("")}
+  return `${top ? `<div class="promo reward${top.coquin ? " coquin" : ""}" style="background:linear-gradient(135deg,${top.coquin ? "#FF2D55,#BF5AF2" : "#FFD60A,#FF9F0A"})">
+      <span class="pe">Récompense débloquée · niveau ${top.level}</span><span class="pt">${esc(top.title)} · ${esc(top.desc)}</span>
+      <button class="get lt" data-redeem="${top.level}">Utiliser le bon</button>
+      ${more > 0 ? `<span class="pe" style="opacity:.85;margin-top:2px">+ ${more} autre${more > 1 ? "s" : ""} bon${more > 1 ? "s" : ""} à utiliser dans Compte</span>` : ""}</div>` : ""}
     <h2>Notre parcours <a href="#profil">Voir tout</a></h2>
     <a class="path" href="#profil">
       <div class="pst">${STAGES.map(([l, t], i) => `<i class="${i < st.idx ? "ok" : i === st.idx ? "now" : ""}${l === 20 ? " ring" : ""}" title="${esc(t)}"></i>`).join("")}</div>
@@ -147,7 +150,7 @@ export function render(root) {
 
     ${parcours(lv)}
 
-    <h2>Notre lien <a href="#profil">Trophées</a></h2>
+    <h2>Notre lien${coupleName() ? ` · ${esc(coupleName())}` : ""} <a href="#profil">Trophées</a></h2>
     <a class="bond" href="#profil" aria-label="Progression du couple">
       <div class="bonde">${bond(c / WEEK_GOAL, g / WEEK_GOAL)}</div>
       <div class="bondtx">

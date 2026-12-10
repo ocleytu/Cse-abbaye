@@ -1,10 +1,11 @@
-import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip, sheet, toast, paceInfo, IDLE_PENALTY } from "../core.js";
+import { STAGES, $, esc, state, name, sb, levelInfo, questScore, startOfWeek, startOfMonth, badges, badgeSvg, sound, blip, sheet, toast, paceInfo, IDLE_PENALTY, rewardList, PALETTES, activePalette, paletteUnlocked, setPalette, coupleName, setCoupleName, CNAME_LEVEL } from "../core.js";
 import { pushState, enablePush, disablePush } from "../push.js";
 import { redeem } from "./home.js";
 
 export function render(root) {
   const wk = startOfWeek(), mo = startOfMonth(), lv = levelInfo(), pace = paceInfo();
   const B = badges(), got = B.filter((b) => b[2]).length;
+  const RW = rewardList(lv.L), rdy = RW.filter((r) => r.state === "ready").length;
   const total = (s) => questScore(s, new Date(0));
   const lead = (a, b) => (a > b ? "c" : b > a ? "g" : null);
   const lw = lead(questScore("c", wk), questScore("g", wk)), lm = lead(questScore("c", mo), questScore("g", mo));
@@ -19,11 +20,30 @@ export function render(root) {
       <div class="sub2" style="margin-top:8px">Cette semaine : ${pace.weekPts}/${pace.weekCap} pts${pace.atCap ? " · plafond atteint" : ""}${pace.penalty ? ` · −${pace.penalty} pts (semaines sans mission)` : ""}</div></div>
 
     <h2>Notre parcours</h2>
-    <div class="lst steps">${STAGES.map(([l, t, r]) => { const on = lv.L >= l, used = state.rewards.find((x) => x.stage === l);
+    <div class="lst steps">${STAGES.map(([l, t]) => { const on = lv.L >= l;
       return `<div class="ar step ${on ? "on" : ""} ${l === 20 ? "final" : ""}"><span class="sn">${on ? "✓" : l}</span>
-        <span class="at"><b>${esc(t)}</b><span>${l === 1 ? "Le début de l’aventure" : `Niveau ${l}${r ? " · " + esc(r) : ""}`}</span></span>
-        ${r && on && l !== 20 ? (used ? `<span class="get used">Utilisé</span>` : `<button class="get" data-redeem="${l}">Utiliser</button>`) : !on ? `<span class="lock">🔒</span>` : ""}</div>`; }).join("")}</div>
+        <span class="at"><b>${esc(t)}</b><span>${l === 1 ? "Le début de l’aventure" : `Niveau ${l}`}</span></span>
+        ${!on ? `<span class="lock">🔒</span>` : ""}</div>`; }).join("")}</div>
     <div class="sub2" style="margin-top:6px">Chaque mission validée, chaque date et chaque euro mis de côté vous font avancer. Au bout du chemin : le mariage.</div>
+
+    <h2>Les bons du couple <span class="lbl">${rdy ? `${rdy} à utiliser` : "un par niveau"}</span></h2>
+    <div class="lst steps">${RW.map((r) => `<div class="ar step ${r.state !== "locked" ? "on" : ""}${r.coquin ? " coquin" : ""}"><span class="sn">${r.state === "used" ? "✓" : r.level}</span>
+      <span class="at"><b>${esc(r.title)}${r.coquin ? ' <span class="hot">🔥</span>' : ""}</b><span>Niveau ${r.level} · ${esc(r.desc)}</span></span>
+      ${r.state === "ready" ? `<button class="get" data-redeem="${r.level}">Utiliser</button>` : r.state === "used" ? `<span class="get used">Utilisé</span>` : `<span class="lock">🔒</span>`}</div>`).join("")}</div>
+    <div class="sub2" style="margin-top:6px">Un bon se débloque à chaque niveau. À vous de décider qui l’offre — et quand.</div>
+
+    <h2>Thème du couple</h2>
+    <div class="pals">${PALETTES.map((p) => { const unl = paletteUnlocked(p, lv.L), on = activePalette().id === p.id;
+      return `<button class="pal ${on ? "on" : ""}" data-pal="${p.id}" ${unl ? "" : "disabled"} aria-pressed="${on}">
+        <span class="paldot" style="background:conic-gradient(from 160deg,${p.c},${p.g},${p.c})"></span>
+        <span class="palt"><b>${esc(p.name)}</b><span>${unl ? (on ? "Thème actuel" : "Appliquer") : `🔒 Niveau ${p.lvl}`}</span></span></button>`; }).join("")}</div>
+    <div class="sub2" style="margin-top:6px">L’emblème « Notre lien » et la barre de progression prennent ces couleurs. Choix gardé sur cet iPhone.</div>
+
+    <h2>Nom du couple</h2>
+    <div class="card">${lv.L >= CNAME_LEVEL
+      ? `<div class="tog"><div style="flex:1;min-width:0"><b>${coupleName() ? esc(coupleName()) : "Pas encore de nom"}</b><div class="sub2">Un petit nom rien qu’à vous, affiché sur « Notre lien ».</div></div>
+        <button class="btn g" id="cname" style="flex:none;min-height:40px">${coupleName() ? "Modifier" : "Choisir"}</button></div>`
+      : `<div class="tog"><div><b>🔒 Niveau ${CNAME_LEVEL}</b><div class="sub2">Un nom de couple personnalisé se débloque au niveau ${CNAME_LEVEL}.</div></div></div>`}</div>
 
     <h2>Qui a accompli le plus</h2>
     <div class="grid2">${["c", "g"].map((s) => `<div class="card">
@@ -46,10 +66,21 @@ export function render(root) {
     </div>
   </div>`;
   root.querySelectorAll("[data-redeem]").forEach((b) => (b.onclick = () => redeem(+b.dataset.redeem)));
+  root.querySelectorAll("[data-pal]").forEach((b) => (b.onclick = () => { if (b.disabled) return; setPalette(b.dataset.pal); blip("tick"); render(root); }));
+  { const cn = $("#cname", root); if (cn) cn.onclick = () => changeCname(root); }
   $("#push", root).onclick = async () => { if (ps === "on") await disablePush(); else await enablePush(); render(root); };
   $("#snd", root).onclick = () => { sound.on = !sound.on; blip("tick"); render(root); };
   $("#pw", root).onclick = changePw;
   $("#out", root).onclick = async () => { await disablePush().catch(() => {}); await sb.auth.signOut(); location.reload(); };
+}
+
+function changeCname(root) {
+  sheet(`
+    <div class="ttl">Nom du couple</div>
+    <div class="sub2">Un petit nom rien qu’à vous (24 caractères max). Laissez vide pour l’enlever.</div>
+    <label><span class="lbl">Votre nom de couple</span><input name="cn" type="text" maxlength="24" autocomplete="off" placeholder="Cleyton &amp; Garence" value="${esc(coupleName())}"></label>
+    <div class="acts"><button type="button" class="btn g" data-close>Annuler</button><button type="submit" class="btn">Enregistrer</button></div>`,
+  async (f) => { setCoupleName(f.cn.value); blip("pay"); toast(coupleName() ? "Nom enregistré" : "Nom enlevé"); render(root); });
 }
 
 function changePw() {

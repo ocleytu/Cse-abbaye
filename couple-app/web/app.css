@@ -376,7 +376,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 2px var(--khaki)}
 /* ——— Palette système Apple (mode sombre) ——— */
 :root{--bg:#000;--bg2:#1c1c1e;--card:#1c1c1e;--card2:#2c2c2e;--line:#38383a;--sep:#54545899;--fill:#7878805c;--fill2:#7676803d;
  --ink:#fff;--mute:#ebebf599;--faint:#ebebf54d;--glass:#1e1e20b8;
- --blue:#0A84FF;--khaki:#0A84FF;--khaki2:#0A84FF;--gold:#FFD60A;--zinc:#64D2FF;--green:#30D158;--sage:#30D158;--amber:#FF9F0A;--rose:#FF375F;--red:#FF453A;--indigo:#5E5CE6;--purple:#BF5AF2}
+ --blue:#0A84FF;--khaki:#0A84FF;--khaki2:#0A84FF;--gold:#FFD60A;--zinc:#64D2FF;--green:#30D158;--sage:#30D158;--amber:#FF9F0A;--rose:#FF375F;--red:#FF453A;--indigo:#5E5CE6;--purple:#BF5AF2;--cc:#0A84FF;--gc:#FF375F}
 .btn,.chip[aria-pressed=true]{color:#fff}
 .btn.t{background:var(--gold);color:#000}
 .seg em{color:#fff;background:var(--red)}
@@ -580,7 +580,7 @@ button.get{border:0;cursor:pointer}
 .pst i.ring{width:16px;height:16px;background:none;border:2.5px solid var(--gold)}
 .pnow span{display:block;font:600 12px var(--txt);color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
 .pnow b{font:700 24px/1.15 var(--disp);letter-spacing:-.02em}
-.pbar{height:7px;border-radius:4px;background:var(--fill);overflow:hidden;margin:12px 0 8px}.pbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#0A84FF,#FF375F);box-shadow:0 0 10px #ff375f55}
+.pbar{height:7px;border-radius:4px;background:var(--fill);overflow:hidden;margin:12px 0 8px}.pbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cc),var(--gc));box-shadow:0 0 8px #ffffff33}
 .pnext{font-size:13.5px;color:var(--mute)}.pnext b{color:var(--ink);font-weight:600}
 .promo.reward{color:#1c1500}.promo.reward .get.lt{background:#0000002e;color:#1c1500}
 .steps .sn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--fill2);color:var(--mute);font:600 14px var(--round)}
@@ -721,8 +721,23 @@ body{touch-action:pan-x pan-y}
 .bondtx .bl b{display:block;font-size:16.5px;letter-spacing:-.2px;line-height:1.2}
 .bstat{display:flex;align-items:baseline;gap:8px;font-size:14.5px;color:var(--mute)}
 .bstat .d{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
-.bstat .d.c{background:#0A84FF}.bstat .d.g{background:#FF375F}
+.bstat .d.c{background:var(--cc)}.bstat .d.g{background:var(--gc)}
 .bstat b{color:var(--ink);font-size:16px;margin-left:auto}
 .bstat small{color:var(--faint)}
 .bweek{margin-top:2px;font-size:12.5px;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.bondsvg .bh{animation:none}}
+
+/* Récompenses coquines + personnalisation (thème et nom du couple) */
+.step.coquin .sn{background:linear-gradient(135deg,#FF2D55,#BF5AF2);color:#fff;border:none}
+.step.coquin .at b .hot{font-size:13px;margin-left:2px}
+.promo.reward.coquin .pe{color:#fff}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pal{display:flex;align-items:center;gap:11px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);transition:transform .12s ease,border-color .15s;min-height:58px}
+.pal:active{transform:scale(.97)}
+.pal.on{border-color:var(--gc);box-shadow:inset 0 0 0 1px var(--gc)}
+.pal[disabled]{opacity:.5}
+.paldot{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 .5px #ffffff40}
+.palt{min-width:0}
+.palt b{display:block;font:600 14px/1.15 var(--txt);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palt span{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+@media (prefers-reduced-motion:reduce){.pal{transition:none}}
