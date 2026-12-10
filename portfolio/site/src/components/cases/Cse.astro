@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/newsreader';
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Palette from './Palette.astro';
+import Next from './Next.astro';
+import Stamp from '../Stamp.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import gazette from '../../assets/cse/gazette.webp';
+import toile from '../../assets/cse/toile.webp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('cse-abbaye');
+const fr = lang === 'fr';
+const toileUrl = toile.src;
+---
+<article class="cse" style={`--toile:url(${toileUrl})`}>
+  <header class="cover">
+    <div class="wrap cover-txt">
+      <h1 class="title">{fr ? 'CSE de l’Abbaye' : 'The Abbey staff council'}</h1>
+      <p class="cover-line">{p.line[lang]}</p>
+    </div>
+    <div class="cover-img" style={`view-transition-name:vt-${p.slug}`}>
+      <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1206]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill" />
+    </div>
+  </header>
+
+  <Facts p={p} lang={lang} titleFont="var(--serif-news)" />
+
+  <section class="une" aria-labelledby="cse-une">
+    <div class="une-pin">
+      <div class="toile" aria-hidden="true"></div>
+      <h2 id="cse-une" class="une-h">{fr ? 'La une' : 'The front page'}</h2>
+      <figure class="paper">
+        <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 1000px) 60vw, 92vw" alt={fr ? 'Une de La Gazette du CSE n° 2, novembre 2026 : titre « Novembre au CSE : ce qui avance pour vous », frise en toile de Jouy et photo aérienne de l’abbaye' : 'Front page of La Gazette du CSE no. 2, November 2026: headline “Novembre au CSE : ce qui avance pour vous”, toile de Jouy frieze and aerial photo of the abbey'} loading="lazy" />
+        <div class="paper-stamp"><Stamp shape="rect" rotate={0} name="CSE" place={fr ? 'Élu · 2026' : 'Elected · 2026'} /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mot wrap" aria-labelledby="cse-toile">
+    <h2 id="cse-toile" class="h2">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
+    <p class="body">{fr ? 'Le motif montre l’abbaye, ses arches et ses jardins, dessinés en vert sur blanc. Il court en frise sous le titre de la Gazette.' : 'The pattern shows the abbey, its arches and gardens, drawn in green on white. It runs as a frieze under the Gazette’s masthead.'}</p>
+  </section>
+  <div class="toile-band" aria-hidden="true"></div>
+
+  <Palette colors={[
+    { hex: '#143625', name: fr ? 'Vert abbaye' : 'Abbey green' },
+    { hex: '#606D5F', name: fr ? 'Vert toile' : 'Toile green' },
+    { hex: '#F7F2E8', name: fr ? 'Papier' : 'Paper', ink: '#143625' },
+  ]} />
+
+  <section class="mandat wrap" aria-label={fr ? 'Le mandat' : 'The mandate'}>
+    <p class="big">{fr ? 'Fait pendant mon mandat d’élu au CSE, pour les salariés de l’abbaye.' : 'Made during my elected term on the staff council, for the abbey’s staff.'}</p>
+    <a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir hotelabbayecse.netlify.app' : 'Open hotelabbayecse.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  </section>
+
+  <Next slug={p.slug} lang={lang} />
+</article>
+
+<style>
+  .cse { --serif-news: 'Newsreader Variable', Georgia, serif; }
+  .cover { padding-top: clamp(96px, 14vw, 180px); }
+  .cover-txt { display: grid; gap: 20px; padding-bottom: clamp(32px, 5vw, 64px); }
+  .title { font-family: var(--serif-news); font-weight: 500; font-size: clamp(52px, 11vw, 184px); line-height: .9; letter-spacing: -.035em; color: #143625; }
+  .cover-line { font-size: clamp(18px, 1.8vw, 24px); max-width: 36ch; }
+  @media (min-width: 1000px) { .cover-txt { grid-template-columns: 1.6fr 1fr; align-items: end; } }
+  .cover-img { position: relative; height: min(78svh, 64vw); min-height: 300px; overflow: hidden; }
+
+  .une { background: #fff; }
+  .une-pin { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 80px var(--g); }
+  .toile { position: absolute; inset: 0; background: var(--toile) center / 560px auto repeat; opacity: .9; }
+  .une-h { position: absolute; top: 24px; left: var(--g); z-index: 2; font-family: var(--serif-news); font-weight: 500; font-size: clamp(28px, 3vw, 44px); color: #143625; background: #F7F2E8; padding: 4px 14px; }
+  .paper { position: relative; z-index: 1; width: min(100%, 980px); box-shadow: 0 30px 60px -20px rgb(20 54 37 / .45), 0 2px 0 rgb(0 0 0 / .05); transform: rotate(-2.5deg); background: #F7F2E8; }
+  .paper :global(img) { display: block; width: 100%; height: auto; }
+  @media (max-width: 600px) { .une-pin { padding-inline: 10px; } .paper { width: 100%; } .une-h { font-size: 24px; } }
+  .paper-stamp { position: absolute; width: clamp(110px, 18%, 190px); right: -2%; bottom: -10%; transform: rotate(-9deg); }
+
+  .mot { display: grid; gap: 16px; padding-block: clamp(64px, 10vw, 140px) clamp(32px, 5vw, 64px); }
+  @media (min-width: 900px) { .mot { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+  .mot .h2 { font-family: var(--serif-news); font-weight: 500; }
+  .toile-band { height: clamp(220px, 34vw, 520px); background: var(--toile) center / auto 100% repeat-x; }
+
+  .cse :global(.pal) { border-block: 1px solid rgb(20 54 37 / .25); }
+  .mandat { display: grid; gap: 32px; justify-items: start; padding-block: clamp(64px, 10vw, 160px); }
+  .big { font-family: var(--serif-news); font-size: clamp(28px, 4vw, 60px); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; color: #143625; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // The one big motion: the front page rises from below and settles flat on the toile.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ scrollTrigger: { trigger: '.une-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.6 } })
+      .fromTo('.paper', { yPercent: 70, rotate: 7, scale: 0.86 }, { yPercent: 0, rotate: 0, scale: 1, ease: 'power2.out', duration: 1 }, 0)
+      .fromTo('.toile', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
+      .fromTo('.paper-stamp', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, ease: 'back.out(2)', duration: 0.25 }, 0.8);
+  });
+</script>

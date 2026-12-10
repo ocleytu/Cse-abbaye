@@ -1,0 +1,163 @@
+---
+import { Picture } from 'astro:assets';
+import Asterisk from '../Asterisk.astro';
+import Stamp from '../Stamp.astro';
+import { projects } from '../../data/projects';
+import portrait from '../../assets/profil/cleyton.webp';
+import { ui, EMAIL, type Lang } from '../../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].home;
+---
+<section class="pp-stage" aria-labelledby="pp-title">
+  <div class="desk-stamps" aria-hidden="true">
+    {projects.map((p, i) => (<Stamp place={p.place[lang]} name={p.name} color={['#253262', '#8A7252', '#B21F7B', '#3B82F6', '#606D5F'][i]} rotate={[-12, 8, -4, 14, -9][i]} shape={i % 2 ? 'rect' : 'round'} class={`ds ds${i}`} />))}
+  </div>
+  <div class="pp-desk">
+    <div class="pp" data-pp>
+      <!-- right page: identity -->
+      <div class="page id-page">
+        <p class="id-head">{t.idTitle}</p>
+        <div class="id-grid">
+          <div class="id-photo">
+            <Picture src={portrait} formats={['avif']} fallbackFormat="webp" widths={[220, 440]} sizes="(min-width: 900px) 200px, 34vw" alt={lang === 'fr' ? 'Portrait de Cleyton Silva' : 'Portrait of Cleyton Silva'} loading="eager" />
+          </div>
+          <dl class="id-fields">
+            {t.idFields.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+        </div>
+        <div class="sig"><span class="sig-k">{lang === 'fr' ? 'Signature du titulaire' : 'Holder’s signature'}</span><span class="sig-v"><Asterisk /> Cleyton.</span></div>
+        <Stamp place="Paris · France" name="Paris" color="#141DBE" rotate={-14} class="id-stamp" />
+        <p class="mrz" aria-hidden="true">P&lt;BRASILVA&lt;&lt;CLEYTON&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />DESIGN&lt;VIDEO&lt;&lt;PARIS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+      </div>
+      <!-- cover: front = cobalt, back = intro (left page once open) -->
+      <div class="cover" data-cover>
+        <div class="face front">
+          <Asterisk class="emblem" />
+          <h1 id="pp-title" class="cv-name">Cleyton.</h1>
+          <p class="cv-meta"><span>{t.coverRole}</span><span>{t.coverPlace}</span></p>
+        </div>
+        <div class="face back page">
+          <p class="lede">{t.intro}</p>
+          <a class="act" href={`mailto:${EMAIL}`}>{t.cta}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hint" aria-hidden="true">{t.scrollHint}</p>
+</section>
+<div class="pp-after wrap">
+  <p class="lede">{t.intro}</p>
+  <a class="act" href={`mailto:${EMAIL}`}>{t.cta}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</div>
+
+<style>
+  .pp-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); }
+  .pp-desk { position: absolute; inset: 0; display: grid; place-items: center; perspective: 2200px; padding: 64px var(--g) 48px; }
+  /* one page = passport proportions 125 x 176 */
+  .pp {
+    --pw: min(86vw, calc((100svh - 120px) * .71), 600px);
+    position: relative; width: var(--pw); aspect-ratio: 125 / 176;
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .page {
+    position: absolute; inset: 0; border-radius: 4px 14px 14px 4px;
+    background:
+      repeating-radial-gradient(circle at 70% 30%, transparent 0 9px, rgb(20 29 190 / .045) 9px 10px),
+      linear-gradient(180deg, #F7F6F1, #EFEDE5);
+    color: var(--ink); box-shadow: inset 6px 0 14px -10px rgb(0 0 0 / .4);
+    padding: clamp(16px, 5%, 32px); display: flex; flex-direction: column;
+  }
+  .id-head { font: 13px/1.2 var(--mono); color: var(--cobalt); border-bottom: 1px solid rgb(20 29 190 / .3); padding-bottom: 8px; }
+  .id-grid { display: grid; grid-template-columns: 38% 1fr; gap: 6%; margin-top: 7%; align-items: start; }
+  .id-photo { aspect-ratio: 35 / 45; overflow: hidden; border-radius: 3px; filter: grayscale(.25) contrast(1.05); }
+  .id-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .id-fields { display: grid; gap: clamp(6px, 1.6vh, 12px); }
+  .id-fields dt { font: 11px/1.2 var(--mono); color: var(--ink-soft); }
+  .id-fields dd { font-weight: 700; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.2; letter-spacing: -.01em; }
+  .mrz { margin-top: auto; font: clamp(9px, 1.05vw, 13px)/1.5 var(--mono); letter-spacing: .06em; color: #333; overflow: hidden; white-space: nowrap; }
+
+  .cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front {
+    border-radius: 4px 14px 14px 4px; color: var(--paper);
+    background:
+      radial-gradient(120% 80% at 30% 10%, rgb(255 255 255 / .12), transparent 60%),
+      repeating-linear-gradient(115deg, rgb(255 255 255 / .025) 0 2px, transparent 2px 5px),
+      var(--cobalt);
+    box-shadow: 0 2px 0 var(--cobalt-deep), 0 40px 70px -20px rgb(12 13 26 / .55), inset 8px 0 10px -6px rgb(0 0 0 / .35);
+    display: grid; grid-template-rows: 1fr auto auto; padding: 9% 8% 8%;
+  }
+  .front :global(.emblem) { width: 34%; height: auto; place-self: center; color: var(--paper); filter: drop-shadow(0 1px 0 rgb(0 0 0 / .25)); }
+  .cv-name {
+    font-weight: 800; letter-spacing: -.075em; line-height: .8; font-size: calc(var(--pw) * .245);
+    margin-left: -.04em; text-shadow: 0 1px 0 rgb(0 0 0 / .25);
+  }
+  .cv-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6%; font-size: clamp(12px, 1.1vw, 15px); font-weight: 500; opacity: .9; }
+  .back { transform: rotateY(180deg); border-radius: 14px 4px 4px 14px; justify-content: center; gap: 28px; box-shadow: inset -6px 0 14px -10px rgb(0 0 0 / .4); }
+  .back .lede { font-size: clamp(18px, 1.8vw, 26px); }
+
+  .sig { margin-top: 8%; display: grid; gap: 4px; border-top: 1px solid rgb(12 13 26 / .2); padding-top: 8px; width: 62%; }
+  .sig-k { font: 11px/1.2 var(--mono); color: var(--ink-soft); }
+  .sig-v { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -.06em; font-size: clamp(22px, 2.4vw, 34px); color: var(--cobalt); font-style: italic; }
+  .sig-v :global(svg) { width: .7em; height: .7em; }
+  .id-page :global(.id-stamp) { position: absolute; width: 30%; right: 5%; bottom: 13%; opacity: .75; }
+  .desk-stamps { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .desk-stamps :global(.ds) { position: absolute; opacity: .16; width: clamp(140px, 13vw, 230px); }
+  .desk-stamps :global(.ds0) { left: 6%; top: 16%; }
+  .desk-stamps :global(.ds1) { left: 12%; bottom: 12%; width: clamp(180px, 17vw, 300px); }
+  .desk-stamps :global(.ds2) { right: 8%; top: 12%; }
+  .desk-stamps :global(.ds3) { right: 5%; bottom: 14%; width: clamp(180px, 17vw, 300px); }
+  .desk-stamps :global(.ds4) { left: 30%; top: 4%; width: 110px; }
+  @media (min-width: 900px) { .desk-stamps { display: block; } }
+  .hint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+  .pp-after { display: grid; gap: 22px; padding-block: 40px 24px; }
+  @media (min-width: 900px) {
+    .pp-after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-after { display: grid; }
+    .cover { display: none; }
+    .sig { margin-top: 8%; display: grid; gap: 4px; border-top: 1px solid rgb(12 13 26 / .2); padding-top: 8px; width: 62%; }
+  .sig-k { font: 11px/1.2 var(--mono); color: var(--ink-soft); }
+  .sig-v { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -.06em; font-size: clamp(22px, 2.4vw, 34px); color: var(--cobalt); font-style: italic; }
+  .sig-v :global(svg) { width: .7em; height: .7em; }
+  .id-page :global(.id-stamp) { position: absolute; width: 30%; right: 5%; bottom: 13%; opacity: .75; }
+  .desk-stamps { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .desk-stamps :global(.ds) { position: absolute; opacity: .16; width: clamp(140px, 13vw, 230px); }
+  .desk-stamps :global(.ds0) { left: 6%; top: 16%; }
+  .desk-stamps :global(.ds1) { left: 12%; bottom: 12%; width: clamp(180px, 17vw, 300px); }
+  .desk-stamps :global(.ds2) { right: 8%; top: 12%; }
+  .desk-stamps :global(.ds3) { right: 5%; bottom: 14%; width: clamp(180px, 17vw, 300px); }
+  .desk-stamps :global(.ds4) { left: 30%; top: 4%; width: 110px; }
+  @media (min-width: 900px) { .desk-stamps { display: block; } }
+  .hint { display: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const pp = document.querySelector<HTMLElement>('[data-pp]');
+  const cover = document.querySelector<HTMLElement>('[data-cover]');
+  if (pp && cover) {
+    gsap.matchMedia().add(
+      { wide: '(min-width: 900px)', motion: '(prefers-reduced-motion: no-preference)' },
+      (ctx) => {
+        const { wide, motion } = ctx.conditions as { wide: boolean; motion: boolean };
+        if (!motion) return;
+        // Wide screens: the passport sits as the right page, then centres as an open spread.
+        if (wide) gsap.set(pp, { xPercent: 0 });
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: '.pp-stage', start: 'top top', end: '+=110%', pin: true, scrub: 0.6 },
+        });
+        tl.to('.desk-stamps', { opacity: 0.35, duration: 1 }, 0)
+          .fromTo(cover, { rotateY: 0 }, { rotateY: -180, ease: 'power2.inOut', duration: 1 }, 0)
+          .fromTo(pp, { rotateX: 8, rotateZ: wide ? -3 : -2, y: 10 }, { rotateX: 0, rotateZ: 0, y: 0, duration: 1, ease: 'power1.out' }, 0)
+          .to('.hint', { autoAlpha: 0, duration: 0.15 }, 0);
+        if (wide) tl.fromTo(pp, { xPercent: 0 }, { xPercent: 50, duration: 1, ease: 'power2.inOut' }, 0);
+      },
+    );
+  }
+</script>

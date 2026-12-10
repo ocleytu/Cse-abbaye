@@ -1,0 +1,190 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/unbounded';
+import { Picture } from 'astro:assets';
+import Stamp from '../Stamp.astro';
+import { bySlug } from '../../data/projects';
+import { ui, projectPath, type Lang } from '../../data/i18n';
+
+import papelaria from '../../assets/maison-mariage/papelaria.jpg';
+import monoClaro from '../../assets/maison-mariage/monograma-claro.png';
+import giHome from '../../assets/ginga/ginga-home.webp';
+import giProfil from '../../assets/ginga/ginga-profil.webp';
+import ville from '../../assets/cleuber-carlos/ville.png';
+import cerrado from '../../assets/cleuber-carlos/cerrado.png';
+import pequi from '../../assets/cleuber-carlos/pequi.png';
+import ccLogo from '../../assets/cleuber-carlos/logo.svg?raw';
+import toile from '../../assets/cse/toile.webp';
+import gazette from '../../assets/cse/gazette.webp';
+import ccLogoWhite from '../../assets/concept-chassis/logo-blanc.svg?raw';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].home;
+const cc = bySlug('concept-chassis'), mm = bySlug('maison-mariage'), gi = bySlug('ginga'), cl = bySlug('cleuber-carlos'), cse = bySlug('cse-abbaye');
+const href = (s: string) => projectPath(lang, s);
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+---
+<section id="projets" class="visas" aria-labelledby="visas-title">
+  <div class="wrap visas-head">
+    <h2 id="visas-title" class="h1">{t.workTitle}</h2>
+    <p class="lede">{t.workIntro}</p>
+  </div>
+
+  <!-- Concept Chassis: full-bleed room, navy band -->
+  <article class="v v-cc on-dark" style={`--bg:${cc.world.bg};--ink:${cc.world.ink};--accent:${cc.world.accent}`}>
+    <a class="v-img cc-img" href={href(cc.slug)} tabindex="-1" aria-hidden="true">
+      <Picture src={cc.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1400]} sizes="100vw" alt="" class="fill" style={`view-transition-name:vt-${cc.slug}`} />
+      <Stamp place={cc.place[lang]} name={cc.name} color={cc.world.accent} rotate={-11} class="cc-stamp" />
+    </a>
+    <div class="wrap v-body cc-body">
+      <h3 class="h2"><a href={href(cc.slug)}>{cc.name}</a></h3>
+      <div>
+        <p class="body">{cc.line[lang]}</p>
+        <a class="act" href={href(cc.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+      </div>
+      <div class="cc-logo" set:html={ccLogoWhite} aria-hidden="true"></div>
+    </div>
+  </article>
+
+  <!-- Maison Mariage: pattern + stationery diptych -->
+  <article class="v v-mm on-dark" style={`--bg:${mm.world.bg};--ink:${mm.world.ink};--accent:${mm.world.accent}`}>
+    <div class="mm-grid">
+      <a class="v-img mm-motif" href={href(mm.slug)} tabindex="-1" aria-hidden="true">
+        <Picture src={mm.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1100]} sizes="(min-width: 900px) 50vw, 100vw" alt="" class="fill" style={`view-transition-name:vt-${mm.slug}`} />
+        <img src={monoClaro.src} width="200" height="196" alt="" class="mm-mono" loading="lazy" decoding="async" />
+      </a>
+      <div class="mm-text">
+        <h3 class="mm-title"><a href={href(mm.slug)}>Maison <br />Mariage</a></h3>
+        <p class="body">{mm.line[lang]}</p>
+        <a class="act" href={href(mm.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+        <Picture src={papelaria} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1300]} sizes="(min-width: 900px) 40vw, 100vw" alt={lang === 'fr' ? 'Papeterie Maison Mariage : cartes de visite et enveloppes avec sceau de cire.' : 'Maison Mariage stationery: business cards and envelopes with a wax seal.'} class="mm-paper" loading="lazy" />
+      </div>
+      <Stamp place={mm.place[lang]} name={mm.name} color={mm.world.accent} rotate={7} class="mm-stamp" />
+    </div>
+  </article>
+
+  <!-- Ginga: three phones -->
+  <article class="v v-gi on-dark" style={`--bg:${gi.world.bg};--ink:${gi.world.ink};--accent:${gi.world.accent}`}>
+    <div class="wrap gi-grid">
+      <div class="gi-text">
+        <h3 class="gi-title"><a href={href(gi.slug)}>ginga</a></h3>
+        <p class="body">{gi.line[lang]}</p>
+        <a class="act" href={href(gi.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+      </div>
+      <a class="gi-phones" href={href(gi.slug)} tabindex="-1" aria-hidden="true">
+        <span class="phone p1"><Picture src={giHome} formats={['avif']} fallbackFormat="webp" widths={[260, 520]} sizes="(min-width: 900px) 18vw, 30vw" alt="" loading="lazy" /></span>
+        <span class="phone p2" style={`view-transition-name:vt-${gi.slug}`}><Picture src={gi.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 38vw" alt="" loading="lazy" /></span>
+        <span class="phone p3"><Picture src={giProfil} formats={['avif']} fallbackFormat="webp" widths={[260, 520]} sizes="(min-width: 900px) 18vw, 30vw" alt="" loading="lazy" /></span>
+      </a>
+      <Stamp place={gi.place[lang]} name="Ginga" color={gi.world.accent} rotate={-6} class="gi-stamp" />
+    </div>
+  </article>
+
+  <!-- Cleuber Carlos: masthead + illustrations -->
+  <article class="v v-cl on-dark" style={`--bg:${cl.world.bg};--ink:${cl.world.ink};--accent:${cl.world.accent}`}>
+    <div class="wrap">
+      <div class="cl-mast"><span set:html={ccLogo} aria-hidden="true"></span><span class="cl-quote">« Quem apura, assina. »</span></div>
+      <div class="cl-grid">
+        <a class="v-img cl-big" href={href(cl.slug)} tabindex="-1" aria-hidden="true">
+          <Picture src={cl.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 900px) 50vw, 100vw" alt="" class="fill" style={`view-transition-name:vt-${cl.slug}`} />
+        </a>
+        <div class="cl-side">
+          <h3 class="h2"><a href={href(cl.slug)}>{cl.name}</a></h3>
+          <p class="body">{cl.line[lang]}</p>
+          <a class="act" href={href(cl.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+        </div>
+        <div class="cl-strip" aria-hidden="true">
+          {[ville, cerrado, pequi].map((im) => (<Picture src={im} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(min-width: 900px) 22vw, 33vw" alt="" loading="lazy" />))}
+        </div>
+      </div>
+      <Stamp place={cl.place[lang]} name={cl.name} color={cl.world.accent} rotate={9} class="cl-stamp" />
+    </div>
+  </article>
+
+  <!-- CSE: gazette taped on toile de Jouy -->
+  <article class="v v-cse" style={`--bg:${cse.world.bg};--ink:${cse.world.ink};--accent:${cse.world.accent}`}>
+    <div class="cse-toile" style={`background-image:url(${toile.src})`}>
+      <a class="cse-paper" href={href(cse.slug)} tabindex="-1" aria-hidden="true">
+        <span class="tape t1"></span><span class="tape t2"></span>
+        <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 900px) 56vw, 92vw" alt="" loading="lazy" style={`view-transition-name:vt-${cse.slug}`} />
+      </a>
+    </div>
+    <div class="wrap v-body cse-body">
+      <h3 class="h2"><a href={href(cse.slug)}>{cse.name}</a></h3>
+      <div>
+        <p class="body">{cse.line[lang]}</p>
+        <a class="act" href={href(cse.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+      </div>
+      <Stamp place={cse.place[lang]} name="CSE" color={cse.world.accent} shape="rect" rotate={-5} class="cse-stamp" />
+    </div>
+  </article>
+</section>
+
+<style>
+  .visas-head { display: grid; gap: 20px; padding-block: clamp(72px, 12vw, 180px) clamp(40px, 6vw, 80px); }
+  @media (min-width: 900px) { .visas-head { grid-template-columns: auto 1fr; align-items: end; gap: 6vw; } }
+  .v { position: relative; background: var(--bg); color: var(--ink); overflow: hidden; }
+  .v a:not(.act) { text-decoration: none; }
+  .v h3 a:hover { text-decoration: underline; text-decoration-thickness: .05em; }
+  .v-img { display: block; position: relative; overflow: hidden; }
+  .v-body { display: grid; gap: 20px; padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 120px); align-items: start; }
+  .v .body { margin-bottom: 14px; }
+  .v :global(.stamp) { position: absolute; z-index: 2; pointer-events: none; }
+
+  /* CC */
+  .cc-img { height: min(78svh, 62vw); min-height: 340px; }
+  .cc-img :global(.stamp) { width: clamp(110px, 15vw, 220px); right: var(--g); bottom: -6%; mix-blend-mode: normal; }
+  .cc-body { position: relative; }
+  .cc-logo { width: clamp(90px, 12vw, 160px); opacity: .9; }
+  .cc-logo :global(svg) { width: 100%; height: auto; }
+  @media (min-width: 900px) { .cc-body { grid-template-columns: 1.4fr 1fr auto; gap: 5vw; } }
+
+  /* MM */
+  .mm-grid { display: grid; position: relative; }
+  .mm-motif { aspect-ratio: 1; }
+  .mm-mono { position: absolute; width: 34%; height: auto; left: 33%; top: 33%; filter: drop-shadow(0 6px 24px rgb(0 0 0 / .45)); }
+  .mm-text { padding: clamp(32px, 6vw, 96px) var(--g) clamp(56px, 8vw, 120px); display: grid; gap: 16px; align-content: center; }
+  .mm-title { font-family: 'Cormorant Garamond Variable', 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(56px, 8.6vw, 150px); line-height: .86; letter-spacing: -.02em; color: var(--accent); }
+  .mm-paper { margin-top: 24px; width: 100%; height: auto; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+  .mm-grid :global(.mm-stamp) { width: clamp(110px, 13vw, 190px); top: 4%; right: 6%; }
+  @media (min-width: 900px) { .mm-grid { grid-template-columns: 1fr 1fr; } .mm-motif { aspect-ratio: auto; min-height: 100%; } }
+
+  /* Ginga */
+  .gi-grid { position: relative; display: grid; gap: 40px; padding-block: clamp(64px, 9vw, 140px); align-items: center;
+    background: radial-gradient(60% 60% at 75% 55%, rgb(215 19 94 / .35), transparent 70%); }
+  .gi-title { font-family: 'Unbounded Variable', Unbounded, sans-serif; font-weight: 700; letter-spacing: -.04em; font-size: clamp(72px, 10.5vw, 168px); line-height: .9; padding-bottom: .08em;
+    background: linear-gradient(90deg, #DA401D, #D7135E 50%, #7D2ACA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gi-phones { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 3%; perspective: 1400px; }
+  .phone { display: block; border: clamp(4px, .6vw, 9px) solid #07081F; border-radius: clamp(18px, 2.4vw, 38px); overflow: hidden; background: #07081F; box-shadow: 0 40px 60px -20px rgb(0 0 0 / .6); }
+  .phone :global(img) { width: 100%; height: auto; }
+  .p1 { transform: rotateY(22deg) translateZ(-40px); }
+  .p3 { transform: rotateY(-22deg) translateZ(-40px); }
+  .p2 { transform: translateY(-4%); z-index: 1; }
+  .gi-grid :global(.gi-stamp) { width: clamp(100px, 12vw, 180px); left: 46%; bottom: 6%; }
+  @media (min-width: 900px) { .gi-grid { grid-template-columns: .9fr 1.1fr; } }
+
+  /* Cleuber */
+  .v-cl .wrap { position: relative; padding-block: clamp(56px, 8vw, 120px); }
+  .cl-mast { background: #fff; color: #0B1B3F; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 14px clamp(14px, 2vw, 28px); }
+  .cl-mast :global(svg) { width: clamp(180px, 26vw, 360px); height: auto; }
+  .cl-quote { font-style: italic; font-size: clamp(14px, 1.4vw, 18px); color: #0B1B3F; }
+  .cl-grid { display: grid; gap: 24px; margin-top: 3px; }
+  .cl-big { aspect-ratio: 640 / 361; }
+  .cl-side { display: grid; gap: 14px; align-content: center; padding-block: 8px; }
+  .cl-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .cl-strip :global(img) { width: 100%; height: auto; }
+  .v-cl :global(.cl-stamp) { width: clamp(100px, 11vw, 170px); top: 30%; right: calc(var(--g) + 2%); }
+  @media (min-width: 900px) { .cl-grid { grid-template-columns: 1.25fr 1fr; column-gap: 4vw; } .cl-strip { grid-column: 1 / -1; } }
+
+  /* CSE */
+  .cse-toile { content-visibility: auto; contain-intrinsic-size: auto 900px; background-size: 520px auto; background-repeat: repeat; padding: clamp(48px, 9vw, 140px) var(--g); display: grid; place-items: center; }
+  .cse-paper { position: relative; display: block; width: min(92%, 980px); transform: rotate(-2.2deg); box-shadow: 0 30px 50px -24px rgb(31 51 38 / .55); background: #fff; }
+  .cse-paper :global(img) { width: 100%; height: auto; }
+  .tape { position: absolute; z-index: 1; width: 22%; height: 9%; background: rgb(244 239 227 / .82); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+  .t1 { left: -4%; top: -3%; transform: rotate(-24deg); }
+  .t2 { right: -4%; top: -3%; transform: rotate(22deg); }
+  .cse-body { position: relative; }
+  .cse-body :global(.cse-stamp) { position: relative; width: clamp(150px, 16vw, 230px); }
+  @media (min-width: 900px) { .cse-body { grid-template-columns: 1.4fr 1fr auto; gap: 5vw; } }
+</style>

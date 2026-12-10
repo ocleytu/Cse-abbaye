@@ -1,0 +1,17 @@
+---
+import { ui, EMAIL, INSTAGRAM, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="foot">
+  <p>Cleyton Silva, 2026 · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={`https://www.instagram.com/${INSTAGRAM}/`} rel="me">Instagram @{INSTAGRAM}</a></p>
+  <p>{ui[lang].footer}</p>
+</footer>
+<style>
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    padding: 28px var(--g) 36px; font-size: 14px; color: var(--ink);
+    background: var(--bg); border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  a { white-space: nowrap; }
+</style>

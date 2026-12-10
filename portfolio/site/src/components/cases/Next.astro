@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import { nextOf } from '../../data/projects';
+import { ui, projectPath, homePath, type Lang } from '../../data/i18n';
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const n = nextOf(slug);
+const t = ui[lang].case;
+---
+<nav class="next" aria-label={t.next} style={`--nbg:${n.world.bg};--nink:${n.world.ink}`}>
+  <a class="next-link" href={projectPath(lang, n.slug)}>
+    <span class="lbl">{t.next}</span>
+    <span class="nm">{n.name}</span>
+    <span class="ln">{n.line[lang]}</span>
+    <span class="pic"><Picture src={n.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 900]} sizes="(min-width: 900px) 40vw, 100vw" alt="" loading="lazy" class="fill" /></span>
+  </a>
+  <a class="back" href={`${homePath(lang)}#projets`}>{t.back}</a>
+</nav>
+<style>
+  .next { background: var(--nbg); color: var(--nink); padding: clamp(48px, 8vw, 120px) var(--g) 32px; }
+  .next-link { display: grid; gap: 14px; text-decoration: none; }
+  .lbl { font-size: 15px; font-weight: 600; }
+  .nm { font-weight: 800; letter-spacing: -.06em; line-height: .86; font-size: clamp(56px, 12vw, 200px); }
+  .ln { max-width: 46ch; font-size: 17px; }
+  .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; margin-top: 12px; }
+  .pic :global(img) { transition: transform .8s var(--ease-out); }
+  .next-link:hover .pic :global(img) { transform: scale(1.04); }
+  .next-link:hover .nm { text-decoration: underline; text-decoration-thickness: .04em; }
+  @media (min-width: 900px) {
+    .next-link { grid-template-columns: 1fr 40vw; grid-template-rows: auto auto 1fr; column-gap: 5vw; }
+    .pic { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+  }
+  .back { display: inline-flex; min-height: 44px; align-items: center; margin-top: 28px; font-weight: 600; }
+</style>

@@ -1,0 +1,31 @@
+---
+import { ui, homePath, type Lang } from '../data/i18n';
+interface Props { lang: Lang; altPath: string }
+const { lang, altPath } = Astro.props;
+const t = ui[lang];
+const h = homePath(lang);
+---
+<header class="nav">
+  <a class="brand" href={h} aria-label="Cleyton Silva">Cleyton.</a>
+  <nav aria-label={lang === 'fr' ? 'Principale' : 'Main'}>
+    <ul>
+      <li><a href={`${h}#projets`}>{t.nav.work}</a></li>
+      <li class="hide-s"><a href={`${h}#parcours`}>{t.nav.about}</a></li>
+      <li><a href={`${h}#contact`}>{t.nav.contact}</a></li>
+      <li><a href={altPath} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} >{lang === 'fr' ? 'EN' : 'FR'}<span class="sr-only">, {t.switchTo}</span></a></li>
+    </ul>
+  </nav>
+</header>
+<style>
+  .nav {
+    position: absolute; inset: 0 0 auto; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px var(--g); color: var(--nav-ink, var(--ink));
+    font-size: 15px; font-weight: 600;
+  }
+  .brand { font-weight: 800; letter-spacing: -.06em; font-size: 22px; text-decoration: none; }
+  ul { display: flex; gap: clamp(4px, 2vw, 28px); }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; text-decoration: none; padding: 0 4px; }
+  ul a:hover { text-decoration: underline; }
+  @media (max-width: 420px) { .hide-s { display: none; } }
+</style>

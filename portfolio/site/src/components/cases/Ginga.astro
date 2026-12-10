@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/unbounded';
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Palette from './Palette.astro';
+import Next from './Next.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import home from '../../assets/ginga/ginga-home.webp';
+import profil from '../../assets/ginga/ginga-profil.webp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('ginga');
+const fr = lang === 'fr';
+const rules = fr
+  ? [['3', 'profils par jour.'], ['7', 'jours pour fixer un rendez-vous.'], ['0', 'swipe infini.'], ['✓', 'profils vérifiés.']]
+  : [['3', 'profiles a day.'], ['7', 'days to set a date.'], ['0', 'endless swiping.'], ['✓', 'verified profiles.']];
+const screens = [
+  { img: p.cover, t: fr ? 'Les profils du jour' : 'Today’s profiles', d: fr ? 'Trois cartes par jour, avec ce que vous avez en commun et le parcours de chacun : d’où il vient, depuis quand il est en Europe.' : 'Three cards a day, with what you share and each person’s route: where they’re from, how long they’ve been in Europe.', alt: fr ? 'Écran « Seus perfis de hoje » : carte de profil vérifiée de Beatriz, 32 ans' : '“Seus perfis de hoje” screen: Beatriz, 32, verified profile card' },
+  { img: home, t: fr ? 'Conversations et rendez-vous' : 'Chats and dates', d: fr ? 'Chaque match a une semaine pour proposer un rendez-vous. Après, l’app demande s’il a eu lieu.' : 'Each match has one week to suggest a date. Afterwards, the app asks whether it happened.', alt: fr ? 'Écran « Suas conversas » : cartes du jour, rendez-vous, match qui expire dans 6 jours' : '“Suas conversas” screen: today’s cards, dates, a match expiring in 6 days' },
+  { img: profil, t: fr ? 'Profil et confiance' : 'Profile and trust', d: fr ? 'Un indice de confiance visible : identité vérifiée, temps de réponse, rendez-vous honorés.' : 'A visible trust score: verified identity, response time, dates kept.', alt: fr ? 'Écran « Perfil e confiança » : indice de confiance 92 %, badges, rendez-vous réalisés' : '“Perfil e confiança” screen: 92% trust score, badges, dates kept' },
+];
+---
+<article class="gi">
+  <header class="cover on-dark">
+    <div class="cover-pin">
+      <h1 class="gi-word" aria-label="Ginga">ginga</h1>
+      <div class="fan" aria-hidden="true">
+        <span class="ph f1"><Picture src={home} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" /></span>
+        <span class="ph f2" style={`view-transition-name:vt-${p.slug}`}><Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" fetchpriority="high" /></span>
+        <span class="ph f3"><Picture src={profil} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" /></span>
+      </div>
+      <p class="proto">{fr ? 'Prototype · pas encore lancée' : 'Prototype · not launched yet'}</p>
+    </div>
+  </header>
+
+  <Facts p={p} lang={lang} />
+
+  <section class="rules" aria-label={fr ? 'Les règles du produit' : 'Product rules'}>
+    <ul class="wrap">
+      {rules.map(([n, r]) => (<li><span class="n">{n}</span><span class="r">{r}</span></li>))}
+    </ul>
+  </section>
+
+  <section class="screens wrap band" aria-label={fr ? 'Écrans du prototype' : 'Prototype screens'}>
+    {screens.map((s, i) => (
+      <figure class={`scr s${i}`}>
+        <span class="ph big"><Picture src={s.img} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 26vw, 70vw" alt={s.alt} loading="lazy" /></span>
+        <figcaption><h2 class="h3">{s.t}</h2><p class="body">{s.d}</p></figcaption>
+      </figure>
+    ))}
+  </section>
+
+  <section aria-label={fr ? 'Palette et typographie' : 'Palette and typeface'}>
+    <Palette colors={[
+      { hex: '#1C1F5E', name: fr ? 'Nuit' : 'Night' },
+      { hex: '#D7135E', name: fr ? 'Framboise' : 'Raspberry' },
+      { hex: '#F7F1EA', name: fr ? 'Crème' : 'Cream', ink: '#1C1F5E' },
+    ]} />
+    <div class="grad" aria-hidden="true"><span>#DA401D</span><span>#D7135E</span><span>#7D2ACA</span></div>
+    <div class="type wrap">
+      <p class="type-aa" aria-hidden="true">ginga</p>
+      <div><p class="type-n">Unbounded</p><p class="body">{fr ? 'Le logo est composé en Unbounded, en minuscules, et prend le dégradé de l’app.' : 'The logo is set in Unbounded, in lowercase, and takes the app’s gradient.'}</p></div>
+    </div>
+  </section>
+
+  <Next slug={p.slug} lang={lang} />
+</article>
+
+<style>
+  .gi { --grad: linear-gradient(90deg, #DA401D, #D7135E 50%, #7D2ACA); --uf: 'Unbounded Variable', Unbounded, sans-serif; }
+  .cover { background: radial-gradient(70% 60% at 50% 60%, rgb(215 19 94 / .4), transparent 70%), #1C1F5E; overflow: hidden; }
+  .cover-pin { position: relative; height: 100svh; min-height: 620px; display: grid; place-items: center; perspective: 1600px; }
+  .gi-word { position: absolute; top: 12%; left: 0; right: 0; text-align: center; font-family: var(--uf); font-weight: 700; letter-spacing: -.05em; line-height: .9;
+    font-size: clamp(96px, 26vw, 420px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; }
+  .fan { position: relative; z-index: 1; width: min(88vw, 900px); height: min(62svh, 120vw); margin-top: 18svh; transform-style: preserve-3d; }
+  .ph { display: block; border: clamp(5px, .6vw, 9px) solid #07081F; border-radius: clamp(22px, 2.6vw, 40px); overflow: hidden; background: #07081F; box-shadow: 0 50px 80px -30px rgb(0 0 0 / .7); }
+  .ph :global(img) { width: 100%; height: auto; }
+  .fan .ph { position: absolute; left: 50%; top: 0; width: auto; height: 100%; aspect-ratio: 600 / 1298; translate: -50% 0; }
+  .fan .ph :global(img) { height: 100%; object-fit: cover; }
+  .f1 { transform: translateX(-62%) rotateY(28deg) translateZ(-80px); }
+  .f3 { transform: translateX(62%) rotateY(-28deg) translateZ(-80px); }
+  .f2 { z-index: 2; }
+  .proto { position: absolute; bottom: 18px; font-size: 14px; font-weight: 600; }
+
+  .rules { background: #F7F1EA; color: #1C1F5E; }
+  .rules ul { padding-block: clamp(64px, 10vw, 160px); display: grid; gap: clamp(8px, 2vw, 24px); }
+  .rules li { display: grid; grid-template-columns: 1.2em 1fr; align-items: baseline; gap: .3em; font-family: var(--uf); font-weight: 600; font-size: clamp(30px, 6vw, 96px); letter-spacing: -.04em; line-height: 1.02; }
+  .rules .n { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .screens { display: grid; gap: clamp(64px, 9vw, 140px); }
+  .scr { display: grid; gap: 28px; align-items: center; }
+  .scr .big { width: min(72vw, 340px); margin-inline: auto; }
+  .scr figcaption { display: grid; gap: 12px; }
+  @media (min-width: 900px) {
+    .scr { grid-template-columns: 1fr 1fr; gap: 6vw; }
+    .s1 .big { order: 2; }
+    .scr .big { width: min(26vw, 380px); }
+  }
+
+  .grad { display: flex; justify-content: space-between; align-items: flex-end; height: clamp(120px, 16vw, 220px); background: var(--grad); color: #fff; padding: 16px var(--g); font: 14px/1 var(--mono); }
+  .type { display: grid; gap: 24px; padding-block: clamp(56px, 9vw, 140px); align-items: center; }
+  .type-aa { font-family: var(--uf); font-weight: 700; font-size: clamp(80px, 16vw, 260px); letter-spacing: -.05em; line-height: .9; color: #F7F1EA; }
+  .type-n { font-family: var(--uf); font-weight: 600; font-size: clamp(26px, 3vw, 44px); margin-bottom: 12px; }
+  @media (min-width: 900px) { .type { grid-template-columns: auto 1fr; gap: 6vw; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // The one big motion: three screens spread out in perspective.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ scrollTrigger: { trigger: '.cover-pin', start: 'top top', end: '+=100%', pin: true, scrub: 0.6 } })
+      .fromTo('.f1', { transform: 'translateX(-4%) rotateY(0deg) translateZ(-20px)' }, { transform: 'translateX(-104%) rotateY(34deg) translateZ(-120px)', duration: 1, ease: 'power2.out' }, 0)
+      .fromTo('.f3', { transform: 'translateX(4%) rotateY(0deg) translateZ(-20px)' }, { transform: 'translateX(104%) rotateY(-34deg) translateZ(-120px)', duration: 1, ease: 'power2.out' }, 0)
+      .fromTo('.f2', { transform: 'translateZ(0) rotateX(0deg)' }, { transform: 'translateZ(60px) rotateX(6deg)', duration: 1 }, 0)
+      .to('.gi-word', { yPercent: -18, scale: 0.92, duration: 1 }, 0);
+  });
+</script>

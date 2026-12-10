@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/home/Home.astro';
+import { ui } from '../../data/i18n';
+const t = ui.en.home;
+---
+<Base lang="en" title={t.title} description={t.description} altPath="/fr/" navInk="var(--ink)">
+  <Home lang="en" />
+</Base>

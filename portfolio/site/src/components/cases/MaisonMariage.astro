@@ -1,0 +1,167 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Palette from './Palette.astro';
+import Next from './Next.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import monoClaro from '../../assets/maison-mariage/monograma-claro.png';
+import mono from '../../assets/maison-mariage/monograma.png';
+import ecusson from '../../assets/maison-mariage/ecusson-or.png';
+import sceau from '../../assets/maison-mariage/sceau.png';
+import ivoire from '../../assets/maison-mariage/motif-ivoire.jpg';
+import convite from '../../assets/maison-mariage/convite.jpg';
+import papelaria from '../../assets/maison-mariage/papelaria.jpg';
+import caixa from '../../assets/maison-mariage/caixa.jpg';
+import guardanapo from '../../assets/maison-mariage/guardanapo.jpg';
+import placa from '../../assets/maison-mariage/placa.jpg';
+import selo from '../../assets/maison-mariage/selo.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('maison-mariage');
+const fr = lang === 'fr';
+const serif = "'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif";
+const tx = {
+  monoT: fr ? 'Deux M, une maison' : 'Two Ms, one house',
+  monoP: fr ? 'Le monogramme entrelace les deux M du nom. L’écusson l’entoure de lauriers, avec la tour Eiffel en cimier.' : 'The monogram interlaces the two Ms of the name. The crest wraps it in laurels, with the Eiffel Tower on top.',
+  typeP: fr ? 'Cormorant Garamond pour les titres : un romain classique, qui reste lisible en grand comme sur une carte de table.' : 'Cormorant Garamond for titles: a classic roman that stays readable large and on a place card.',
+  sealT: fr ? 'Le sceau' : 'The seal',
+  sealP: fr ? 'Il ferme les invitations, en ivoire ou en vert.' : 'It closes the invitations, in ivory or green.',
+  inv: fr ? 'Invitation et enveloppe doublée du motif.' : 'Invitation and envelope lined with the pattern.',
+  paper: fr ? 'Papeterie' : 'Stationery',
+  box: fr ? 'Coffret de bienvenue' : 'Welcome box',
+  table: fr ? 'Art de la table : serviette brodée du monogramme.' : 'Table: napkin embroidered with the monogram.',
+  signT: fr ? 'Signalétique' : 'Signage',
+  signP: fr ? '« Bem-vindos » : l’accueil se fait en portugais, le décor est français.' : '“Bem-vindos”: the welcome is in Portuguese, the setting is French.',
+};
+---
+<article class="mm" style={`--serif:${serif}`}>
+  <header class="cover on-dark">
+    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[600, 1100]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
+    <div class="cover-in">
+      <img src={monoClaro.src} width="400" height="393" alt="" class="cover-mono" />
+      <h1 class="mm-h1">Maison Mariage</h1>
+      <p class="tagline" lang="pt">sim, oui, para sempre</p>
+    </div>
+  </header>
+
+  <Facts p={p} lang={lang} titleFont={serif} class="mm-facts" />
+
+  <section class="ivory mono-sec" aria-labelledby="mm-mono">
+    <div class="wrap mono-grid">
+      <Picture src={mono} formats={['avif']} fallbackFormat="webp" widths={[400]} sizes="(min-width: 900px) 400px, 70vw" alt={fr ? 'Monogramme MM doré dans un double cercle' : 'Gold MM monogram in a double circle'} loading="lazy" class="mono-img" />
+      <div class="mono-txt">
+        <h2 id="mm-mono" class="mm-h2">{tx.monoT}</h2>
+        <p class="body">{tx.monoP}</p>
+      </div>
+      <Picture src={ecusson} formats={['avif']} fallbackFormat="webp" widths={[340]} sizes="(min-width: 900px) 340px, 60vw" alt={fr ? 'Écusson doré : monogramme entouré de lauriers, tour Eiffel, ruban Maison Mariage Paris' : 'Gold crest: monogram in laurels, Eiffel Tower, Maison Mariage Paris ribbon'} loading="lazy" class="ecu-img" />
+    </div>
+  </section>
+
+  <section aria-label={fr ? 'Palette et typographie' : 'Palette and typeface'}>
+    <Palette colors={[
+      { hex: '#243B1F', name: fr ? 'Vert jardin' : 'Garden green' },
+      { hex: '#8A7252', name: fr ? 'Or' : 'Gold' },
+      { hex: '#F3EBD8', name: fr ? 'Ivoire' : 'Ivory', ink: '#243B1F' },
+    ]} />
+    <div class="ivory type-sec">
+      <div class="wrap type-grid">
+        <p class="aa" aria-hidden="true">Aa</p>
+        <div><p class="type-name">Cormorant Garamond</p><p class="body">{tx.typeP}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="full"><Picture src={convite} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Invitation « Ana & Pedro » avec la tour Eiffel gravée, enveloppe doublée du motif, sceau de cire ivoire' : '“Ana & Pedro” invitation with an engraved Eiffel Tower, pattern-lined envelope, ivory wax seal'} loading="lazy" class="fill" /><figcaption class="wrap small">{tx.inv}</figcaption></figure>
+
+  <section class="seal" aria-labelledby="mm-seal" style={`background-image:url(${ivoire.src})`}>
+    <div class="seal-pin">
+      <h2 id="mm-seal" class="mm-h2 seal-t">{tx.sealT}</h2>
+      <Picture src={sceau} formats={['avif']} fallbackFormat="webp" widths={[300, 500]} sizes="(min-width: 900px) 360px, 60vw" alt={fr ? 'Sceau de cire verte au monogramme MM' : 'Green wax seal with the MM monogram'} loading="lazy" class="seal-img" />
+      <p class="body seal-p">{tx.sealP}</p>
+    </div>
+  </section>
+
+  <div class="dip">
+    <figure><Picture src={papelaria} formats={['avif']} fallbackFormat="webp" widths={[650, 1300]} sizes="(min-width: 900px) 50vw, 100vw" alt={fr ? 'Cartes de visite et enveloppes Maison Mariage' : 'Maison Mariage business cards and envelopes'} loading="lazy" class="fill" /><figcaption>{tx.paper}</figcaption></figure>
+    <figure><Picture src={caixa} formats={['avif']} fallbackFormat="webp" widths={[550, 1100]} sizes="(min-width: 900px) 50vw, 100vw" alt={fr ? 'Coffret de bienvenue Maison Mariage ouvert sur une table en marbre' : 'Maison Mariage welcome box open on a marble table'} loading="lazy" class="fill" /><figcaption>{tx.box}</figcaption></figure>
+  </div>
+
+  <section class="detail wrap band">
+    <figure class="napkin"><Picture src={guardanapo} formats={['avif']} fallbackFormat="webp" widths={[550, 1100]} sizes="(min-width: 900px) 46vw, 100vw" alt={fr ? 'Serviette en lin brodée du monogramme sur une assiette' : 'Linen napkin embroidered with the monogram on a plate'} loading="lazy" /><figcaption class="small">{tx.table}</figcaption></figure>
+    <figure class="selo"><Picture src={selo} formats={['avif']} fallbackFormat="webp" widths={[500, 1000]} sizes="(min-width: 900px) 30vw, 70vw" alt={fr ? 'Sceau de cire ivoire et ruban de satin sur une enveloppe' : 'Ivory wax seal and satin ribbon on an envelope'} loading="lazy" /></figure>
+  </section>
+
+  <section class="sign" aria-labelledby="mm-sign">
+    <Picture src={placa} formats={['avif']} fallbackFormat="webp" widths={[450, 900]} sizes="(min-width: 900px) 45vw, 100vw" alt={fr ? 'Panneau « Bem-vindos » sur un chevalet devant un château, entouré d’hortensias blancs' : '“Bem-vindos” sign on an easel in front of a château, surrounded by white hydrangeas'} loading="lazy" class="sign-img" />
+    <div class="sign-txt wrap"><h2 id="mm-sign" class="mm-h2">{tx.signT}</h2><p class="body">{tx.signP}</p></div>
+  </section>
+
+  <Next slug={p.slug} lang={lang} />
+</article>
+
+<style>
+  .mm { --gold: #B89A5E; }
+  .mm-h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(60px, 13vw, 220px); line-height: .85; letter-spacing: -.02em; text-align: center; color: #F3EBD8; }
+  .mm-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 7vw, 120px); line-height: .9; letter-spacing: -.015em; }
+  .cover { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
+  .cover :global(.cover-img) { position: absolute; inset: 0; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 52%, rgb(20 34 17 / .82), rgb(20 34 17 / .35) 70%, rgb(20 34 17 / .55)); }
+  .cover-in { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 80px var(--g) 40px; }
+  .cover-mono { width: clamp(110px, 16vw, 220px); height: auto; }
+  .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 32px); color: var(--gold); }
+  :global(.mm-facts) .k { color: var(--gold); }
+
+  .ivory { background: #F3EBD8; color: #243B1F; }
+  .mono-grid { display: grid; gap: 40px; padding-block: clamp(72px, 12vw, 200px); justify-items: center; text-align: center; }
+  .mono-grid :global(.mono-img) { width: min(70vw, 400px); height: auto; }
+  .mono-grid :global(.ecu-img) { width: min(60vw, 340px); height: auto; }
+  .mono-txt { display: grid; gap: 16px; justify-items: center; }
+  @media (min-width: 1000px) { .mono-grid { grid-template-columns: 1fr 1fr 1fr; align-items: center; } }
+
+  .type-sec { border-top: 1px solid rgb(36 59 31 / .2); }
+  .type-grid { display: grid; gap: 24px; padding-block: clamp(48px, 8vw, 120px); align-items: center; }
+  .aa { font-family: var(--serif); font-size: clamp(140px, 26vw, 420px); line-height: .8; font-weight: 500; color: #8A7252; }
+  .type-name { font-family: var(--serif); font-size: clamp(32px, 4vw, 60px); line-height: 1; margin-bottom: 14px; }
+  @media (min-width: 900px) { .type-grid { grid-template-columns: auto 1fr; gap: 6vw; } }
+
+  .full { position: relative; height: min(100svh, 75vw); min-height: 360px; }
+  .full figcaption { position: absolute; bottom: 14px; left: var(--g); padding: 6px 12px; background: #243B1F; color: #F3EBD8; max-width: calc(100% - 2 * var(--g)); }
+
+  .seal { background-size: 420px auto; color: #243B1F; }
+  .seal-pin { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; padding: clamp(56px, 8vw, 100px) var(--g); background: rgb(243 235 216 / .55); text-align: center; }
+  .seal-pin :global(.seal-img) { width: min(60vw, 360px); height: auto; filter: drop-shadow(0 18px 24px rgb(20 34 17 / .45)); }
+  .seal-p { font-size: 19px; background: #F3EBD8; padding: 8px 16px; color: #243B1F; }
+
+  .dip { display: grid; gap: 3px; background: #F3EBD8; }
+  .dip figure { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .dip figcaption { position: absolute; left: 16px; bottom: 14px; font-family: var(--serif); font-size: 24px; line-height: 1.1; padding: 6px 14px 8px; background: #243B1F; color: #F3EBD8; }
+  @media (min-width: 900px) { .dip { grid-template-columns: 1fr 1fr; } }
+
+  .detail { display: grid; gap: 32px; align-items: end; }
+  .detail :global(img) { width: 100%; height: auto; }
+  .detail figcaption { margin-top: 10px; }
+  @media (min-width: 900px) { .detail { grid-template-columns: 1.5fr 1fr; gap: 5vw; } .selo { margin-bottom: 18%; } }
+
+  .sign { display: grid; background: #F3EBD8; color: #243B1F; }
+  .sign :global(.sign-img) { width: 100%; height: auto; }
+  .sign-txt { display: grid; gap: 16px; align-content: center; padding-block: clamp(40px, 6vw, 100px); }
+  @media (min-width: 900px) { .sign { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // The one big motion: the wax seal is pressed onto the paper.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ scrollTrigger: { trigger: '.seal-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.5 } })
+      .fromTo('.seal-img', { scale: 2.6, rotate: -28, opacity: 0, filter: 'drop-shadow(0 80px 60px rgba(20,34,17,.25))' },
+        { scale: 1, rotate: 0, opacity: 1, filter: 'drop-shadow(0 10px 12px rgba(20,34,17,.5))', ease: 'power3.in', duration: 0.85 })
+      .fromTo('.seal-img', { scale: 1 }, { scale: 1.04, duration: 0.05, yoyo: true, repeat: 1 })
+      .fromTo('.seal-p', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.1 });
+  });
+</script>

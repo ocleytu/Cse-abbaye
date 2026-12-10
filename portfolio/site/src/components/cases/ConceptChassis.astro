@@ -1,0 +1,259 @@
+---
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Palette from './Palette.astro';
+import Next from './Next.astro';
+import Stamp from '../Stamp.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import logoColor from '../../assets/concept-chassis/cc-logo.svg?raw';
+import logoWhite from '../../assets/concept-chassis/logo-blanc.svg?raw';
+import w9016 from '../../assets/concept-chassis/win-9016.webp';
+import w7016 from '../../assets/concept-chassis/win-7016.webp';
+import w9005 from '../../assets/concept-chassis/win-9005.webp';
+import wOak from '../../assets/concept-chassis/win-oak.webp';
+import anaClosed from '../../assets/concept-chassis/ana-closed.webp';
+import anaOpen from '../../assets/concept-chassis/ana-open.webp';
+import cat1 from '../../assets/concept-chassis/cat1.webp';
+import cat3 from '../../assets/concept-chassis/cat3.webp';
+import samples from '../../assets/concept-chassis/echantillons.webp';
+import baAvant from '../../assets/concept-chassis/ba-avant.webp';
+import baApres from '../../assets/concept-chassis/ba-apres.webp';
+import reelPoster from '../../assets/concept-chassis/reel.webp';
+import { getImage } from 'astro:assets';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('concept-chassis');
+const fr = lang === 'fr';
+const tx = {
+  logoT: fr ? 'Le logo, redessiné en vectoriel' : 'The logo, redrawn as vector',
+  logoP: fr ? 'Redessiné en vectoriel, il s’utilise en couleur sur fond clair et en blanc sur le bleu marine.' : 'Redrawn as vector, it works in colour on light grounds and in white on navy.',
+  palT: fr ? 'Les couleurs du logo' : 'The logo’s colours',
+  cfgT: fr ? 'Choisissez une couleur' : 'Pick a colour',
+  cfgP: fr ? 'Le configurateur du site : le client choisit matériau, couleur et vitrage, et son choix part avec la demande de devis.' : 'The site’s configurator: the customer picks material, colour and glazing, and the choice goes with the quote request.',
+  layT: fr ? 'Une fenêtre, en couches' : 'One window, in layers',
+  layP: fr ? 'Faites défiler : l’ouvrant se détache du dormant pour montrer le vitrage.' : 'Scroll: the sash comes away from the frame to show the glazing.',
+  catT: fr ? 'Le catalogue de 6 pages, à télécharger ou à imprimer.' : 'The 6-page catalogue, to download or print.',
+  samT: fr ? 'PVC, aluminium et bois : les trois matériaux du configurateur.' : 'PVC, aluminium and wood: the configurator’s three materials.',
+  baT: fr ? 'Avant, après' : 'Before, after',
+  baP: fr ? 'Ces deux images sont des illustrations générées pour le site, pas un vrai chantier.' : 'These two images are illustrations made for the site, not a real job.',
+  avant: fr ? 'Avant' : 'Before', apres: fr ? 'Après' : 'After',
+  reelT: fr ? 'Reel de 21 secondes' : '21-second Reel',
+  reelP: fr ? '« 3 signes qu’il est temps de changer vos châssis », en néerlandais et en français.' : '“3 signs it’s time to replace your windows”, in Dutch and French.',
+  play: fr ? 'Lire la vidéo' : 'Play the video',
+};
+const colours = [
+  { id: '9016', name: fr ? 'Blanc' : 'White', ral: 'RAL 9016', img: w9016, sw: '#F1F0EA' },
+  { id: '7016', name: fr ? 'Gris anthracite' : 'Anthracite grey', ral: 'RAL 7016', img: w7016, sw: '#383E42' },
+  { id: '9005', name: fr ? 'Noir' : 'Black', ral: 'RAL 9005', img: w9005, sw: '#0E0E10' },
+  { id: 'oak', name: fr ? 'Chêne' : 'Oak', ral: fr ? 'Imitation bois' : 'Wood finish', img: wOak, sw: '#7A4B2A' },
+];
+const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
+---
+<article class="cc">
+  <header class="cover on-dark">
+    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1400]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
+    <div class="cover-txt wrap">
+      <div class="cover-logo" set:html={logoWhite} aria-hidden="true"></div>
+      <h1 class="display">Concept <br />Chassis</h1>
+      <p class="cover-place">{p.place[lang]}</p>
+    </div>
+    <Stamp place={p.place[lang]} name={p.name} color={p.world.accent} rotate={-12} class="cover-stamp" />
+  </header>
+
+  <Facts p={p} lang={lang} />
+
+  <section class="logo-sec" aria-labelledby="cc-logo">
+    <div class="logo-board grid-paper"><div class="lg" set:html={logoColor} role="img" aria-label="Concept Chassis"></div></div>
+    <div class="logo-board navy"><div class="lg" set:html={logoWhite} aria-hidden="true"></div></div>
+    <div class="wrap logo-txt"><h2 id="cc-logo" class="h2">{tx.logoT}</h2><p class="body">{tx.logoP}</p></div>
+  </section>
+
+  <section aria-labelledby="cc-pal">
+    <h2 id="cc-pal" class="sr-only">{tx.palT}</h2>
+    <Palette colors={[
+      { hex: '#253262', name: fr ? 'Bleu marine' : 'Navy' },
+      { hex: '#4EA850', name: fr ? 'Vert' : 'Green' },
+      { hex: '#F3E255', name: fr ? 'Jaune' : 'Yellow', ink: '#253262' },
+      { hex: '#FFFFFF', name: fr ? 'Blanc' : 'White', ink: '#253262' },
+    ]} />
+  </section>
+
+  <section class="cfg" aria-labelledby="cc-cfg">
+    <div class="wrap cfg-grid">
+      <div class="cfg-stage" aria-live="polite">
+        {colours.map((c, i) => (
+          <Picture src={c.img} formats={['avif']} fallbackFormat="webp" widths={[450, 900]} sizes="(min-width: 900px) 46vw, 92vw" alt={`${fr ? 'Fenêtre oscillo-battante' : 'Tilt-and-turn window'}, ${c.name}`} loading="lazy" class={`win ${i === 0 ? 'on' : ''}`} data-win={c.id} />
+        ))}
+      </div>
+      <div class="cfg-ui">
+        <h2 id="cc-cfg" class="h2">{tx.cfgT}</h2>
+        <p class="body">{tx.cfgP}</p>
+        <div class="sw-row" role="radiogroup" aria-labelledby="cc-cfg">
+          {colours.map((c, i) => (
+            <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-pick={c.id} class="sw" tabindex={i === 0 ? 0 : -1}>
+              <span class="chip" style={`background:${c.sw}`}></span>
+              <span class="sw-n">{c.name}</span><span class="sw-r">{c.ral}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layers" aria-labelledby="cc-lay">
+    <div class="lay-pin">
+      <div class="wrap lay-txt"><h2 id="cc-lay" class="h2">{tx.layT}</h2><p class="body">{tx.layP}</p></div>
+      <div class="lay-stage">
+        <Picture src={anaClosed} formats={['avif']} fallbackFormat="webp" widths={[323]} sizes="200px" alt={fr ? 'Fenêtre fermée, vue de profil' : 'Closed window, side view'} loading="lazy" class="closed" />
+        <Picture src={anaOpen} formats={['avif']} fallbackFormat="webp" widths={[500, 997]} sizes="(min-width: 900px) 40vw, 80vw" alt={fr ? 'La même fenêtre ouverte en couches : dormant, vitrage, ouvrant' : 'The same window opened in layers: frame, glazing, sash'} loading="lazy" class="open" />
+      </div>
+    </div>
+  </section>
+
+  <section class="print wrap band" aria-label={tx.catT}>
+    <figure class="cats">
+      <Picture src={cat1} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 900px) 360px, 44vw" alt={fr ? 'Couverture du catalogue Concept Chassis' : 'Concept Chassis catalogue cover'} loading="lazy" class="cat c1" />
+      <Picture src={cat3} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 900px) 360px, 44vw" alt={fr ? 'Page produits du catalogue' : 'Catalogue products page'} loading="lazy" class="cat c2" />
+      <figcaption class="small">{tx.catT}</figcaption>
+    </figure>
+  </section>
+
+  <figure class="samples">
+    <Picture src={samples} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Échantillons de profilés en PVC blanc, aluminium anthracite et bois, avec un mètre ruban' : 'Profile samples in white PVC, anthracite aluminium and wood, with a tape measure'} loading="lazy" class="fill" />
+    <figcaption class="wrap small">{tx.samT}</figcaption>
+  </figure>
+
+  <section class="reel-sec wrap band" aria-labelledby="cc-reel">
+    <div class="reel-txt"><h2 id="cc-reel" class="h2">{tx.reelT}</h2><p class="body">{tx.reelP}</p></div>
+    <div class="reel" data-reel data-src="/video/concept-chassis-reel.mp4">
+      <img src={poster.src} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+      <button type="button" class="play" aria-label={tx.play}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
+    </div>
+  </section>
+
+  <section class="ba" aria-labelledby="cc-ba">
+    <div class="wrap ba-head"><h2 id="cc-ba" class="h2">{tx.baT}</h2><p class="body">{tx.baP}</p></div>
+    <div class="ba-pair">
+      <figure><Picture src={baAvant} formats={['avif']} fallbackFormat="webp" widths={[480, 960]} sizes="(min-width: 800px) 50vw, 100vw" alt={fr ? 'Illustration : façade en briques avec vieilles fenêtres blanches' : 'Illustration: brick front with old white windows'} loading="lazy" class="fill" /><figcaption>{tx.avant}</figcaption></figure>
+      <figure><Picture src={baApres} formats={['avif']} fallbackFormat="webp" widths={[480, 960]} sizes="(min-width: 800px) 50vw, 100vw" alt={fr ? 'Illustration : même façade avec fenêtres anthracite neuves' : 'Illustration: same front with new anthracite windows'} loading="lazy" class="fill" /><figcaption>{tx.apres}</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="wrap visit-row"><a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir concept-chassis.netlify.app' : 'Open concept-chassis.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+
+  <Next slug={p.slug} lang={lang} />
+</article>
+
+<style>
+  .cc { --y: #F3E255; }
+  .cover { position: relative; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; }
+  .cover :global(.cover-img) { position: absolute; inset: 0; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(37 50 98 / .55), rgb(37 50 98 / 0) 35%, rgb(37 50 98 / .1) 55%, rgb(37 50 98 / .85)); }
+  .cover-txt { position: absolute; z-index: 1; inset: auto 0 0; padding-bottom: clamp(24px, 4vw, 56px); display: grid; gap: 12px; }
+  .cover-logo { width: clamp(80px, 10vw, 140px); margin-bottom: 2vh; }
+  .cover-logo :global(svg) { width: 100%; height: auto; }
+  .cover-place { font-weight: 600; }
+  .cover :global(.cover-stamp) { position: absolute; z-index: 1; width: clamp(110px, 14vw, 210px); right: var(--g); top: 18%; }
+
+  .logo-sec { display: grid; }
+  .logo-board { display: grid; place-items: center; padding: clamp(48px, 9vw, 140px) var(--g); }
+  .logo-board .lg { width: min(70%, 420px); }
+  .logo-board .lg :global(svg) { width: 100%; height: auto; }
+  .grid-paper { background: #fff; background-image: linear-gradient(rgb(37 50 98 / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(37 50 98 / .08) 1px, transparent 1px); background-size: 32px 32px; }
+  .navy { background: #253262; }
+  .logo-txt { display: grid; gap: 16px; padding-block: clamp(40px, 6vw, 80px); }
+  @media (min-width: 900px) { .logo-sec { grid-template-columns: 1fr 1fr; } .logo-txt { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 6vw; } }
+
+  .cfg { background: #F4F2EC; color: #253262; --accent: #253262; }
+  .cfg-grid { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 140px); align-items: center; }
+  .cfg-stage { position: relative; aspect-ratio: 900 / 1002; }
+  .cfg-stage :global(.win) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s var(--ease-out); }
+  .cfg-stage :global(.win.on) { opacity: 1; }
+  .cfg-ui { display: grid; gap: 18px; }
+  .sw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .sw { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 12px; text-align: left; padding: 10px; min-height: 64px; border: 2px solid transparent; align-items: center; }
+  .sw[aria-checked='true'] { border-color: #253262; background: #fff; }
+  .chip { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); }
+  .sw-n { font-weight: 700; line-height: 1.1; }
+  .sw-r { font: 12px/1.2 var(--mono); color: #4B5578; }
+  @media (min-width: 900px) { .cfg-grid { grid-template-columns: 1.1fr .9fr; gap: 6vw; } }
+
+  .layers { background: #fff; color: #253262; }
+  .lay-pin { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: clamp(48px, 6vw, 80px); }
+  .lay-txt { display: grid; gap: 12px; }
+  .lay-stage { position: relative; display: grid; place-items: center; height: 66svh; margin-block: 24px 40px; }
+  .lay-stage > :global(picture) { position: absolute; inset: 0; display: grid; place-items: center; }
+  .lay-stage :global(.closed) { height: 100%; width: 100%; object-fit: contain; }
+  .lay-stage :global(.open) { height: 100%; width: 100%; object-fit: contain; opacity: 0; }
+  @media (min-width: 900px) { .lay-txt { grid-template-columns: 1fr 1fr; gap: 6vw; } .lay-stage { height: 70svh; } }
+
+  .print { background: transparent; }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3vw, 48px); max-width: 860px; margin-inline: auto; align-items: start; }
+  .cats :global(.cat) { width: 100%; height: auto; box-shadow: 0 30px 50px -24px rgb(0 0 0 / .6); }
+  .cats :global(.c1) { transform: rotate(-3deg); }
+  .cats :global(.c2) { transform: rotate(2deg) translateY(12%); }
+  .cats figcaption { grid-column: 1 / -1; margin-top: clamp(40px, 6vw, 72px); }
+
+  .samples { position: relative; }
+  .samples > :global(picture) { display: block; height: min(90svh, 100vw); min-height: 360px; position: relative; }
+  .samples figcaption { padding-block: 14px; }
+
+  .reel-sec { display: grid; gap: 32px; align-items: center; }
+  .reel { position: relative; width: min(100%, 400px); aspect-ratio: 9 / 16; margin-inline: auto; background: #000; overflow: hidden; box-shadow: 0 40px 60px -30px rgb(0 0 0 / .7); }
+  .reel img, .reel :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; background: var(--y); color: #253262; display: grid; place-items: center; }
+  .play svg { width: 36px; height: 36px; margin-left: 4px; }
+  .play:hover { transform: scale(1.06); }
+  @media (min-width: 900px) { .reel-sec { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+
+  .ba { padding-bottom: clamp(40px, 6vw, 80px); }
+  .ba-head { display: grid; gap: 12px; padding-bottom: 32px; }
+  .ba-pair { display: grid; gap: 3px; }
+  .ba-pair figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .ba-pair figcaption { position: absolute; left: 16px; bottom: 14px; background: #253262; color: #fff; padding: 6px 10px; font-weight: 700; }
+  @media (min-width: 800px) { .ba-pair { grid-template-columns: 1fr 1fr; } .ba-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+  .visit-row { padding-block: 24px clamp(64px, 8vw, 120px); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Colour picker: radio group with arrow keys.
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const select = (b: HTMLButtonElement, focus = false) => {
+    btns.forEach((x) => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+    document.querySelectorAll<HTMLElement>('[data-win]').forEach((w) => w.classList.toggle('on', w.dataset.win === b.dataset.pick));
+    if (focus) b.focus();
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => select(b));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); select(btns[(i + d + btns.length) % btns.length], true); }
+    });
+  });
+
+  // Reel: the video is only fetched on click.
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((r) => {
+    r.querySelector('button')?.addEventListener('click', () => {
+      const v = document.createElement('video');
+      v.src = r.dataset.src!; v.controls = true; v.playsInline = true; v.autoplay = true;
+      r.replaceChildren(v); v.focus();
+    });
+  });
+
+  // The one big motion: the window opens in layers.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ scrollTrigger: { trigger: '.lay-pin', start: 'top top', end: '+=120%', pin: true, scrub: 0.6 } })
+      .to('.lay-stage .closed', { xPercent: -160, rotateY: 30, opacity: 0, ease: 'power2.in', duration: 1 }, 0)
+      .fromTo('.lay-stage .open', { opacity: 0, scale: 0.86, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0)', ease: 'power2.out', duration: 1 }, 0.15);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.lay-stage .closed').forEach((e) => (e.style.display = 'none'));
+    document.querySelectorAll<HTMLElement>('.lay-stage .open').forEach((e) => (e.style.opacity = '1'));
+  }
+</script>

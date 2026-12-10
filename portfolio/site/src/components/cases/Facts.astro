@@ -1,0 +1,33 @@
+---
+/** Context in two sentences, role, deliverables and the live link. Layout comes from the parent. */
+import { ui, type Lang } from '../../data/i18n';
+import type { Project } from '../../data/projects';
+interface Props { p: Project; lang: Lang; class?: string; titleFont?: string }
+const { p, lang, class: cls = '', titleFont } = Astro.props;
+const t = ui[lang].case;
+---
+<section class={`facts wrap ${cls}`} aria-label={t.context}>
+  <p class="ctx" style={titleFont ? `font-family:${titleFont}` : undefined}>{p.context[lang]}</p>
+  <div class="cols">
+    <div>
+      <h2 class="k">{t.role}</h2>
+      <p>{p.role[lang]}</p>
+      {p.url && (
+        <a class="act visit" href={p.url} rel="noopener">{t.visit}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      )}
+    </div>
+    <div>
+      <h2 class="k">{t.deliverables}</h2>
+      <ul class="dl">{p.deliverables[lang].map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  .facts { display: grid; gap: clamp(32px, 5vw, 72px); padding-block: clamp(64px, 10vw, 160px); }
+  .ctx { font-size: clamp(24px, 3.4vw, 52px); line-height: 1.12; letter-spacing: -.025em; font-weight: 600; max-width: 28ch; text-wrap: pretty; }
+  .cols { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1.4fr; gap: 6vw; } }
+  .k { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
+  .dl li { padding: 12px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-size: clamp(17px, 1.4vw, 20px); }
+  .visit { margin-top: 20px; }
+</style>

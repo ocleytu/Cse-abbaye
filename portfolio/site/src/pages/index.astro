@@ -1,0 +1,15 @@
+---
+// Netlify sends visitors to /fr/ or /en/ (see public/_redirects). This page is the fallback.
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cleyton Silva</title>
+  <meta http-equiv="refresh" content="0; url=/fr/" />
+  <link rel="canonical" href={new URL('/fr/', Astro.site)} />
+  <meta name="robots" content="noindex" />
+</head>
+<body><p><a href="/fr/">Français</a> · <a href="/en/">English</a></p></body>
+</html>

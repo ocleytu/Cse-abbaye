@@ -1,0 +1,126 @@
+---
+import Passport from './Passport.astro';
+import Visas from './Visas.astro';
+import Stamp from '../Stamp.astro';
+import Asterisk from '../Asterisk.astro';
+import { ui, EMAIL, INSTAGRAM, type Lang } from '../../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].home;
+const stampColors = ['#141DBE', '#B3261E', '#1F6B45'];
+const stampNames = ['Cernay', 'Olha o Clic', 'RMT'];
+---
+<Passport lang={lang} />
+<Visas lang={lang} />
+
+<section class="services wrap band" aria-labelledby="sv-title">
+  <h2 id="sv-title" class="h2">{t.servicesTitle}</h2>
+  <ul class="sv-list">
+    {t.services.map(([name, text]) => (
+      <li><Asterisk class="sv-ast" /><h3 class="sv-name">{name}</h3><p class="body">{text}</p></li>
+    ))}
+  </ul>
+  <h2 class="h3 steps-title">{t.stepsTitle}</h2>
+  <ol class="steps">
+    {t.steps.map(([name, text]) => (<li><h3 class="h3">{name}</h3><p class="body small">{text}</p></li>))}
+  </ol>
+</section>
+
+<section id="parcours" class="about" aria-labelledby="ab-title">
+  <div class="wrap band ab-grid">
+    <div>
+      <h2 id="ab-title" class="h2">{t.aboutTitle}</h2>
+      <p class="lede ab-lede">{t.about}</p>
+      <p class="body small ab-tools">{t.tools}</p>
+    </div>
+    <ol class="entries">
+      {t.timeline.map(([when, who, what], i) => (
+        <li>
+          <Stamp shape="rect" name={stampNames[i]} place={when} color={stampColors[i]} rotate={[-4, 3, -2][i]} class="entry-stamp" />
+          <div><h3 class="h3">{who}</h3><p class="body small">{when} · {what}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="contact on-dark" aria-labelledby="ct-title">
+  <div class="wrap band ct-grid">
+    <div>
+      <h2 id="ct-title" class="h1">{t.contactTitle}</h2>
+      <p class="lede ct-text">{t.contactText}</p>
+    </div>
+    <div class="tag">
+      <span class="hole" aria-hidden="true"></span>
+      <dl class="tag-rows">
+        <div><dt>{t.tagFrom}</dt><dd>Cleyton Silva, Paris</dd></div>
+        <div><dt>{t.tagTo}</dt><dd>{t.tagToValue}</dd></div>
+      </dl>
+      <a class="tag-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <div class="tag-actions">
+        <button type="button" class="act" data-copy={EMAIL} data-done={t.copied}>{t.copy}</button>
+        <a class="act" href={`https://www.instagram.com/${INSTAGRAM}/`} rel="me">Instagram @{INSTAGRAM}</a>
+      </div>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
+      <p class="tag-code" aria-hidden="true">CDG ✶ GYN ✶ BRU</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .sv-list { border-top: 2px solid var(--ink); }
+  .sv-list li { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; padding: 22px 0 24px; border-bottom: 2px solid var(--ink); }
+  .sv-list :global(.sv-ast) { width: clamp(18px, 2.4vw, 34px); height: auto; color: var(--cobalt); transform: translateY(.1em); }
+  .sv-name { font-weight: 800; letter-spacing: -.055em; line-height: .92; font-size: clamp(40px, 7.4vw, 124px); }
+  .sv-list .body { grid-column: 2; color: var(--ink-soft); }
+  @media (min-width: 1000px) { .sv-list li { grid-template-columns: auto 1fr 30ch; } .sv-list .body { grid-column: 3; } }
+  .steps-title { margin-top: 24px; }
+  .steps { display: grid; gap: 24px; counter-reset: s; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 14px; display: grid; gap: 6px; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  .about { background: var(--paper-warm); }
+  .ab-grid { display: grid; gap: 48px; }
+  .ab-lede { margin-top: 24px; max-width: 30ch; }
+  .ab-tools { margin-top: 24px; color: var(--ink-soft); }
+  .entries { display: grid; gap: 28px; }
+  .entries li { display: grid; grid-template-columns: clamp(130px, 30%, 220px) 1fr; gap: 20px; align-items: center; }
+  .entries :global(.entry-stamp) { width: 100%; height: auto; }
+  @media (min-width: 1000px) { .ab-grid { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; } }
+
+  .contact { background: var(--cobalt); color: var(--paper); --accent: var(--paper); }
+  .ct-grid { display: grid; gap: 48px; align-items: center; }
+  .ct-text { margin-top: 24px; }
+  @media (min-width: 1000px) { .ct-grid { grid-template-columns: 1.1fr .9fr; gap: 6vw; } }
+  .tag {
+    position: relative; background: #F4F1E6; color: var(--ink); --accent: var(--cobalt);
+    padding: clamp(28px, 4vw, 44px) clamp(22px, 3vw, 40px) clamp(22px, 3vw, 32px) clamp(56px, 6vw, 84px);
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 82%, 0 18%);
+    transform: rotate(-2deg); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .45);
+    display: grid; gap: 18px;
+  }
+  .hole { position: absolute; left: 4.5%; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 5px #D9D2BC; }
+  .tag-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-bottom: 1px dashed #9a9480; padding-bottom: 14px; }
+  .tag-rows dt { font: 12px/1.2 var(--mono); color: var(--ink-soft); }
+  .tag-rows dd { font-weight: 700; font-size: 17px; }
+  .tag-mail { font-weight: 800; letter-spacing: -.04em; font-size: clamp(22px, 3.1vw, 44px); line-height: 1; text-decoration: none; overflow-wrap: anywhere; color: var(--cobalt); }
+  .tag-mail:hover { text-decoration: underline; }
+  .tag-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .tag-code { font: 13px/1 var(--mono); color: var(--ink-soft); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = b.dataset.done!;
+        const s = document.querySelector('[data-copy-status]');
+        if (s) s.textContent = b.dataset.done!;
+        setTimeout(() => (b.textContent = label), 2200);
+      } catch { location.href = `mailto:${b.dataset.copy}`; }
+    });
+  });
+</script>

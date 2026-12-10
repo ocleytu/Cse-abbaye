@@ -1,0 +1,118 @@
+---
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Palette from './Palette.astro';
+import Next from './Next.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import logo from '../../assets/cleuber-carlos/logo.svg?raw';
+import ville from '../../assets/cleuber-carlos/ville.png';
+import cerrado from '../../assets/cleuber-carlos/cerrado.png';
+import pequi from '../../assets/cleuber-carlos/pequi.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('cleuber-carlos');
+const fr = lang === 'fr';
+const ills = [
+  { img: p.cover, t: fr ? 'Justice' : 'Courts', alt: p.coverAlt[lang], speed: 0.18 },
+  { img: ville, t: fr ? 'Ville' : 'City', alt: fr ? 'Illustration bleue d’une ville la nuit avec une tour d’horloge' : 'Blue illustration of a city at night with a clock tower', speed: 0.3 },
+  { img: cerrado, t: 'Cerrado', alt: fr ? 'Illustration du cerrado au clair de lune : arbre, palmiers et oiseaux' : 'Illustration of the cerrado by moonlight: tree, palms and birds', speed: 0.12 },
+  { img: pequi, t: 'Pequi', alt: fr ? 'Illustration du pequi, fruit de Goiás, entier et coupé' : 'Illustration of the pequi, a fruit from Goiás, whole and cut', speed: 0.24 },
+];
+---
+<article class="cl">
+  <header class="cover on-dark">
+    <div class="mast wrap">
+      <h1 class="logo"><span class="sr-only">Cleuber Carlos</span><span set:html={logo} aria-hidden="true"></span></h1>
+      <p class="quote" lang="pt">« Quem apura, assina. »</p>
+    </div>
+    <div class="cover-img" style={`view-transition-name:vt-${p.slug}`}>
+      <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill" />
+    </div>
+    <p class="wrap cover-line">{p.line[lang]}</p>
+  </header>
+
+  <Facts p={p} lang={lang} />
+
+  <section class="logo-sec" aria-labelledby="cl-logo">
+    <div class="logo-big" set:html={logo} aria-hidden="true"></div>
+    <div class="wrap logo-txt">
+      <h2 id="cl-logo" class="h2">{fr ? 'Un logo typographique' : 'A wordmark'}</h2>
+      <p class="body">{fr ? 'Le nom du journaliste, et rien d’autre. Il tient en bleu nuit sur le blanc du portail, à côté de la devise « Quem apura, assina » (qui enquête, signe).' : 'The journalist’s name and nothing else. It sits in night blue on the portal’s white, next to the motto “Quem apura, assina” (who investigates, signs).'}</p>
+    </div>
+  </section>
+
+  <section aria-label={fr ? 'Palette' : 'Palette'}>
+    <Palette colors={[
+      { hex: '#0B1B3F', name: fr ? 'Bleu nuit' : 'Night blue' },
+      { hex: '#3B82F6', name: fr ? 'Bleu' : 'Blue' },
+      { hex: '#FFFFFF', name: fr ? 'Blanc' : 'White', ink: '#0B1B3F' },
+    ]} />
+    <p class="wrap pal-note">{fr ? 'Le rouge n’apparaît que pour l’urgence.' : 'Red only appears for breaking news.'}</p>
+  </section>
+
+  <section class="ills" aria-labelledby="cl-ill">
+    <div class="wrap ill-head">
+      <h2 id="cl-ill" class="h2">{fr ? 'Goiás, dessiné' : 'Goiás, drawn'}</h2>
+      <p class="body">{fr ? 'Quand un article n’a pas de photo, il prend une de ces illustrations : la justice, la ville, le cerrado, le pequi.' : 'When a story has no photo, it gets one of these illustrations: the courts, the city, the cerrado, the pequi.'}</p>
+    </div>
+    <div class="wrap ill-grid">
+      {ills.map((il, i) => (
+        <figure class={`ill i${i}`}>
+          <div class="frame"><div class="plx" data-speed={il.speed}><Picture src={il.img} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 900px) 46vw, 92vw" alt={il.alt} loading="lazy" /></div></div>
+          <figcaption>{il.t}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="wrap small ill-note">{fr ? 'Les illustrations sont montrées à leur taille d’origine (640 px).' : 'Illustrations are shown at their original size (640 px).'}</p>
+  </section>
+
+
+  <Next slug={p.slug} lang={lang} />
+</article>
+
+<style>
+  .cover { padding-top: 76px; }
+  .mast { background: #fff; color: #0B1B3F; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: clamp(16px, 2.6vw, 36px); max-width: none; }
+  .logo :global(svg) { width: clamp(220px, 46vw, 760px); height: auto; }
+  .quote { font-style: italic; font-size: clamp(16px, 1.6vw, 22px); }
+  .cover-img { position: relative; width: min(100%, 1040px); aspect-ratio: 640 / 361; margin: clamp(24px, 4vw, 56px) auto 0; overflow: hidden; }
+  @media (max-width: 1040px) { .cover-img { margin-top: 3px; } }
+  .cover-line { padding-block: 24px 56px; text-align: center; margin-inline: auto !important; font-size: clamp(18px, 1.8vw, 24px); max-width: 40ch; margin: 0; }
+
+  .logo-sec { background: #fff; color: #0B1B3F; }
+  .logo-big { padding: clamp(56px, 10vw, 160px) var(--g); display: grid; place-items: center; background-image: linear-gradient(rgb(11 27 63 / .06) 1px, transparent 1px); background-size: 100% 24px; }
+  .logo-big :global(svg) { width: min(100%, 1100px); height: auto; }
+  .logo-txt { display: grid; gap: 16px; padding-block: 0 clamp(56px, 8vw, 120px); }
+  @media (min-width: 900px) { .logo-txt { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+  .pal-note { padding-block: 20px; font-weight: 600; }
+
+  .ills { padding-block: clamp(64px, 10vw, 160px); }
+  .ill-head { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 72px); }
+  @media (min-width: 900px) { .ill-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+  .ill-grid { display: grid; gap: clamp(24px, 4vw, 56px); }
+  .ill { max-width: 640px; }
+  .frame { aspect-ratio: 640 / 361; overflow: hidden; }
+  .plx { height: 118%; margin-top: -9%; }
+  .plx :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ill figcaption { margin-top: 10px; font-weight: 700; }
+  @media (min-width: 900px) {
+    .ill-grid { grid-template-columns: 1fr 1fr; }
+    .i1, .i3 { margin-top: 14vw; justify-self: end; }
+  }
+  .ill-note { margin-top: 32px; opacity: .8; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // The one big motion: light parallax, each illustration drifts at its own pace inside its frame.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll<HTMLElement>('.plx').forEach((el) => {
+      const s = Number(el.dataset.speed || 0.2);
+      gsap.fromTo(el, { yPercent: -s * 25 }, { yPercent: s * 25, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
+</script>

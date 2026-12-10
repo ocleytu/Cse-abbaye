@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Case from '../../../components/cases/Case.astro';
+import { projects, bySlug } from '../../../data/projects';
+import { caseFont } from '../../../data/fonts';
+import { projectPath } from '../../../data/i18n';
+export const getStaticPaths = () => projects.map((p) => ({ params: { slug: p.slug } }));
+const { slug } = Astro.params;
+const p = bySlug(slug!);
+const lang = 'en';
+---
+<Base lang={lang} title={`${p.name} — Cleyton Silva`} description={p.description[lang]} altPath={projectPath('fr', p.slug)} og={`/og/${p.slug}.jpg`} bg={p.world.bg} ink={p.world.ink} accent={p.world.accent} navInk={p.slug === 'cse-abbaye' ? p.world.ink : '#fff'}>
+  {caseFont[p.slug] && <link slot="head" rel="preload" href={caseFont[p.slug]} as="font" type="font/woff2" crossorigin />}
+  <Case slug={p.slug} lang={lang} />
+</Base>
