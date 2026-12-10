@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B · La Une — Cleyton Silva</title>
 <meta name="claude:search" content="Prototype de hero de portfolio en une de journal : grand titre serif, colonnes, folios et sommaire. Au défilement, un portrait imprimé en points de trame devient une photo.">
-<link rel="preload" href="../_shared/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Newsreader";src:url(../_shared/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../_shared/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
-@font-face{font-family:"Plex Mono";src:url(../_shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../shared/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../shared/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--paper:#F1EEE6;--ink:#151413;--red:#C8231B;--rule:#151413;--g:clamp(16px,3.6vw,48px)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
@@ -76,7 +76,7 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px}
     <div class="figwrap">
       <figure class="figure" id="fig">
         <canvas aria-hidden="true"></canvas>
-        <img src="../_shared/img/cleyton.webp" alt="Portrait de Cleyton Silva, veste en cuir noir, dans un restaurant le soir." width="810" height="876">
+        <img src="../shared/img/cleyton.webp" alt="Portrait de Cleyton Silva, veste en cuir noir, dans un restaurant le soir." width="810" height="876">
       </figure>
       <figcaption class="mono"><span>Cleyton Silva, près de Paris</span><span>p. 1</span></figcaption>
     </div>
@@ -98,8 +98,8 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px}
     <p class="note mono">Direction B · prototype de hero.</p>
   </section>
 </div>
-<script src="../_shared/js/gsap.min.js"></script>
-<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script src="../shared/js/gsap.min.js"></script>
+<script src="../shared/js/ScrollTrigger.min.js"></script>
 <script>
 // Halftone: the lead photo is printed as a dot screen, which tightens until it becomes the photo.
 (function(){

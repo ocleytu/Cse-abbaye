@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C · Montage — Cleyton Silva</title>
 <meta name="claude:search" content="Prototype de hero de portfolio façon montage vidéo : plans plein écran sur fond noir, titres condensés en capitales et timecode. Le défilement coupe d’un projet à l’autre.">
-<link rel="preload" href="../_shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Archivo";src:url(../_shared/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Plex Mono";src:url(../_shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../shared/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--black:#0D0D0C;--light:#F4F1EA;--amber:#FFB21A;--g:clamp(16px,3.4vw,44px)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--black);color:var(--light);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -60,19 +60,19 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <main>
   <section class="reel" aria-label="Projets">
     <article class="shot slate on"><div class="title"><h1>Cleyton <span>Silva</span></h1><p>Designer et vidéaste brésilien près de Paris. Identité, site, vidéo et imprimé pour les petites entreprises.</p></div></article>
-    <article class="shot"><img src="../_shared/img/amb-salle.webp" alt="Salle à manger avec de grandes fenêtres anthracite de Concept Chassis." width="1400" height="788"><div class="title"><h2>Concept Chassis</h2><p>Fenêtres sur mesure, Belgique.</p></div></article>
-    <article class="shot"><img src="../_shared/img/motif-vert.webp" alt="Motif vert et or de Maison Mariage : balcons haussmanniens et feuillages tropicaux." width="1100" height="1100"><div class="title"><h2>Maison Mariage</h2><p>Mariages à Paris pour couples brésiliens.</p></div></article>
-    <article class="shot phone"><div class="device"><img src="../_shared/img/ginga-carte.webp" alt="Écran de l’app Ginga : profil du jour." width="600" height="1298"></div><div class="title"><h2>Ginga</h2><p>App de rencontre, prototype.</p></div></article>
-    <article class="shot"><img src="../_shared/img/tribunal.webp" alt="Illustration bleue d’un tribunal la nuit pour Cleuber Carlos." width="640" height="361"><div class="title"><h2>Cleuber Carlos</h2><p>Portail d’actualités, Goiás.</p></div></article>
-    <article class="shot"><img src="../_shared/img/cse-hero.webp" alt="L’Abbaye des Vaux de Cernay au bord de l’étang." width="1206" height="962"><div class="title"><h2>CSE de l’Abbaye</h2><p>Gazette et site FR/EN.</p></div></article>
+    <article class="shot"><img src="../shared/img/amb-salle.webp" alt="Salle à manger avec de grandes fenêtres anthracite de Concept Chassis." width="1400" height="788"><div class="title"><h2>Concept Chassis</h2><p>Fenêtres sur mesure, Belgique.</p></div></article>
+    <article class="shot"><img src="../shared/img/motif-vert.webp" alt="Motif vert et or de Maison Mariage : balcons haussmanniens et feuillages tropicaux." width="1100" height="1100"><div class="title"><h2>Maison Mariage</h2><p>Mariages à Paris pour couples brésiliens.</p></div></article>
+    <article class="shot phone"><div class="device"><img src="../shared/img/ginga-carte.webp" alt="Écran de l’app Ginga : profil du jour." width="600" height="1298"></div><div class="title"><h2>Ginga</h2><p>App de rencontre, prototype.</p></div></article>
+    <article class="shot"><img src="../shared/img/tribunal.webp" alt="Illustration bleue d’un tribunal la nuit pour Cleuber Carlos." width="640" height="361"><div class="title"><h2>Cleuber Carlos</h2><p>Portail d’actualités, Goiás.</p></div></article>
+    <article class="shot"><img src="../shared/img/cse-hero.webp" alt="L’Abbaye des Vaux de Cernay au bord de l’étang." width="1206" height="962"><div class="title"><h2>CSE de l’Abbaye</h2><p>Gazette et site FR/EN.</p></div></article>
   </section>
   <section class="after">
     <p>Six plans, cinq projets. Chaque projet a sa page, avec ses couleurs. <a href="mailto:cleytonpaim@gmail.com">cleytonpaim@gmail.com</a></p>
     <p class="mono">Direction C · prototype de hero. Certaines images ont été générées par IA.</p>
   </section>
 </main>
-<script src="../_shared/js/gsap.min.js"></script>
-<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script src="../shared/js/gsap.min.js"></script>
+<script src="../shared/js/ScrollTrigger.min.js"></script>
 <script>
 // Hard cuts driven by scroll. Within each shot the title stretches from condensed to wide.
 gsap.registerPlugin(ScrollTrigger);

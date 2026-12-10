@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A · Cobalt — Cleyton Silva</title>
 <meta name="claude:search" content="Prototype de hero de portfolio sur fond bleu cobalt, avec un nom géant en Inter très gras et un astérisque à huit branches. Au défilement l’astérisque grandit et découvre la photo d’un projet.">
-<link rel="preload" href="../_shared/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Inter";src:url(../_shared/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(../shared/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--cobalt:#141DBE;--paper:#EDEDEF;--ink:#0C0D1A;--gutter:clamp(16px,4vw,48px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--cobalt)}
@@ -67,7 +67,7 @@ a:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
       <p class="intro">Designer et vidéaste brésilien, près de Paris. Je fais l’identité, le site et les vidéos des petites entreprises et des marques. <a href="mailto:cleytonpaim@gmail.com">Écrivez-moi</a></p>
       <h1 class="name">Cleyton.</h1>
     </div>
-    <div class="photo" aria-hidden="true"><img src="../_shared/img/amb-salle.webp" alt="" width="1400" height="788"></div>
+    <div class="photo" aria-hidden="true"><img src="../shared/img/amb-salle.webp" alt="" width="1400" height="788"></div>
     <svg class="curtain" aria-hidden="true"><defs><g id="ast"><rect x="-8" y="-50" width="16" height="100"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(45)"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(90)"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(135)"/></g>
       <mask id="hole" maskUnits="userSpaceOnUse"><rect id="mrect" fill="#fff"/><use href="#ast" class="astT" fill="#000"/></mask></defs>
       <rect id="crect" fill="#141DBE" mask="url(#hole)"/><use href="#ast" class="astT lid" fill="#EDEDEF"/></svg>
@@ -94,8 +94,8 @@ a:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
   document.documentElement.style.setProperty('--ast',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
 })();
 </script>
-<script src="../_shared/js/gsap.min.js"></script>
-<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script src="../shared/js/gsap.min.js"></script>
+<script src="../shared/js/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const mm=gsap.matchMedia();
