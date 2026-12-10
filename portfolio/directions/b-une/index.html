@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · La Une — Cleyton Silva</title>
+<meta name="claude:search" content="Prototype de hero de portfolio en une de journal : grand titre serif, colonnes, folios et sommaire. Au défilement, un portrait imprimé en points de trame devient une photo.">
+<link rel="preload" href="../_shared/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url(../_shared/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../_shared/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../_shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--paper:#F1EEE6;--ink:#151413;--red:#C8231B;--rule:#151413;--g:clamp(16px,3.6vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.01em}
+
+.page{padding:0 var(--g)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.top nav{display:flex;gap:18px}
+.top a{text-decoration:none}
+.top a[aria-current]{color:var(--red)}
+
+.mast{padding:clamp(10px,2vw,22px) 0 0;text-align:center}
+.mast h1{font-weight:700;font-size:clamp(40px,15.4vw,300px);line-height:.8;letter-spacing:-.045em;font-variation-settings:"opsz" 72;white-space:nowrap}
+.mast h1 i{font-weight:400;letter-spacing:-.05em}
+.dateline{display:flex;justify-content:space-between;gap:12px;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(10px,1.6vw,20px);padding:7px 0}
+.dateline span:nth-child(2){display:none}
+@media(min-width:760px){.dateline span:nth-child(2){display:inline}}
+
+.front{display:grid;gap:20px;padding:20px 0 40px}
+.head{text-wrap:balance;font-weight:600;font-size:clamp(38px,6.4vw,104px);line-height:.94;letter-spacing:-.035em;font-variation-settings:"opsz" 72;max-width:16ch}
+.head em{font-weight:400;color:var(--red)}
+.figure{position:relative;margin:0;aspect-ratio:4/5;background:var(--paper);overflow:hidden}
+.figure canvas,.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.figure img{opacity:0}
+figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px}
+.cols{font-size:18px;line-height:1.42;hyphens:auto}
+.cols p+p{margin-top:.8em}
+.cols p:first-child::first-letter{float:left;font-size:4.1em;line-height:.8;padding:.06em .08em 0 0;font-weight:700;color:var(--red)}
+.cols a{text-decoration-color:var(--red);text-underline-offset:3px}
+
+@media(min-width:900px){
+  .front{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"head fig" "text fig";grid-template-rows:auto 1fr;column-gap:clamp(24px,3vw,56px);row-gap:28px;align-items:start}
+  .head{grid-area:head;max-width:15ch}
+  .figwrap{grid-area:fig}
+  .cols{grid-area:text;columns:2;column-gap:28px;column-rule:1px solid #cfcabd;font-size:17px}
+}
+
+.sommaire{border-top:3px double var(--rule);padding:14px 0 64px}
+.sommaire h2{font-style:italic;font-weight:400;font-size:28px;margin-bottom:8px}
+.sommaire ol{list-style:none;display:grid}
+.sommaire li a{display:grid;grid-template-columns:3.6em 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none}
+.sommaire .t{font-size:clamp(26px,3.4vw,48px);font-weight:600;line-height:1;letter-spacing:-.025em}
+.sommaire .d{grid-column:2;font-size:17px;font-style:italic;color:#4a4740}
+.sommaire li a:hover .t{color:var(--red)}
+@media(min-width:900px){.sommaire ol{grid-template-columns:repeat(5,1fr);column-gap:24px}.sommaire li a{grid-template-columns:1fr;border-top:1px solid var(--rule)}.sommaire .d{grid-column:1}}
+.note{margin-top:24px;color:#5b574e}
+@media (prefers-reduced-motion:reduce){.figure canvas{display:none}.figure img{opacity:1}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top mono">
+    <a href="#" style="font-weight:600">Cleyton.</a>
+    <nav aria-label="Principale"><a href="#sommaire">Projets</a><a href="#">Profil</a><a href="mailto:cleytonpaim@gmail.com">Contact</a><span><a href="#" aria-current="true">FR</a>/<a href="#" lang="en">EN</a></span></nav>
+  </header>
+  <div class="mast">
+    <h1>Cleyton <i>Silva</i></h1>
+    <div class="dateline mono"><span>Édition de Paris</span><span>Identité · Site · Vidéo · Imprimé</span><span>Décembre 2026</span></div>
+  </div>
+  <main class="front">
+    <h2 class="head">Un designer brésilien dessine les marques des <em>petites entreprises</em>, du logo au site.</h2>
+    <div class="figwrap">
+      <figure class="figure" id="fig">
+        <canvas aria-hidden="true"></canvas>
+        <img src="../_shared/img/cleyton.webp" alt="Portrait de Cleyton Silva, veste en cuir noir, dans un restaurant le soir." width="810" height="876">
+      </figure>
+      <figcaption class="mono"><span>Cleyton Silva, près de Paris</span><span>p. 1</span></figcaption>
+    </div>
+    <div class="cols">
+      <p>Né à Goiânia, installé près de Paris, Cleyton Silva fait l’identité visuelle, le site, les vidéos et les supports imprimés de petites entreprises et de marques.</p>
+      <p>Il a commencé au Brésil chez RMT Marketing Esportivo, a cogéré Olha o Clic entre Paris et la Belgique, et travaille depuis 2024 dans l’hôtellerie de luxe.</p>
+      <p>Il répond en français, en portugais et en anglais : <a href="mailto:cleytonpaim@gmail.com">cleytonpaim@gmail.com</a>.</p>
+    </div>
+  </main>
+  <section class="sommaire" id="sommaire" aria-labelledby="som">
+    <h2 id="som">Dans cette édition</h2>
+    <ol>
+      <li><a href="#"><span class="mono">p. 2</span><span class="t">Concept Chassis</span><span class="d">Des fenêtres belges qui changent de couleur.</span></a></li>
+      <li><a href="#"><span class="mono">p. 4</span><span class="t">Maison Mariage</span><span class="d">Un motif entre Paris et les tropiques.</span></a></li>
+      <li><a href="#"><span class="mono">p. 6</span><span class="t">Ginga</span><span class="d">Trois profils par jour, pas un de plus.</span></a></li>
+      <li><a href="#"><span class="mono">p. 8</span><span class="t">Cleuber Carlos</span><span class="d">Un portail d’actualités pour Goiás.</span></a></li>
+      <li><a href="#"><span class="mono">p. 10</span><span class="t">CSE de l’Abbaye</span><span class="d">Une gazette sur toile de Jouy.</span></a></li>
+    </ol>
+    <p class="note mono">Direction B · prototype de hero.</p>
+  </section>
+</div>
+<script src="../_shared/js/gsap.min.js"></script>
+<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script>
+// Halftone: the lead photo is printed as a dot screen, which tightens until it becomes the photo.
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const fig=document.getElementById('fig'),cv=fig.querySelector('canvas'),img=fig.querySelector('img'),ctx=cv.getContext('2d');
+  const src=document.createElement('canvas'),sctx=src.getContext('2d',{willReadFrequently:true});
+  const state={cell:innerWidth<700?7:9};let W,H,dpr,data,sw,sh;
+  function setup(){
+    dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+    // object-fit: cover source sampling at 1 sample per css px
+    sw=Math.round(W);sh=Math.round(H);src.width=sw;src.height=sh;
+    const r=Math.max(sw/img.naturalWidth,sh/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;
+    sctx.drawImage(img,(sw-iw)/2,(sh-ih)/2,iw,ih);data=sctx.getImageData(0,0,sw,sh).data;draw();
+  }
+  function draw(){
+    const c=state.cell;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#F1EEE6';ctx.fillRect(0,0,W,H);ctx.fillStyle='#151413';
+    // 45° screen, like newsprint
+    const cos=Math.SQRT1_2,sin=Math.SQRT1_2,R=Math.hypot(W,H);
+    ctx.beginPath();
+    for(let u=-R;u<R;u+=c)for(let v=-R;v<R;v+=c){
+      const x=W/2+u*cos-v*sin,y=H/2+u*sin+v*cos;if(x<-c||y<-c||x>W+c||y>H+c)continue;
+      const xi=Math.min(sw-1,Math.max(0,x|0)),yi=Math.min(sh-1,Math.max(0,y|0)),i=(yi*sw+xi)*4;
+      let l=(data[i]*.3+data[i+1]*.59+data[i+2]*.11)/255;l=Math.min(1,Math.max(0,(l-.04)*1.9));const rad=c*.5*Math.SQRT2*Math.sqrt(1-l)*1.02;
+      if(rad>.3){ctx.moveTo(x+rad,y);ctx.arc(x,y,rad,0,6.2832)}
+    }
+    ctx.fill();
+  }
+  function start(){setup();
+    gsap.timeline({scrollTrigger:{trigger:fig,start:'top 70%',end:'center 35%',scrub:.5}})
+      .to(state,{cell:2.6,ease:'power1.in',duration:1,onUpdate:draw},0)
+      .to(img,{opacity:1,ease:'power2.in',duration:.35},.65);
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(setup,150)});
+  }
+  img.complete?start():img.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>

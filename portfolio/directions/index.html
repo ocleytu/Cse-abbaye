@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Cleyton — 3 directions</title>
+<meta name="claude:search" content="Planche de comparaison de trois directions artistiques pour un portfolio de designer : cobalt et astérisque, une de journal tramée, montage vidéo plein écran. Chaque direction montre son idée, sa palette, ses typographies, son geste signature, des captures et un lien vers un hero codé à ouvrir.">
+<style>
+/* VOICE: a designer's presentation board, quiet so the three directions speak.
+   IDEA: a contact sheet / jury board — three columns of proofs.
+   PICTURE: real captures of each coded hero.
+   COLOUR and TYPE: paper grey #EDEDEF and ink, Inter; each direction shows its own swatches.
+   LAYOUT: one band per direction, captures left, decision sheet right. */
+@font-face{font-family:"Inter";src:url(_shared/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#EDEDEF;--ink:#0C0D1A;--mute:#55566a;--line:#c9c9d1}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:2px solid #141DBE;outline-offset:3px}
+header{padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(20px,3vw,40px);max-width:1400px}
+h1{font-weight:800;letter-spacing:-.05em;font-size:clamp(40px,7vw,96px);line-height:.92;text-wrap:balance}
+header p{max-width:62ch;margin-top:18px;font-size:17px;color:#2b2c3b}
+.dir{border-top:2px solid var(--ink);padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;gap:28px;max-width:1500px}
+@media(min-width:1000px){.dir{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:10px;align-items:start}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.shots .wide2{grid-column:1/-1}
+h2{font-weight:800;letter-spacing:-.045em;font-size:clamp(32px,4.4vw,56px);line-height:1}
+.idea{font-size:clamp(19px,1.8vw,23px);line-height:1.3;margin:12px 0 22px;letter-spacing:-.01em}
+dl{display:grid;grid-template-columns:8.5em 1fr;gap:12px 16px;border-top:1px solid var(--line);padding-top:16px}
+dt{font-weight:600}
+dd{color:#2b2c3b}
+.sw{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.open{display:inline-block;margin-top:24px;padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;min-height:44px}
+.open:hover{background:#141DBE}
+.risk{margin-top:14px;font-size:15px;color:var(--mute)}
+footer{border-top:2px solid var(--ink);padding:28px max(5vw,16px) 56px;max-width:1100px}
+footer h2{font-size:28px;margin-bottom:10px}
+footer ul{padding-left:1.1em;display:grid;gap:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trois directions pour le portfolio de Cleyton</h1>
+  <p>Chaque direction a un hero codé : ouvrez-le et faites défiler pour voir le geste signature. Les captures ci-dessous sont faites à 1440 et 390 px. Choisissez-en une (ou un mélange précis) et je construis le reste du site dessus.</p>
+</header>
+<main>
+  <section class="dir" aria-labelledby="a">
+    <div class="shots">
+      <img src="_shared/shots/a-cobalt-desk.webp" alt="Direction A à 1440 px : fond cobalt, « Cleyton. » géant en bas, astérisque blanc." width="1200" height="750" loading="lazy">
+      <img src="_shared/shots/a-cobalt-mob.webp" alt="Direction A sur téléphone." width="390" height="844" loading="lazy">
+      <img class="wide2" src="_shared/shots/a-cobalt-geste.webp" alt="Direction A pendant le défilement : l’astérisque s’agrandit et découvre la photo de Concept Chassis." width="1200" height="750" loading="lazy">
+    </div>
+    <div>
+      <h2 id="a">A. Cobalt</h2>
+      <p class="idea">Ta signature devient l’outil : l’astérisque à 8 branches est une fenêtre qui s’ouvre sur chaque projet.</p>
+      <dl>
+        <dt>Palette</dt><dd class="sw"><span><i style="background:#141DBE"></i>Cobalt #141DBE</span><span><i style="background:#EDEDEF"></i>Gris papier #EDEDEF</span><span><i style="background:#0C0D1A"></i>Encre #0C0D1A</span></dd>
+        <dt>Typographies</dt><dd>Inter 800 serré (−0,075 em) pour les titres, Inter 500 pour le texte. Une seule famille, des écarts d’échelle extrêmes.</dd>
+        <dt>Geste</dt><dd>Au défilement, l’astérisque tourne, grandit jusqu’à remplir l’écran et devient la couverture du projet. Le même geste fait la transition accueil → projet.</dd>
+        <dt>Études de cas</dt><dd>Le cobalt reste le cadre ; à l’intérieur, chaque projet prend ses propres couleurs.</dd>
+      </dl>
+      <a class="open" href="a-cobalt/index.html">Ouvrir le hero A</a>
+      <p class="risk">Risque : très graphique et froid si les projets n’apportent pas la chaleur. Le plus fidèle à ta marque.</p>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="b">
+    <div class="shots">
+      <img src="_shared/shots/b-une-desk.webp" alt="Direction B à 1440 px : une de journal, titre en serif, portrait tramé." width="1200" height="750" loading="lazy">
+      <img src="_shared/shots/b-une-mob.webp" alt="Direction B sur téléphone." width="390" height="844" loading="lazy">
+      <img class="wide2" src="_shared/shots/b-une-geste.webp" alt="Direction B pendant le défilement : la trame se resserre et devient la photo." width="1200" height="750" loading="lazy">
+    </div>
+    <div>
+      <h2 id="b">B. La Une</h2>
+      <p class="idea">Le portfolio se lit comme un quotidien : chaque projet est un article, chaque image sort de la trame d’imprimerie.</p>
+      <dl>
+        <dt>Palette</dt><dd class="sw"><span><i style="background:#F1EEE6"></i>Papier journal #F1EEE6</span><span><i style="background:#151413"></i>Encre #151413</span><span><i style="background:#C8231B"></i>Rouge d’urgence #C8231B</span></dd>
+        <dt>Typographies</dt><dd>Newsreader (serif de presse, taille optique) en très grand, italique pour les accents ; IBM Plex Mono pour les folios et dates.</dd>
+        <dt>Geste</dt><dd>Les images apparaissent en points de trame à 45°, qui se resserrent au défilement jusqu’à la photo.</dd>
+        <dt>Études de cas</dt><dd>Mises en page de magazine : colonnes, légendes, doubles pages. Rejoint la Gazette du CSE et le portail Cleuber Carlos.</dd>
+      </dl>
+      <a class="open" href="b-une/index.html">Ouvrir le hero B</a>
+      <p class="risk">Risque : le registre « presse » convient moins à Ginga et Maison Mariage. Le plus éditorial, le plus lisible.</p>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="c">
+    <div class="shots">
+      <img src="_shared/shots/c-montage-desk.webp" alt="Direction C à 1440 px : fond noir, « CLEYTON SILVA » condensé, Silva en ambre." width="1200" height="750" loading="lazy">
+      <img src="_shared/shots/c-montage-mob.webp" alt="Direction C sur téléphone." width="390" height="844" loading="lazy">
+      <img class="wide2" src="_shared/shots/c-montage-geste.webp" alt="Direction C pendant le défilement : plan plein écran de Concept Chassis avec timecode." width="1200" height="750" loading="lazy">
+    </div>
+    <div>
+      <h2 id="c">C. Montage</h2>
+      <p class="idea">Le site se monte comme un film : des plans plein écran coupés net, un timecode qui tourne.</p>
+      <dl>
+        <dt>Palette</dt><dd class="sw"><span><i style="background:#0D0D0C"></i>Noir pellicule #0D0D0C</span><span><i style="background:#F4F1EA"></i>Blanc lumière #F4F1EA</span><span><i style="background:#FFB21A"></i>Ambre #FFB21A</span></dd>
+        <dt>Typographies</dt><dd>Archivo variable : condensé (62 %) à large (110 %) pour les titres en capitales, IBM Plex Mono pour le timecode.</dd>
+        <dt>Geste</dt><dd>Le défilement fait défiler les plans en coupes franches ; dans chaque plan, le titre s’élargit.</dd>
+        <dt>Études de cas</dt><dd>Séquences d’images bord à bord, rythme de montage : plan large, gros plan, respiration.</dd>
+      </dl>
+      <a class="open" href="c-montage/index.html">Ouvrir le hero C</a>
+      <p class="risk">Risque : tout repose sur les images, et plusieurs sont trop petites pour le plein écran (voir plus bas). Le plus « vidéaste ».</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <h2>À savoir avant de choisir</h2>
+  <ul>
+    <li>Les images fournies font au plus 1 400 px de large ; les illustrations de Cleuber Carlos font 640 px. En plein écran à 1440–1920 px elles seront floues. Les originaux en haute définition changeraient beaucoup le résultat, surtout pour C.</li>
+    <li>La référence Behance n’a pas pu être consultée depuis cet environnement (réseau bloqué) : les directions partent de ta description.</li>
+    <li>Certaines images d’ambiance et mises en situation ont été générées par IA ; la mention reste sur le site final.</li>
+  </ul>
+</footer>
+</body>
+</html>

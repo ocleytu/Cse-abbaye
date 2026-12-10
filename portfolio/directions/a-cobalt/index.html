@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Cobalt — Cleyton Silva</title>
+<meta name="claude:search" content="Prototype de hero de portfolio sur fond bleu cobalt, avec un nom géant en Inter très gras et un astérisque à huit branches. Au défilement l’astérisque grandit et découvre la photo d’un projet.">
+<link rel="preload" href="../_shared/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";src:url(../_shared/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--cobalt:#141DBE;--paper:#EDEDEF;--ink:#0C0D1A;--gutter:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cobalt)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--paper);background:var(--cobalt);-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:baseline;padding:18px var(--gutter);font-size:15px;font-weight:500;color:var(--paper);transition:color .3s}
+.nav.on-paper{color:var(--ink)}
+.nav a{text-decoration:none}
+.nav .brand{font-weight:800;letter-spacing:-.06em;font-size:20px}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none}
+.nav [aria-current]{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.stage{position:relative;height:100svh;overflow:hidden}
+.hero{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding:0 var(--gutter) 0}
+.intro{align-self:center;max-width:30ch;font-size:clamp(19px,2.1vw,30px);line-height:1.22;font-weight:500;letter-spacing:-.02em;padding-top:72px}
+.intro a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.name{font-weight:800;letter-spacing:-.075em;line-height:.74;font-size:24.6vw;margin:0 0 0 -.055em;white-space:nowrap;padding-bottom:.06em}
+.meta{position:absolute;right:var(--gutter);top:calc(50% - 6vw);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;font-weight:500;opacity:.85;text-align:right}
+
+/* the asterisk aperture: photo underneath, a cobalt curtain pierced by the asterisk on top */
+.photo{position:absolute;inset:0}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:50% 50%}
+.curtain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{z-index:2}
+.cap{z-index:3;position:absolute;left:var(--gutter);bottom:calc(var(--gutter) + 4px);right:var(--gutter);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#fff;opacity:0}
+.cap h2{font-weight:800;letter-spacing:-.06em;font-size:clamp(44px,9vw,150px);line-height:.85}
+.cap p{max-width:26ch;font-size:15px;line-height:1.35;font-weight:500}
+
+/* index */
+.index{background:var(--paper);color:var(--ink);padding:clamp(56px,10vw,140px) var(--gutter) 40px}
+.index p.lede{font-size:clamp(19px,2.1vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.22;max-width:32ch;margin-bottom:clamp(40px,7vw,96px)}
+.index ol{list-style:none;border-top:2px solid var(--ink)}
+.index li a{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;gap:0 12px;padding:14px 0 12px;border-bottom:2px solid var(--ink);text-decoration:none}
+.index .n{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.index .t{font-weight:800;letter-spacing:-.065em;font-size:clamp(40px,10.5vw,176px);line-height:.86}
+@media(min-width:900px){.index .t{font-size:min(8.4vw,170px)}}
+.index .d{grid-column:2;font-size:15px;font-weight:500;margin-top:8px;color:#3a3b4a}
+.index li a:hover .t,.index li a:focus-visible .t{color:var(--cobalt)}
+@media(min-width:900px){.index li a{grid-template-columns:3em 1fr 22ch}.index .d{grid-column:3;margin:0;text-align:right}}
+.foot{padding:28px 0 0;font-size:13px;color:#555}
+
+@media (prefers-reduced-motion:reduce){.photo,.curtain .lid{display:none}.cap{opacity:1;position:static;color:var(--paper);padding:24px 0}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Cleyton.</a>
+  <ul><li><a href="#index">Projets</a></li><li><a href="#index">Profil</a></li><li><a href="mailto:cleytonpaim@gmail.com">Contact</a></li><li><a href="#" aria-current="true">FR</a> / <a href="#" lang="en">EN</a></li></ul>
+</header>
+<main id="top">
+  <section class="stage" aria-label="Introduction">
+    <div class="hero">
+      <p class="intro">Designer et vidéaste brésilien, près de Paris. Je fais l’identité, le site et les vidéos des petites entreprises et des marques. <a href="mailto:cleytonpaim@gmail.com">Écrivez-moi</a></p>
+      <h1 class="name">Cleyton.</h1>
+    </div>
+    <div class="photo" aria-hidden="true"><img src="../_shared/img/amb-salle.webp" alt="" width="1400" height="788"></div>
+    <svg class="curtain" aria-hidden="true"><defs><g id="ast"><rect x="-8" y="-50" width="16" height="100"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(45)"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(90)"/><rect x="-8" y="-50" width="16" height="100" transform="rotate(135)"/></g>
+      <mask id="hole" maskUnits="userSpaceOnUse"><rect id="mrect" fill="#fff"/><use href="#ast" class="astT" fill="#000"/></mask></defs>
+      <rect id="crect" fill="#141DBE" mask="url(#hole)"/><use href="#ast" class="astT lid" fill="#EDEDEF"/></svg>
+    <div class="cap"><h2>Concept Chassis</h2><p>Fenêtres sur mesure en Belgique. Logo, charte, site FR/NL, configurateur, catalogue, Reel.</p></div>
+  </section>
+
+  <section class="index" id="index" aria-labelledby="idx">
+    <p class="lede" id="idx">Cinq projets, de la marque au site en ligne. En français, en portugais ou en anglais.</p>
+    <ol>
+      <li><a href="#"><span class="n">01</span><span class="t">Concept Chassis</span><span class="d">Identité, site FR/NL, configurateur, Reel</span></a></li>
+      <li><a href="#"><span class="n">02</span><span class="t">Maison Mariage</span><span class="d">Nom, monogramme, motif, papeterie, site</span></a></li>
+      <li><a href="#"><span class="n">03</span><span class="t">Ginga</span><span class="d">App de rencontre, prototype</span></a></li>
+      <li><a href="#"><span class="n">04</span><span class="t">Cleuber Carlos</span><span class="d">Logo, illustrations, portail d’actualités</span></a></li>
+      <li><a href="#"><span class="n">05</span><span class="t">CSE de l’Abbaye</span><span class="d">Gazette et site FR/EN</span></a></li>
+    </ol>
+    <p class="foot">Direction A · prototype de hero. Certaines images d’ambiance ont été générées par IA.</p>
+  </section>
+</main>
+<script>
+// 8-branch asterisk as mask (4 bars crossing = 8 arms)
+(function(){
+  const bar=(a)=>`<rect x="42" y="0" width="16" height="100" rx="1" transform="rotate(${a} 50 50)"/>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${[0,45,90,135].map(bar).join('')}</svg>`;
+  document.documentElement.style.setProperty('--ast',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+})();
+</script>
+<script src="../_shared/js/gsap.min.js"></script>
+<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mm=gsap.matchMedia();
+const svg=document.querySelector('.curtain'),T=[...svg.querySelectorAll('.astT')],lid=svg.querySelector('.lid');
+const st={x:.72,y:.3,k:1,rot:0};let W,H,base;
+function size(){W=innerWidth;H=document.querySelector('.stage').clientHeight;base=Math.min(240,Math.max(96,W*.2))/100;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);for(const id of ['mrect','crect']){const r=document.getElementById(id);r.setAttribute('width',W);r.setAttribute('height',H)}draw()}
+function draw(){const t=`translate(${st.x*W} ${st.y*H}) rotate(${st.rot}) scale(${base*st.k})`;T.forEach(u=>u.setAttribute('transform',t))}
+size();addEventListener('resize',size);
+mm.add("(prefers-reduced-motion: reduce)",()=>{svg.style.display='none'});
+mm.add("(prefers-reduced-motion: no-preference)",()=>{
+  // enough scale for the asterisk's solid centre (16 units wide) to cover the screen
+  const K=()=>Math.hypot(W,H)/(8*base)*1.05;
+  const spin=gsap.to(st,{rot:45,duration:5,repeat:-1,yoyo:true,ease:'sine.inOut',onUpdate:draw});
+  gsap.timeline({scrollTrigger:{trigger:'.stage',start:'top top',end:'+=170%',pin:true,scrub:.6,invalidateOnRefresh:true,
+      onEnter:()=>spin.pause(),onLeaveBack:()=>spin.resume()}})
+    .to(st,{x:.5,y:.5,duration:.2,ease:'none',onUpdate:draw},0)
+    .to(lid,{opacity:0,duration:.2,ease:'none'},.04)
+    .to('.hero',{opacity:0,duration:.18},.12)
+    .to(st,{k:()=>K(),rot:135,duration:1,ease:'expo.in',onUpdate:draw},0)
+    .to('.photo img',{scale:1,duration:1,ease:'none'},0)
+    .to('.cap',{opacity:1,duration:.15},.85);
+});
+ScrollTrigger.create({trigger:'.index',start:'top 40px',end:'bottom top',toggleClass:{targets:'.nav',className:'on-paper'}});
+</script>
+</body>
+</html>

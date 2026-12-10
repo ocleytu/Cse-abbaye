@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Montage — Cleyton Silva</title>
+<meta name="claude:search" content="Prototype de hero de portfolio façon montage vidéo : plans plein écran sur fond noir, titres condensés en capitales et timecode. Le défilement coupe d’un projet à l’autre.">
+<link rel="preload" href="../_shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(../_shared/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../_shared/fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--black:#0D0D0C;--light:#F4F1EA;--amber:#FFB21A;--g:clamp(16px,3.4vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--light);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-size:12px}
+
+.nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g)}
+.nav a{text-decoration:none}
+.nav .brand{font-weight:800;font-stretch:100%;font-size:17px;letter-spacing:-.02em}
+.nav nav{display:flex;gap:18px}
+.tc{position:fixed;z-index:20;left:var(--g);bottom:16px;display:flex;gap:14px;align-items:center}
+.rec{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.tc .count{font-variant-numeric:tabular-nums}
+
+.reel{position:relative;height:100svh;overflow:hidden}
+.shot{position:absolute;inset:0;visibility:hidden}
+.shot.on{visibility:visible}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,12,.25) 0,rgba(13,13,12,0) 30%,rgba(13,13,12,0) 55%,rgba(13,13,12,.7) 100%)}
+.shot.phone{background:#18120f}
+.shot.phone .device{position:absolute;left:50%;top:44%;height:min(66svh,118vw);aspect-ratio:600/1298;transform:translate(-50%,-50%) rotate(-6deg);border:clamp(6px,.9vh,10px) solid #050505;border-radius:clamp(28px,4.6vh,48px);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.shot.phone .device img{position:static;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.shot.phone .device{left:66%;top:50%;height:76svh}}
+.shot.phone::after{display:none}
+.title{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:calc(var(--g) + 26px);}
+.title h2,.title h1{font-weight:800;line-height:.84;letter-spacing:-.01em;text-transform:uppercase;font-size:clamp(56px,14.5vw,250px);font-stretch:var(--w,62%)}
+.title p{margin-top:12px;max-width:34ch;font-size:clamp(15px,1.4vw,19px);line-height:1.35}
+.slate{background:var(--black)}
+.slate::after{display:none}
+.slate .title{bottom:auto;top:50%;transform:translateY(-50%)}
+.slate h1{font-size:clamp(76px,26vw,470px);line-height:.8;font-stretch:62%}
+.slate h1 span{display:block;color:var(--amber)}
+.slate p{font-size:clamp(17px,1.7vw,24px);max-width:30ch}
+
+.after{padding:clamp(64px,10vw,140px) var(--g) 80px;max-width:1100px}
+.after p{font-size:clamp(22px,3vw,40px);line-height:1.15;font-stretch:88%;font-weight:500}
+.after a{color:var(--amber)}
+.after .mono{margin-top:40px;opacity:.6;font-size:12px}
+@media (prefers-reduced-motion:reduce){.reel{height:auto}.shot{position:relative;visibility:visible;height:100svh}}
+</style>
+</head>
+<body>
+<header class="nav mono">
+  <a class="brand" href="#">Cleyton.</a>
+  <nav aria-label="Principale"><a href="#">Projets</a><a href="#">Profil</a><a href="mailto:cleytonpaim@gmail.com">Contact</a><span><a href="#" aria-current="true">FR</a>/<a href="#" lang="en">EN</a></span></nav>
+</header>
+<div class="tc mono" aria-hidden="true"><span class="rec"></span><span class="count">00:00:00:00</span><span class="clip">Plan 1/6</span></div>
+<main>
+  <section class="reel" aria-label="Projets">
+    <article class="shot slate on"><div class="title"><h1>Cleyton <span>Silva</span></h1><p>Designer et vidéaste brésilien près de Paris. Identité, site, vidéo et imprimé pour les petites entreprises.</p></div></article>
+    <article class="shot"><img src="../_shared/img/amb-salle.webp" alt="Salle à manger avec de grandes fenêtres anthracite de Concept Chassis." width="1400" height="788"><div class="title"><h2>Concept Chassis</h2><p>Fenêtres sur mesure, Belgique.</p></div></article>
+    <article class="shot"><img src="../_shared/img/motif-vert.webp" alt="Motif vert et or de Maison Mariage : balcons haussmanniens et feuillages tropicaux." width="1100" height="1100"><div class="title"><h2>Maison Mariage</h2><p>Mariages à Paris pour couples brésiliens.</p></div></article>
+    <article class="shot phone"><div class="device"><img src="../_shared/img/ginga-carte.webp" alt="Écran de l’app Ginga : profil du jour." width="600" height="1298"></div><div class="title"><h2>Ginga</h2><p>App de rencontre, prototype.</p></div></article>
+    <article class="shot"><img src="../_shared/img/tribunal.webp" alt="Illustration bleue d’un tribunal la nuit pour Cleuber Carlos." width="640" height="361"><div class="title"><h2>Cleuber Carlos</h2><p>Portail d’actualités, Goiás.</p></div></article>
+    <article class="shot"><img src="../_shared/img/cse-hero.webp" alt="L’Abbaye des Vaux de Cernay au bord de l’étang." width="1206" height="962"><div class="title"><h2>CSE de l’Abbaye</h2><p>Gazette et site FR/EN.</p></div></article>
+  </section>
+  <section class="after">
+    <p>Six plans, cinq projets. Chaque projet a sa page, avec ses couleurs. <a href="mailto:cleytonpaim@gmail.com">cleytonpaim@gmail.com</a></p>
+    <p class="mono">Direction C · prototype de hero. Certaines images ont été générées par IA.</p>
+  </section>
+</main>
+<script src="../_shared/js/gsap.min.js"></script>
+<script src="../_shared/js/ScrollTrigger.min.js"></script>
+<script>
+// Hard cuts driven by scroll. Within each shot the title stretches from condensed to wide.
+gsap.registerPlugin(ScrollTrigger);
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{
+  const shots=[...document.querySelectorAll('.shot')],n=shots.length,count=document.querySelector('.count'),clip=document.querySelector('.clip');
+  let cur=0;
+  const fmt=f=>{const fr=f%25,s=Math.floor(f/25)%60,m=Math.floor(f/1500);return `00:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`};
+  ScrollTrigger.create({trigger:'.reel',start:'top top',end:`+=${(n-1)*90}%`,pin:true,scrub:true,
+    onUpdate(self){
+      const p=self.progress*(n-1);
+      const idx=Math.min(n-1,Math.floor(p+.5));
+      if(idx!==cur){shots[cur].classList.remove('on');shots[idx].classList.add('on');cur=idx;clip.textContent=`Plan ${idx+1}/${n}`}
+      const local=Math.min(1,Math.max(0,p-idx+.5)); // 0..1 within the shot
+      if(idx>0) shots[idx].style.setProperty('--w',(62+local*48).toFixed(1)+'%');
+      count.textContent=fmt(Math.round(self.progress*25*21)); // 21 s, like the Concept Chassis Reel
+    }});
+});
+</script>
+</body>
+</html>
