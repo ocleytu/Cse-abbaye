@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/roboto';
 import { Picture } from 'astro:assets';
 import Facts from './Facts.astro';
 import Palette from './Palette.astro';
@@ -15,10 +17,22 @@ const { lang } = Astro.props;
 const p = bySlug('cleuber-carlos');
 const fr = lang === 'fr';
 const ills = [
-  { img: p.cover, t: fr ? 'Justice' : 'Courts', alt: p.coverAlt[lang], speed: 0.18 },
-  { img: ville, t: fr ? 'Ville' : 'City', alt: fr ? 'Illustration bleue d’une ville la nuit avec une tour d’horloge' : 'Blue illustration of a city at night with a clock tower', speed: 0.3 },
-  { img: cerrado, t: 'Cerrado', alt: fr ? 'Illustration du cerrado au clair de lune : arbre, palmiers et oiseaux' : 'Illustration of the cerrado by moonlight: tree, palms and birds', speed: 0.12 },
-  { img: pequi, t: 'Pequi', alt: fr ? 'Illustration du pequi, fruit de Goiás, entier et coupé' : 'Illustration of the pequi, a fruit from Goiás, whole and cut', speed: 0.24 },
+  { img: p.cover, t: 'Justiça', alt: p.coverAlt[lang], speed: 0.18 },
+  { img: ville, t: 'Brasil e mundo', alt: fr ? 'Illustration bleue d’une ville la nuit avec une tour d’horloge' : 'Blue illustration of a city at night with a clock tower', speed: 0.3 },
+  { img: cerrado, t: 'Goiás', alt: fr ? 'Illustration du cerrado au clair de lune : arbre, palmiers et oiseaux' : 'Illustration of the cerrado by moonlight: tree, palms and birds', speed: 0.12 },
+  { img: pequi, t: 'Opinião', alt: fr ? 'Illustration du pequi, fruit de Goiás, entier et coupé' : 'Illustration of the pequi, a fruit from Goiás, whole and cut', speed: 0.24 },
+];
+const eds = ['Início', 'Política', 'Justiça', 'Goiás', 'Brasil e mundo', 'Bola', 'Opinião', 'Documentos', 'Podcast e vídeo'];
+const steps = [
+  { d: 'Origem', b: 'Cassação do mandato', t: 'O caso nasce na comarca de São Miguel do Araguaia e chega ao Tribunal de Justiça de Goiás por meio de recurso.' },
+  { d: 'Recurso', b: 'Agravo de instrumento', t: 'Processo nº 5973854-39.2026.8.09.0143, com relatoria do desembargador Rodrigo de Silveira.' },
+  { d: 'Parecer', b: 'Ministério Público se manifesta', t: 'O MP pede à Justiça que mantenha válida a cassação.' },
+  { d: '17/11 · 9h', b: 'Julgamento na 2ª Câmara Cível', t: 'A pauta do TJGO marca o julgamento do recurso para esta terça, às 9h, ou nas sessões seguintes.', now: true },
+];
+const rules = [
+  { h: 'Como apuramos', t: 'Toda informação aponta a fonte. Quando há documento, ele é publicado junto.' },
+  { h: 'Correções', t: 'Erros são corrigidos no texto, com data e hora e a indicação do que mudou.' },
+  { h: 'Publicidade', t: 'Anúncios são identificados como tal. Nenhum anunciante interfere na pauta.' },
 ];
 ---
 <article class="cl">
@@ -35,18 +49,58 @@ const ills = [
 
   <Facts p={p} lang={lang} />
 
+  <section class="une" aria-labelledby="cl-une">
+    <div class="wrap une-head">
+      <h2 id="cl-une" class="h2">{fr ? 'La une' : 'The front page'}</h2>
+      <p class="body">{fr ? 'En haut du portail, cinq sujets tournent. Chacun a sa rubrique, son titre et deux boutons : lire l’article ou voir les documents.' : 'At the top of the portal, five stories rotate. Each has its section, its headline and two buttons: read the story or see the documents.'}</p>
+    </div>
+    <div class="wrap">
+      <div class="shot" lang="pt" aria-label={fr ? 'Maquette recodée de la une du portail' : 'Recoded mock-up of the portal front page'} role="img">
+        <div class="bar">
+          <span class="bar-logo" set:html={logo}></span>
+          <ul class="bar-eds">{eds.map((e, i) => <li class={i === 0 ? 'on' : ''}>{e}</li>)}</ul>
+          <span class="bar-s">Pesquisar notícias <kbd>/</kbd></span>
+        </div>
+        <div class="hero">
+          <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640]} sizes="(min-width: 1100px) 1000px, 92vw" alt="" loading="lazy" class="hero-bg" />
+          <div class="hero-txt">
+            <span class="chip">Justiça</span>
+            <p class="hl">Recurso de Jerônymo Siqueira contra cassação será julgado nesta terça, às 9h, no TJGO</p>
+            <div class="btns"><span class="b1">Ler matéria</span><span class="b2">Mais informações</span></div>
+            <div class="pager">{['01','02','03','04','05'].map((n, i) => <span class={i === 0 ? 'on' : ''}>{n}</span>)}</div>
+          </div>
+        </div>
+      </div>
+      <p class="small note">{fr ? 'Maquette recodée à partir du portail. Le titre est celui d’un vrai article ; sur le site, la une montre la photo de l’article à la place de l’illustration.' : 'Mock-up recoded from the portal. The headline is a real story’s; on the site, the front page shows the story’s photo instead of the illustration.'}</p>
+    </div>
+  </section>
+
   <section class="logo-sec" aria-labelledby="cl-logo">
     <div class="logo-big" set:html={logo} aria-hidden="true"></div>
     <div class="wrap logo-txt">
       <h2 id="cl-logo" class="h2">{fr ? 'Un logo typographique' : 'A wordmark'}</h2>
-      <p class="body">{fr ? 'Le nom du journaliste, et rien d’autre. Il tient en bleu nuit sur le blanc du portail, à côté de la devise « Quem apura, assina » (qui enquête, signe).' : 'The journalist’s name and nothing else. It sits in night blue on the portal’s white, next to the motto “Quem apura, assina” (who investigates, signs).'}</p>
+      <p class="body">{fr ? 'Le nom du journaliste, fermé par un point bleu. Il tient en bleu nuit sur le blanc du portail, à côté de la devise « Quem apura, assina » (qui enquête, signe).' : 'The journalist’s name, closed by a blue full stop. It sits in night blue on the portal’s white, next to the motto “Quem apura, assina” (who investigates, signs).'}</p>
+    </div>
+  </section>
+
+
+  <section class="types" aria-labelledby="cl-type">
+    <div class="wrap">
+      <h2 id="cl-type" class="h2">{fr ? 'Trois caractères' : 'Three typefaces'}</h2>
+      <div class="spec" lang="pt">
+        <div><p class="lab">Fraunces · {fr ? 'titres' : 'headlines'}</p><p class="s-fr">Quem apura, assina.</p></div>
+        <div><p class="lab">Roboto · {fr ? 'texte' : 'text'}</p><p class="s-ro">O Ministério Público de Goiás defende que a cassação seja mantida. O parecer é assinado pelo promotor de Justiça.</p></div>
+        <div><p class="lab">IBM Plex Mono · {fr ? 'repères' : 'labels'}</p><p class="s-mo">ENTENDA O CASO · 17/11 · 9H</p></div>
+      </div>
     </div>
   </section>
 
   <section aria-label={fr ? 'Palette' : 'Palette'}>
     <Palette colors={[
       { hex: '#0B1B3F', name: fr ? 'Bleu nuit' : 'Night blue' },
-      { hex: '#3B82F6', name: fr ? 'Bleu' : 'Blue' },
+      { hex: '#2563EB', name: fr ? 'Bleu action' : 'Action blue' },
+      { hex: '#3B82F6', name: fr ? 'Bleu du point' : 'Full-stop blue' },
+      { hex: '#F2F6FF', name: fr ? 'Ciel' : 'Sky', ink: '#0B1B3F' },
       { hex: '#FFFFFF', name: fr ? 'Blanc' : 'White', ink: '#0B1B3F' },
     ]} />
     <p class="wrap pal-note">{fr ? 'Le rouge n’apparaît que pour l’urgence.' : 'Red only appears for breaking news.'}</p>
@@ -54,20 +108,39 @@ const ills = [
 
   <section class="ills" aria-labelledby="cl-ill">
     <div class="wrap ill-head">
-      <h2 id="cl-ill" class="h2">{fr ? 'Goiás, dessiné' : 'Goiás, drawn'}</h2>
-      <p class="body">{fr ? 'Quand un article n’a pas de photo, il prend une de ces illustrations : la justice, la ville, le cerrado, le pequi.' : 'When a story has no photo, it gets one of these illustrations: the courts, the city, the cerrado, the pequi.'}</p>
+      <h2 id="cl-ill" class="h2">{fr ? 'Une image par rubrique' : 'One picture per section'}</h2>
+      <p class="body">{fr ? 'Chaque rubrique a son illustration de Goiás : le tribunal pour Justiça, la ville pour Brasil e mundo, le cerrado pour Goiás, le pequi pour Opinião. Un article sans photo prend celle de sa rubrique.' : 'Each section has its own illustration of Goiás: the courthouse for Justiça, the city for Brasil e mundo, the cerrado for Goiás, the pequi for Opinião. A story without a photo takes its section’s picture.'}</p>
     </div>
     <div class="wrap ill-grid">
       {ills.map((il, i) => (
         <figure class={`ill i${i}`}>
           <div class="frame"><div class="plx" data-speed={il.speed}><Picture src={il.img} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 900px) 46vw, 92vw" alt={il.alt} loading="lazy" /></div></div>
-          <figcaption>{il.t}</figcaption>
+          <figcaption lang="pt">{il.t}</figcaption>
         </figure>
       ))}
     </div>
     <p class="wrap small ill-note">{fr ? 'Les illustrations sont montrées à leur taille d’origine (640 px).' : 'Illustrations are shown at their original size (640 px).'}</p>
   </section>
 
+  <section class="caso" aria-labelledby="cl-caso">
+    <div class="wrap caso-in">
+      <div class="caso-txt">
+        <h2 id="cl-caso" class="h2">{fr ? 'Suivre une affaire' : 'Following a case'}</h2>
+        <p class="body">{fr ? 'Les affaires longues ont leur chronologie, « Entenda o caso » : chaque étape renvoie à l’article ou au document. Une date n’apparaît que si elle figure dans le document.' : 'Long-running cases get a timeline, “Entenda o caso”: each step links to the story or the document. A date only appears if the document gives it.'}</p>
+      </div>
+      <ol class="tl" lang="pt">
+        {steps.map((s) => <li class={s.now ? 'now' : ''}><span class="d">{s.d}</span><b>{s.b}</b><p>{s.t}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="promise on-dark" aria-labelledby="cl-pr">
+    <div class="wrap">
+      <p class="lab">{fr ? 'Ce que le portail promet' : 'What the portal promises'}</p>
+      <h2 id="cl-pr" class="pr-h" lang="pt">Informação com fonte, data e documento.</h2>
+      <div class="rules" lang="pt">{rules.map((r) => <div><h3>{r.h}</h3><p>{r.t}</p></div>)}</div>
+    </div>
+  </section>
 
   <Next slug={p.slug} lang={lang} />
 </article>
@@ -102,6 +175,59 @@ const ills = [
     .i1, .i3 { margin-top: 14vw; justify-self: end; }
   }
   .ill-note { margin-top: 32px; opacity: .8; }
+
+  .une { padding-block: clamp(64px, 10vw, 160px) clamp(40px, 6vw, 80px); }
+  .une-head { display: grid; gap: 16px; margin-bottom: clamp(28px, 4vw, 56px); }
+  @media (min-width: 900px) { .une-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
+  .shot { max-width: 1100px; margin-inline: auto; background: #fff; color: #0A1530; font-family: 'Roboto Variable', system-ui, sans-serif; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .55); }
+  .bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(14px, 2vw, 24px); border-bottom: 1px solid #C7D5F5; }
+  .bar-logo :global(svg) { width: clamp(120px, 14vw, 170px); height: auto; display: block; }
+  .bar-eds { display: none; list-style: none; margin: 0; padding: 0; gap: 16px; font-size: 13px; font-weight: 500; color: #33415F; }
+  .bar-eds .on { color: #2563EB; }
+  .bar-s { margin-left: auto; font-size: 13px; color: #4A5778; border: 1px solid #C7D5F5; border-radius: 99px; padding: 7px 12px; white-space: nowrap; }
+  .bar-s kbd { font-family: 'IBM Plex Mono', monospace; font-size: 11px; border: 1px solid #C7D5F5; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+  @media (min-width: 1100px) { .bar-eds { display: flex; } }
+  @media (max-width: 520px) { .bar-s { font-size: 0; padding: 8px; } .bar-s kbd { font-size: 11px; margin: 0; } }
+  .hero { position: relative; min-height: clamp(340px, 44vw, 520px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #060B14; }
+  .hero :global(.hero-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 11 20 / .92) 0%, rgb(6 11 20 / .6) 55%, rgb(6 11 20 / .1) 100%); }
+  .hero-txt { position: relative; z-index: 1; padding: clamp(20px, 4vw, 48px); max-width: 640px; display: grid; gap: 16px; justify-items: start; }
+  .chip { background: #2563EB; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
+  .hl { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(22px, 3.2vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 700; }
+  .b1 { background: #fff; color: #0A1530; padding: 10px 16px; border-radius: 8px; }
+  .b2 { background: rgb(255 255 255 / .18); padding: 10px 16px; border-radius: 8px; }
+  .pager { display: flex; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; opacity: .75; }
+  .pager .on { opacity: 1; border-bottom: 2px solid #3B82F6; }
+  .note { margin-top: 16px; max-width: 70ch; opacity: .85; }
+
+  .types { background: #F2F6FF; color: #0A1530; padding-block: clamp(64px, 10vw, 140px); }
+  .spec { display: grid; gap: clamp(28px, 4vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
+  .spec > div { border-top: 1px solid #C7D5F5; padding-top: 14px; }
+  .lab { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .06em; margin: 0 0 10px; }
+  .s-fr { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(44px, 8vw, 120px); line-height: 1; letter-spacing: -.02em; margin: 0; }
+  .s-ro { font-family: 'Roboto Variable', system-ui, sans-serif; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.55; max-width: 46ch; margin: 0; color: #33415F; }
+  .s-mo { font-family: 'IBM Plex Mono', monospace; font-size: clamp(15px, 1.6vw, 20px); letter-spacing: .1em; color: #1D4ED8; margin: 0; }
+
+  .caso { background: #fff; color: #0A1530; padding-block: clamp(64px, 10vw, 140px); }
+  .caso-txt { display: grid; gap: 20px; }
+  .caso-in { display: grid; gap: clamp(28px, 5vw, 72px); }
+  @media (min-width: 900px) { .caso-in { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid #C7D5F5; font-family: 'Roboto Variable', system-ui, sans-serif; }
+  .tl li { position: relative; padding: 0 0 26px 22px; }
+  .tl li::before { content: ''; position: absolute; left: -30px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid #2563EB; }
+  .tl li.now::before { background: #2563EB; }
+  .tl .d { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .08em; color: #1D4ED8; }
+  .tl b { display: block; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: 20px; margin: 5px 0 3px; }
+  .tl p { margin: 0; color: #4A5778; line-height: 1.55; }
+
+  .promise { padding-block: clamp(64px, 10vw, 140px); }
+  .pr-h { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(34px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.02em; max-width: 16ch; margin: 0 0 clamp(32px, 5vw, 64px); text-wrap: balance; }
+  .rules { display: grid; gap: 28px; font-family: 'Roboto Variable', system-ui, sans-serif; }
+  @media (min-width: 800px) { .rules { grid-template-columns: repeat(3, 1fr); } }
+  .rules > div { border-top: 1px solid rgb(238 243 250 / .35); padding-top: 14px; }
+  .rules h3 { font-size: 18px; margin: 0 0 8px; }
+  .rules p { margin: 0; line-height: 1.55; opacity: .85; }
 </style>
 
 <script>
