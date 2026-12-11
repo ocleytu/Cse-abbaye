@@ -4,10 +4,13 @@ import Asterisk from '../Asterisk.astro';
 import Stamp from '../Stamp.astro';
 import { projects } from '../../data/projects';
 import portrait from '../../assets/profil/cleyton.webp';
+import capa from '../../assets/profil/passaporte-capa.png';
 import { ui, hl, EMAIL, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].home;
+const [f0, f1, f2, ...more] = t.idFields;
+const L = lang === 'fr' ? { pass: 'Passeport', type: 'Type', code: 'Code', no: 'Projets', sig: 'Signature du titulaire', fa: 'Portrait de Cleyton Silva' } : { pass: 'Passport', type: 'Type', code: 'Code', no: 'Projects', sig: 'Holder’s signature', fa: 'Portrait of Cleyton Silva' };
 ---
 <div class="pp-spacer"><section class="pp-stage" aria-labelledby="pp-title">
   <div class="desk-stamps" aria-hidden="true">
@@ -15,27 +18,40 @@ const t = ui[lang].home;
   </div>
   <div class="pp-desk">
     <div class="pp" data-pp>
-      <!-- right page: identity -->
+      <!-- right page: data page, in the manner of a passport -->
       <div class="page id-page">
-        <p class="id-head">{t.idTitle}</p>
-        <div class="id-grid">
+        <div class="dp-head">
+          <p class="dp-title"><b>Passaporte</b><span>{L.pass}</span></p>
+          <p class="dp-brand" aria-hidden="true"><Asterisk /> Cleyton.</p>
+        </div>
+        <dl class="dp-codes">
+          <div><dt>Tipo / {L.type}</dt><dd>P</dd></div>
+          <div><dt>Código / {L.code}</dt><dd>BRA</dd></div>
+          <div class="dp-no"><dt>Projetos / {L.no}</dt><dd>05</dd></div>
+        </dl>
+        <div class="dp-main">
           <div class="id-photo">
-            <Picture src={portrait} formats={['avif']} fallbackFormat="webp" widths={[220, 440]} sizes="(min-width: 900px) 200px, 34vw" alt={lang === 'fr' ? 'Portrait de Cleyton Silva' : 'Portrait of Cleyton Silva'} loading="eager" />
+            <Picture src={portrait} formats={['avif']} fallbackFormat="webp" widths={[220, 440]} sizes="(min-width: 900px) 180px, 30vw" alt={L.fa} loading="eager" />
           </div>
-          <dl class="id-fields">
-            {t.idFields.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          <dl class="dp-fields">
+            {[f0, f1, f2].map(([pt, loc, v]) => (<div><dt>{pt} / {loc}</dt><dd>{v}</dd></div>))}
           </dl>
         </div>
-        <div class="sig"><span class="sig-k">{lang === 'fr' ? 'Signature du titulaire' : 'Holder’s signature'}</span><span class="sig-v"><Asterisk /> Cleyton.</span></div>
+        <dl class="dp-fields dp-more">
+          {more.map(([pt, loc, v]) => (<div><dt>{pt} / {loc}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <div class="dp-sig">
+          <div class="sig"><span class="sig-k">Assinatura / {L.sig}</span><span class="sig-v"><Asterisk /> Cleyton.</span></div>
+          <div class="ghost" aria-hidden="true"><Picture src={portrait} formats={['avif']} fallbackFormat="webp" widths={[120]} sizes="60px" alt="" loading="lazy" /></div>
+        </div>
         <Stamp place="Paris · France" name="Paris" color="#141DBE" rotate={-14} class="id-stamp" />
-        <p class="mrz" aria-hidden="true">P&lt;BRASILVA&lt;&lt;CLEYTON&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />DESIGN&lt;VIDEO&lt;&lt;PARIS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+        <p class="mrz" aria-hidden="true">P&lt;BRASILVA&lt;&lt;CLEYTON&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />PORTFOLIO&lt;BRA&lt;DESIGN&lt;VIDEO&lt;&lt;PARIS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
       </div>
       <!-- cover: front = cobalt, back = intro (left page once open) -->
       <div class="cover" data-cover>
         <div class="face front">
-          <Asterisk class="emblem" />
-          <h1 id="pp-title" class="cv-name">Cleyton.</h1>
-          <p class="cv-meta"><span>{t.coverRole}</span><span>{t.coverPlace}</span></p>
+          <Picture src={capa} formats={['avif']} fallbackFormat="webp" widths={[420, 640, 900]} sizes="(min-width: 900px) 520px, 86vw" alt="" loading="eager" fetchpriority="high" />
+          <h1 id="pp-title" class="sr-only">Cleyton Silva — {t.coverRole}, {t.coverPlace}</h1>
         </div>
         <div class="face back page">
           <p class="lede">{t.intro}</p>
@@ -73,40 +89,56 @@ const t = ui[lang].home;
     color: var(--ink); box-shadow: inset 6px 0 14px -10px rgb(0 0 0 / .4);
     padding: clamp(16px, 5%, 32px); display: flex; flex-direction: column;
   }
-  .id-head { font: 13px/1.2 var(--mono); color: var(--cobalt); border-bottom: 1px solid rgb(20 29 190 / .3); padding-bottom: 8px; }
-  .id-grid { display: grid; grid-template-columns: 38% 1fr; gap: 6%; margin-top: 7%; align-items: start; }
-  .id-photo { aspect-ratio: 35 / 45; overflow: hidden; border-radius: 3px; filter: grayscale(.25) contrast(1.05); }
+  .id-page {
+    padding: clamp(12px, 4.2%, 26px) clamp(12px, 4.6%, 28px) 0; gap: clamp(6px, 1.4vh, 12px);
+    background:
+      repeating-radial-gradient(ellipse at 18% 108%, transparent 0 7px, rgb(31 107 69 / .07) 7px 8px),
+      repeating-radial-gradient(circle at 96% 12%, transparent 0 11px, rgb(196 160 40 / .09) 11px 12px),
+      repeating-conic-gradient(from 0deg at 62% 46%, rgb(31 107 69 / .035) 0 2deg, transparent 2deg 6deg),
+      linear-gradient(160deg, #F4F6EC 0%, #EEF2E2 45%, #F6F0D8 100%);
+  }
+  .dp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1.5px solid #1F6B45; }
+  .dp-title { display: grid; line-height: 1; }
+  .dp-title b { font-weight: 800; letter-spacing: .14em; font-size: clamp(13px, 1.5vw, 19px); color: #0E3B7A; }
+  .dp-title span { font: 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #1F6B45; }
+  .dp-brand { display: flex; align-items: center; gap: 4px; font-weight: 800; letter-spacing: -.05em; font-size: clamp(13px, 1.4vw, 18px); color: var(--cobalt); }
+  .dp-brand :global(svg) { width: .9em; height: .9em; }
+  .id-page dl div { display: grid; gap: 1px; min-width: 0; }
+  .id-page dt { font: clamp(7.5px, .7vw, 10px)/1.2 var(--mono); color: #3D5A4A; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .id-page dd { font-weight: 700; font-size: clamp(11px, 1.15vw, 16px); line-height: 1.15; letter-spacing: .02em; color: #10131F; }
+  .dp-codes { display: grid; grid-template-columns: auto 1fr auto; gap: 6%; }
+  .dp-no dd { color: #C0272D; letter-spacing: .12em; }
+  .dp-main { display: grid; grid-template-columns: 36% 1fr; gap: 5%; align-items: start; }
+  .id-photo { aspect-ratio: 35 / 45; overflow: hidden; border-radius: 2px; filter: grayscale(.35) contrast(1.05); box-shadow: 0 0 0 1px rgb(16 19 31 / .12); }
   .id-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .id-fields { display: grid; gap: clamp(6px, 1.6vh, 12px); }
-  .id-fields dt { font: 11px/1.2 var(--mono); color: var(--ink-soft); }
-  .id-fields dd { font-weight: 700; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.2; letter-spacing: -.01em; }
-  .mrz { margin-top: auto; font: clamp(9px, 1.05vw, 13px)/1.5 var(--mono); letter-spacing: .06em; color: #333; overflow: hidden; white-space: nowrap; }
-
+  .dp-fields { display: grid; gap: clamp(5px, 1.2vh, 10px); }
+  .dp-more { grid-template-columns: 1fr 1fr; column-gap: 5%; }
+  .dp-sig { display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+  .ghost { width: 15%; aspect-ratio: 35 / 45; overflow: hidden; opacity: .28; filter: grayscale(1) sepia(.5) hue-rotate(60deg); mix-blend-mode: multiply; }
+  .ghost :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .mrz {
+    margin: auto calc(-1 * clamp(12px, 4.6%, 28px)) 0; padding: 7px clamp(12px, 4.6%, 28px) 9px;
+    background: rgb(255 255 255 / .6); border-top: 1px solid rgb(16 19 31 / .08); border-radius: 0 0 14px 4px;
+    font: clamp(7.5px, .92vw, 12px)/1.45 var(--mono); letter-spacing: .08em; color: #1A1C24; overflow: hidden; white-space: nowrap;
+  }
   .cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
   .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .front {
-    border-radius: 4px 14px 14px 4px; color: var(--paper);
-    background:
-      radial-gradient(120% 80% at 30% 10%, rgb(255 255 255 / .12), transparent 60%),
-      repeating-linear-gradient(115deg, rgb(255 255 255 / .025) 0 2px, transparent 2px 5px),
-      var(--cobalt);
-    box-shadow: 0 2px 0 var(--cobalt-deep), 0 40px 70px -20px rgb(12 13 26 / .55), inset 8px 0 10px -6px rgb(0 0 0 / .35);
-    display: grid; grid-template-rows: 1fr auto auto; padding: 9% 8% 8%;
+    border-radius: 4px 16px 16px 4px; overflow: hidden; background: #0F1D45;
+    box-shadow: 0 40px 70px -20px rgb(12 13 26 / .55), inset 8px 0 10px -6px rgb(0 0 0 / .35);
   }
-  .front :global(.emblem) { width: 34%; height: auto; place-self: center; color: var(--paper); filter: drop-shadow(0 1px 0 rgb(0 0 0 / .25)); }
-  .cv-name {
-    font-weight: 800; letter-spacing: -.075em; line-height: .8; font-size: calc(var(--pw) * .245);
-    margin-left: -.04em; text-shadow: 0 1px 0 rgb(0 0 0 / .25);
-  }
-  .cv-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6%; font-size: clamp(12px, 1.1vw, 15px); font-weight: 500; opacity: .9; }
+  .front :global(picture), .front :global(img) { display: block; width: 100%; height: 100%; }
+  .front :global(img) { object-fit: cover; object-position: 50% 50%; }
+  .front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(90deg, rgb(0 0 0 / .28), transparent 7%), radial-gradient(120% 70% at 30% 0%, rgb(255 255 255 / .1), transparent 60%); }
   .back { transform: rotateY(180deg); border-radius: 14px 4px 4px 14px; justify-content: center; gap: 28px; box-shadow: inset -6px 0 14px -10px rgb(0 0 0 / .4); }
   .back .lede { font-size: clamp(18px, 1.8vw, 26px); }
 
-  .sig { margin-top: 8%; display: grid; gap: 4px; border-top: 1px solid rgb(12 13 26 / .2); padding-top: 8px; width: 62%; }
-  .sig-k { font: 11px/1.2 var(--mono); color: var(--ink-soft); }
-  .sig-v { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -.06em; font-size: clamp(22px, 2.4vw, 34px); color: var(--cobalt); font-style: italic; }
+  .sig { display: grid; gap: 2px; border-top: 1px solid rgb(12 13 26 / .2); padding-top: 6px; width: 62%; }
+  .sig-k { font: clamp(7.5px, .7vw, 10px)/1.2 var(--mono); color: #3D5A4A; }
+  .sig-v { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -.06em; font-size: clamp(18px, 2.1vw, 30px); color: var(--cobalt); font-style: italic; }
   .sig-v :global(svg) { width: .7em; height: .7em; }
-  .id-page :global(.id-stamp) { position: absolute; width: 30%; right: 5%; bottom: 13%; opacity: .75; }
+  .id-page :global(.id-stamp) { position: absolute; width: 27%; right: 17%; bottom: 11%; opacity: .55; }
   .desk-stamps { position: absolute; inset: 0; pointer-events: none; display: none; }
   .desk-stamps :global(.ds) { position: absolute; opacity: .16; width: clamp(140px, 13vw, 230px); }
   .desk-stamps :global(.ds0) { left: 6%; top: 16%; }

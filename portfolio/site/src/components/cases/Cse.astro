@@ -158,14 +158,14 @@ const explain = [
         </div>
         {explain.slice(0, 2).map((e) => (
           <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#143625">
-            <p class="bt-k" style="--bt-k:#526A50">{fr ? 'Page' : 'Page'}</p>
+            <p class="bt-k" style="--bt-k:#3E553C">{fr ? 'Page' : 'Page'}</p>
             <h3 class="bt-t serif">{e.t}</h3>
             <p class="bt-p">{e.d}</p>
             <div class="bt-bleed"><Shot src={e.img} alt={e.alt} url={host} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 12" /></div>
           </div>
         ))}
         <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#143625">
-          <p class="bt-k" style="--bt-k:#526A50">{fr ? 'Recherche' : 'Search'}</p>
+          <p class="bt-k" style="--bt-k:#3E553C">{fr ? 'Recherche' : 'Search'}</p>
           <h3 class="bt-t serif">{fr ? 'Une recherche qui répond' : 'A search that answers'}</h3>
           <p class="bt-p">{fr ? 'Résultats triés par page, résumé en tête.' : 'Results sorted by page, summary on top.'}</p>
           <div class="bt-bleed"><Shot src={sSearch} alt={fr ? 'Recherche du mot « heures » : onglets par page, résumé « Réponse du CSE » et résultats' : 'Search for “heures”: tabs by page, a “Réponse du CSE” summary and results'} url={`${host}/#recherche`} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 12" /></div>
