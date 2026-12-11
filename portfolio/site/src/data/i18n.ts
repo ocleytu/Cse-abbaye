@@ -76,6 +76,9 @@ export const ui = {
       tagToValue: 'Votre projet',
       copy: 'Copier l’adresse',
       copied: 'Adresse copiée',
+      ctKick: 'Contact',
+      pass: { title: 'Carte d’embarquement', pax: 'Passager', paxV: 'Cleyton Silva', from: 'Départ', fromV: 'Près de Paris', to: 'Destination', toV: 'Votre projet', lang: 'Langues', board: 'Embarquement', boardV: 'Dès votre message', write: 'Écrire un e-mail' },
+      ctChips: ['Logo', 'Site', 'Vidéo', 'Imprimé'],
     },
     case: {
       context: 'Contexte',
@@ -151,6 +154,9 @@ export const ui = {
       tagToValue: 'Your project',
       copy: 'Copy address',
       copied: 'Address copied',
+      ctKick: 'Contact',
+      pass: { title: 'Boarding pass', pax: 'Passenger', paxV: 'Cleyton Silva', from: 'From', fromV: 'Near Paris', to: 'Destination', toV: 'Your project', lang: 'Languages', board: 'Boarding', boardV: 'As soon as you write', write: 'Write an email' },
+      ctChips: ['Logo', 'Website', 'Video', 'Print'],
     },
     case: {
       context: 'Context',
