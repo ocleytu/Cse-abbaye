@@ -144,15 +144,11 @@ const explain = [
     <div class="wrap bi-grid">
       <div class="txt">
         <h2 id="cse-bi" class="h2 serif">{fr ? 'En français et en anglais' : 'In French and English'}</h2>
-        <p class="body">{fr ? 'Une partie de l’équipe ne lit pas le français. Chaque page existe dans les deux langues, et le bouton FR / EN garde la page où l’on se trouve.' : 'Part of the team doesn’t read French. Every page exists in both languages, and the FR / EN button keeps you on the same page.'}</p>
-        <div class="bi-btns" role="group" aria-label={fr ? 'Langue de la capture' : 'Capture language'}>
-          <button type="button" data-bi="fr" aria-pressed="true">FR</button>
-          <button type="button" data-bi="en" aria-pressed="false">EN</button>
-        </div>
+        <p class="body">{fr ? 'Une partie de l’équipe ne lit pas le français. Chaque page existe dans les deux langues, et le bouton FR / EN garde la page où l’on se trouve. Ci-dessous, la même page d’accueil dans les deux langues.' : 'Part of the team doesn’t read French. Every page exists in both languages, and the FR / EN button keeps you on the same page. Below, the same home page in both languages.'}</p>
       </div>
       <div class="bi-stage">
-        <Shot src={sHero} alt={fr ? 'Accueil en français' : 'Home page in French'} url={host} sizes="(min-width: 900px) 56vw, 94vw" class="bi-fr" />
-        <Shot src={sEn} alt={fr ? 'Accueil en anglais : « Welcome to the CSE website of the Abbaye des Vaux-de-Cernay »' : 'Home page in English: “Welcome to the CSE website of the Abbaye des Vaux-de-Cernay”'} url={`${host}/#en`} sizes="(min-width: 900px) 56vw, 94vw" class="bi-en" />
+        <Shot src={sHero} alt={fr ? 'Accueil en français' : 'Home page in French'} url={host} sizes="(min-width: 900px) 56vw, 94vw" class="bi-fr" title="Français" />
+        <Shot src={sEn} alt={fr ? 'Accueil en anglais : « Welcome to the CSE website of the Abbaye des Vaux-de-Cernay »' : 'Home page in English: “Welcome to the CSE website of the Abbaye des Vaux-de-Cernay”'} url={`${host}/#en`} sizes="(min-width: 900px) 56vw, 94vw" class="bi-en" title="English" />
       </div>
     </div>
   </section>
@@ -292,17 +288,9 @@ const explain = [
 
   /* 5. bilingual */
   .bi { background: #F4EFE8; padding-block: clamp(64px, 10vw, 140px); }
-  .bi-grid { display: grid; gap: 36px; align-items: center; }
-  @media (min-width: 900px) { .bi-grid { grid-template-columns: 1fr 1.5fr; } }
-  .bi-btns { display: inline-flex; border: 1px solid #143625; border-radius: 99px; padding: 3px; gap: 3px; justify-self: start; }
-  .bi-btns button { font: 600 14px/1 var(--co); letter-spacing: .1em; padding: 10px 18px; border-radius: 99px; color: #143625; background: transparent; border: 0; cursor: pointer; min-height: 44px; min-width: 56px; }
-  .bi-btns button[aria-pressed='true'] { background: #143625; color: #F7F2E8; }
-  .bi-btns button:focus-visible { outline: 2px solid #B0A06C; outline-offset: 2px; }
-  .bi-stage { display: grid; }
-  .bi-stage > :global(*) { grid-area: 1 / 1; transition: opacity .35s; }
-  .bi-stage :global(.bi-en) { opacity: 0; pointer-events: none; }
-  .bi-stage.en :global(.bi-en) { opacity: 1; pointer-events: auto; }
-  .bi-stage.en :global(.bi-fr) { opacity: 0; }
+  .bi-grid { display: grid; gap: 36px; }
+  .bi-stage { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .bi-stage { grid-template-columns: 1fr 1fr; } }
 
   /* 6. type */
   .types { padding-block: clamp(64px, 10vw, 140px) clamp(40px, 6vw, 80px); }
@@ -349,15 +337,6 @@ const explain = [
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  // FR / EN capture switch.
-  const stage = document.querySelector('.bi-stage');
-  document.querySelectorAll<HTMLButtonElement>('[data-bi]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const en = b.dataset.bi === 'en';
-      stage?.classList.toggle('en', en);
-      document.querySelectorAll('[data-bi]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    });
-  });
   // The one big motion: the Gazette's front page rises and settles flat on the toile.
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ scrollTrigger: { trigger: '.une-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.6 } })

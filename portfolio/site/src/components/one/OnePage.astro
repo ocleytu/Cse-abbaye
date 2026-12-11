@@ -1,51 +1,57 @@
 ---
-/** The whole portfolio on one scrolling page: home, the five case studies in turn, then services, path and contact. */
+/**
+ * The whole portfolio on one scrolling page: the passport cover, then each project
+ * with all of its content in one block, one after the other, then services, path and contact.
+ * Nothing has to be clicked open.
+ */
 import Home from '../home/Home.astro';
 import Case from '../cases/Case.astro';
 import { projects } from '../../data/projects';
-import type { Lang } from '../../data/i18n';
+import { ui, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
-const top = fr ? 'Retour aux projets' : 'Back to projects';
+const t = ui[lang].home;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<Home lang={lang} anchors>
+<Home lang={lang} visas={false}>
+  <section id="projets" class="one-intro wrap" aria-labelledby="one-title">
+    <h2 id="one-title" class="h1">{t.workTitle}</h2>
+    <p class="lede">{t.workIntro}</p>
+    <ol class="one-list">
+      {projects.map((p, i) => (<li><span>{pad(i + 1)}</span> {p.name} <em>{p.place[lang]}</em></li>))}
+    </ol>
+  </section>
   {projects.map((p, i) => (
     <section id={p.slug} class="one-case" aria-label={p.name} style={`--bg:${p.world.bg};--ink:${p.world.ink};--accent:${p.world.accent}`}>
       <header class="one-head">
         <p class="one-n">{fr ? 'Projet' : 'Project'} {pad(i + 1)} / {pad(projects.length)}</p>
-        <nav aria-label={fr ? 'Projets' : 'Projects'}>
-          <ol class="one-toc">
-            {projects.map((q, j) => (
-              <li><a href={`#${q.slug}`} aria-current={q.slug === p.slug ? 'true' : undefined}><span aria-hidden="true">{pad(j + 1)}</span> {q.name}</a></li>
-            ))}
-          </ol>
-        </nav>
+        <p class="one-nm">{p.name}</p>
+        <p class="one-pl">{p.place[lang]}</p>
       </header>
       <Case slug={p.slug} lang={lang} single />
-      <p class="one-back"><a href="#projets">{top}</a><span aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span></p>
     </section>
   ))}
 </Home>
 <style>
+  .one-intro { display: grid; gap: 20px; padding-block: clamp(72px, 10vw, 140px) clamp(48px, 6vw, 90px); }
+  .one-list { list-style: none; padding: 0; margin: 12px 0 0; border-top: 2px solid var(--ink); }
+  .one-list li { display: grid; grid-template-columns: 3ch 1fr; gap: 4px 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--ink); font-weight: 800; letter-spacing: -.03em; font-size: clamp(22px, 3vw, 40px); }
+  .one-list span { font: 400 14px/1 var(--mono); letter-spacing: 0; }
+  .one-list em { grid-column: 2; font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 0; color: var(--ink-soft); }
+  @media (min-width: 800px) { .one-list li { grid-template-columns: 3ch 1fr auto; } .one-list em { grid-column: 3; } }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
-  .one-head { position: relative; z-index: 60; display: grid; gap: 10px; padding: 14px var(--g); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-size: 14px; }
-  .one-n { font-family: var(--mono); margin: 0; }
-  .one-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 2vw, 22px); }
-  .one-toc a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; text-decoration: none; opacity: .62; font-weight: 600; }
-  .one-toc a span { font-family: var(--mono); font-weight: 400; }
-  .one-toc a:hover { opacity: 1; text-decoration: underline; }
-  .one-toc a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  @media (min-width: 900px) { .one-head { grid-template-columns: auto 1fr; align-items: center; gap: 32px; } .one-toc { justify-content: flex-end; } }
-  .one-back { display: flex; justify-content: space-between; gap: 16px; padding: 18px var(--g) 22px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-weight: 600; font-size: 15px; }
-  .one-back a { display: inline-flex; align-items: center; min-height: 44px; }
-  .one-back span { font-family: var(--mono); font-weight: 400; align-self: center; }
+  .one-head { position: relative; z-index: 60; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: baseline; padding: 16px var(--g); border-top: 6px solid var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .one-head p { margin: 0; }
+  .one-n { font: 14px/1.4 var(--mono); }
+  .one-nm { font-weight: 800; letter-spacing: -.03em; font-size: 20px; }
+  .one-pl { grid-column: 2; font-size: 14px; opacity: .8; }
+  @media (min-width: 800px) { .one-head { grid-template-columns: auto 1fr auto; } .one-pl { grid-column: 3; } }
 </style>
 
 <script>
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  // Five pinned sections share one long page: when anything above them changes height
+  // Several pinned sections share one long page: when anything above them changes height
   // (lazy images, content-visibility), recompute the pin positions.
   let t: number | undefined;
   const refresh = () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 150); };
