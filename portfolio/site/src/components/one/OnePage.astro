@@ -13,9 +13,8 @@ const { lang } = Astro.props;
 const fr = lang === 'fr';
 const t = ui[lang].home;
 const pad = (n: number) => String(n).padStart(2, '0');
-// Client work first, the prototype last.
-const order = ['concept-chassis', 'maison-mariage', 'cleuber-carlos', 'cse-abbaye', 'ginga'];
-const list = order.map((s) => projects.find((p) => p.slug === s)!);
+// Order comes from the data.
+const list = projects;
 ---
 <Home lang={lang} visas={false} servicesFirst>
   <section id="projets" class="one-intro wrap" aria-labelledby="one-title">

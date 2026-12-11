@@ -11,10 +11,6 @@ import papelaria from '../../assets/maison-mariage/papelaria.jpg';
 import monoClaro from '../../assets/maison-mariage/monograma-claro.png';
 import giHome from '../../assets/ginga/ginga-home.webp';
 import giProfil from '../../assets/ginga/ginga-profil.webp';
-import clMTop from '../../assets/cleuber-carlos/site-m-top.webp';
-import clArticle from '../../assets/cleuber-carlos/site-article.webp';
-import clSearch from '../../assets/cleuber-carlos/site-search.webp';
-import clDocs from '../../assets/cleuber-carlos/site-docs.webp';
 import toile from '../../assets/cse/toile.webp';
 import gazette from '../../assets/cse/gazette.webp';
 import cseSite from '../../assets/cse/site-hero.webp';
@@ -24,7 +20,7 @@ import ccLogoWhite from '../../assets/concept-chassis/logo-blanc.svg?raw';
 interface Props { lang: Lang; anchors?: boolean }
 const { lang, anchors = false } = Astro.props;
 const t = ui[lang].home;
-const cc = bySlug('concept-chassis'), mm = bySlug('maison-mariage'), gi = bySlug('ginga'), cl = bySlug('cleuber-carlos'), cse = bySlug('cse-abbaye');
+const cc = bySlug('concept-chassis'), mm = bySlug('maison-mariage'), gi = bySlug('ginga'), cse = bySlug('cse-abbaye');
 const href = (s: string) => (anchors ? `#${s}` : projectPath(lang, s));
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 ---
@@ -81,30 +77,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
         <span class="phone p3"><Picture src={giProfil} formats={['avif']} fallbackFormat="webp" widths={[260, 520]} sizes="(min-width: 900px) 18vw, 30vw" alt="" loading="lazy" /></span>
       </a>
       <Stamp place={gi.place[lang]} name="Ginga" color={gi.world.accent} rotate={-6} class="gi-stamp" />
-    </div>
-  </article>
-
-  <!-- Cleuber Carlos: masthead + illustrations -->
-  <article class="v v-cl on-dark" style={`--bg:${cl.world.bg};--ink:${cl.world.ink};--accent:${cl.world.accent}`}>
-    <div class="wrap">
-      <a class="cl-front" href={href(cl.slug)} tabindex="-1" aria-hidden="true">
-        <span class="cl-chrome"><i></i><i></i><i></i><span>cleuber-carlos.netlify.app</span></span>
-        <span class="cl-hero" style={`view-transition-name:vt-${cl.slug}`}>
-          <Picture src={clMTop} formats={['avif']} fallbackFormat="webp" widths={[390, 780]} sizes="94vw" alt="" class="cl-m" loading="lazy" />
-          <Picture src={cl.cover} formats={['avif']} fallbackFormat="webp" widths={[800, 1300, 1800]} sizes="(min-width: 1000px) 56vw, 94vw" alt="" class="cl-d" loading="lazy" />
-        </span>
-      </a>
-      <div class="cl-side">
-        <h3 class="cl-name"><a href={href(cl.slug)}>{cl.name}</a></h3>
-        <p class="body">{cl.line[lang]}</p>
-        <a class="act" href={href(cl.slug)}>{t.see}<Fragment set:html={arrow} /></a>
-        <Stamp place={cl.place[lang]} name={cl.name} color={cl.world.accent} rotate={9} class="cl-stamp" />
-      </div>
-      <div class="cl-strip" aria-hidden="true">
-        {[[clArticle, lang === 'fr' ? 'L’article' : 'Story page'], [clSearch, lang === 'fr' ? 'La recherche' : 'Search'], [clDocs, lang === 'fr' ? 'Les documents' : 'Documents']].map(([im, ed]) => (
-          <span class="cl-th"><Picture src={im as ImageMetadata} formats={['avif']} fallbackFormat="webp" widths={[480, 900]} sizes="(min-width: 900px) 30vw, 70vw" alt="" loading="lazy" /><span class="cl-tag">{ed as string}</span></span>
-        ))}
-      </div>
     </div>
   </article>
 

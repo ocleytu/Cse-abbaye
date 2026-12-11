@@ -35,7 +35,7 @@ export const ui = {
         'Designer freelance près de Paris. Je fais l’identité, le site, les vidéos et les supports imprimés de petites entreprises et de marques, du premier croquis à la mise en ligne.',
       cta: 'Parler de votre projet',
       workTitle: 'Cinq visas',
-      workIntro: 'Cinq projets, cinq endroits. Chacun a ses couleurs.',
+      workIntro: 'Cinq projets. Chacun a ses couleurs.',
       see: 'Voir le projet',
       servicesTitle: 'Ce que je fais pour vous',
       services: [
@@ -105,7 +105,7 @@ export const ui = {
         'Freelance designer near Paris. I make the identity, website, videos and print of small businesses and brands, from first sketch to launch.',
       cta: 'Talk about your project',
       workTitle: 'Five visas',
-      workIntro: 'Five projects, five places. Each one has its own colours.',
+      workIntro: 'Five projects. Each one has its own colours.',
       see: 'See the project',
       servicesTitle: 'What I can do for you',
       services: [

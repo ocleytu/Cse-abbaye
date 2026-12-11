@@ -4,10 +4,11 @@ import MaisonMariage from './MaisonMariage.astro';
 import Ginga from './Ginga.astro';
 import CleuberCarlos from './CleuberCarlos.astro';
 import Cse from './Cse.astro';
+import Nous from './Nous.astro';
 import type { Lang } from '../../data/i18n';
 interface Props { slug: string; lang: Lang; single?: boolean }
 const { slug, lang, single = false } = Astro.props;
-const map = { 'concept-chassis': ConceptChassis, 'maison-mariage': MaisonMariage, ginga: Ginga, 'cleuber-carlos': CleuberCarlos, 'cse-abbaye': Cse } as const;
+const map = { 'concept-chassis': ConceptChassis, 'maison-mariage': MaisonMariage, ginga: Ginga, 'cleuber-carlos': CleuberCarlos, 'cse-abbaye': Cse, nous: Nous } as const;
 const C = map[slug as keyof typeof map];
 ---
 <C lang={lang} single={single} />

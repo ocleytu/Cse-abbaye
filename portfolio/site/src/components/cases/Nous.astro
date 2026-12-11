@@ -1,0 +1,141 @@
+---
+/** Nous: a couples app, designed and built. Dark, native-feeling, shown screen by screen. */
+import { Picture } from 'astro:assets';
+import Facts from './Facts.astro';
+import Next from './Next.astro';
+import Shot from './Shot.astro';
+import { bySlug } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+import icon from '../../assets/nous/icon.png';
+import accueil from '../../assets/nous/accueil.webp';
+import missions from '../../assets/nous/missions.webp';
+import budget from '../../assets/nous/budget.webp';
+import agenda from '../../assets/nous/agenda.webp';
+import login from '../../assets/nous/login.webp';
+
+interface Props { lang: Lang; single?: boolean }
+const { lang, single = false } = Astro.props;
+const p = bySlug('nous');
+const fr = lang === 'fr';
+
+const features = [
+  {
+    img: accueil, k: fr ? 'Aujourd’hui' : 'Today',
+    t: fr ? 'Une page d’accueil qui raconte le couple' : 'A home page that tells the couple’s story',
+    d: fr ? 'Le compteur de jours ensemble, le prochain mensiversaire, l’humeur du moment et le défi de la semaine, en cartes, comme l’onglet du jour d’un store d’apps.' : 'Days together, the next monthly anniversary, the current mood and the week’s challenge, as cards, like the Today tab of an app store.',
+    alt: fr ? 'Écran Aujourd’hui : « Jour 546 », mensiversaire, statut du moment' : 'Today screen: “Jour 546”, monthly anniversary, current mood',
+  },
+  {
+    img: missions, k: 'Missions',
+    t: fr ? 'Des missions qu’on s’envoie' : 'Missions you send each other',
+    d: fr ? 'Chacun propose une mission à l’autre, avec un lieu, une échéance et des points. Un rythme par semaine évite de tout faire en une soirée.' : 'Each person sends the other a mission, with a place, a deadline and points. A weekly pace keeps it from all happening in one night.',
+    alt: fr ? 'Écran Missions : rythme de la semaine et cartes de missions' : 'Missions screen: weekly pace and mission cards',
+  },
+  {
+    img: budget, k: 'Budget',
+    t: fr ? 'On épargne pour un projet' : 'Saving for a plan',
+    d: fr ? 'Un projet commun, un anneau qui se remplit, la part de chacun, et des boutons pour verser 10, 20 ou 50 € d’un geste.' : 'One shared plan, a ring that fills up, each person’s share, and buttons to put in €10, €20 or €50 in one tap.',
+    alt: fr ? 'Écran Budget : projet « Week-end à Lisbonne », 50 % épargné' : 'Budget screen: “Week-end à Lisbonne” plan, 50% saved',
+  },
+  {
+    img: agenda, k: 'Agenda',
+    t: fr ? 'Les prochaines sorties, au même endroit' : 'Upcoming plans, in one place',
+    d: fr ? 'Le prochain rendez-vous en tête, puis la liste, avec un rappel la veille et une page d’idées de sorties.' : 'The next date on top, then the list, with a reminder the day before and a page of ideas for going out.',
+    alt: fr ? 'Écran Agenda : prochain dîner et anniversaire' : 'Agenda screen: next dinner and a birthday',
+  },
+];
+---
+<article class="nous">
+  <header class="cover">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="cover-in wrap">
+      <Picture src={icon} formats={['webp']} widths={[180, 360]} sizes="120px" alt="" class="icon" loading="eager" />
+      <h1 class="word">Nous<span class="dot">.</span></h1>
+      <p class="tag">{fr ? 'Une app pour deux.' : 'An app for two.'}</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <Shot kind="phone" src={missions} alt="" sizes="(min-width: 900px) 260px, 34vw" class="f f1" />
+      <Shot kind="phone" src={accueil} alt="" sizes="(min-width: 900px) 300px, 40vw" class="f f2" eager vt={`vt-${p.slug}`} />
+      <Shot kind="phone" src={budget} alt="" sizes="(min-width: 900px) 260px, 34vw" class="f f3" />
+    </div>
+  </header>
+
+  <Facts p={p} lang={lang} />
+
+  {features.map((f, i) => (
+    <section class={`feat ${i % 2 ? 'rev' : ''}`} aria-labelledby={`nous-f${i}`}>
+      <div class="wrap feat-in">
+        <div class="feat-txt">
+          <p class="k">{f.k}</p>
+          <h2 id={`nous-f${i}`} class="h2">{f.t}</h2>
+          <p class="lede">{f.d}</p>
+        </div>
+        <div class="feat-ph"><Shot kind="phone" src={f.img} alt={f.alt} sizes="(min-width: 900px) 340px, 72vw" /></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="id" aria-labelledby="nous-id">
+    <div class="wrap id-in">
+      <div class="id-mark">
+        <Picture src={icon} formats={['webp']} widths={[360]} sizes="180px" alt={fr ? 'Icône de l’app Nous : deux anneaux entrelacés sur un dégradé rose, violet et bleu' : 'Nous app icon: two linked rings on a pink, purple and blue gradient'} class="id-icon" loading="lazy" />
+      </div>
+      <div class="id-txt">
+        <h2 id="nous-id" class="h2">{fr ? 'Deux anneaux, un dégradé' : 'Two rings, one gradient'}</h2>
+        <p class="lede">{fr ? 'L’icône entrelace deux anneaux. Le dégradé passe du rose au bleu, et revient sur les cartes de l’app. Le mot « Nous » finit par un point bleu.' : 'The icon links two rings. The gradient runs from pink to blue, and comes back on the app’s cards. The word “Nous” ends with a blue dot.'}</p>
+        <ul class="chips" aria-label={fr ? 'Couleurs' : 'Colours'}>
+          <li><span style="background:#FF375F"></span>#FF375F</li>
+          <li><span style="background:#BF5AF2"></span>#BF5AF2</li>
+          <li><span style="background:#0A84FF"></span>#0A84FF</li>
+          <li><span style="background:#000;box-shadow:inset 0 0 0 1px #444"></span>#000000</li>
+        </ul>
+      </div>
+      <div class="id-ph"><Shot kind="phone" src={login} alt={fr ? 'Écran de connexion : icône, mot « Nous. » et choix du prénom' : 'Sign-in screen: icon, “Nous.” wordmark and name choice'} sizes="(min-width: 900px) 280px, 60vw" /></div>
+    </div>
+    <p class="wrap small note">{fr ? 'Captures faites en mode démo : prénoms et données d’exemple.' : 'Captures made in demo mode: sample names and data.'}</p>
+  </section>
+
+  {!single && <Next slug={p.slug} lang={lang} />}
+</article>
+
+<style>
+  .nous { background: #000; color: #F5F5F7; --accent: #BF5AF2; --shot-shadow: 0 40px 90px -30px rgb(191 90 242 / .35); }
+  .cover { position: relative; overflow: hidden; padding-top: clamp(96px, 12vw, 160px); text-align: center; }
+  .glow { position: absolute; inset: 10% -10% auto; height: 80%; background: radial-gradient(40% 50% at 30% 40%, rgb(255 55 95 / .45), transparent 70%), radial-gradient(40% 50% at 70% 50%, rgb(10 132 255 / .45), transparent 70%), radial-gradient(30% 40% at 50% 30%, rgb(191 90 242 / .5), transparent 70%); filter: blur(40px); }
+  .cover-in { position: relative; display: grid; justify-items: center; gap: 14px; }
+  .cover-in :global(.icon) { width: clamp(84px, 9vw, 120px); height: auto; border-radius: 24%; box-shadow: 0 20px 60px -10px rgb(191 90 242 / .6); }
+  .word { font-weight: 700; letter-spacing: -.05em; line-height: .9; font-size: clamp(88px, 17vw, 240px); }
+  .dot { color: #0A84FF; }
+  .tag { font-size: clamp(21px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; color: #A1A1A6; }
+  .fan { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 2vw, 28px); margin-top: clamp(40px, 6vw, 80px); padding-inline: var(--g); height: clamp(360px, 52vw, 620px); overflow: hidden; }
+  .fan :global(.f) { flex: none; }
+  .fan :global(.f1), .fan :global(.f3) { width: clamp(118px, 19vw, 260px); margin-bottom: -18%; opacity: .92; }
+  .fan :global(.f2) { width: clamp(140px, 23vw, 300px); margin-bottom: -26%; }
+  .fan :global(.f1) { transform: rotate(-6deg) translateY(4%); }
+  .fan :global(.f3) { transform: rotate(6deg) translateY(4%); }
+  .nous :global(.facts) { color: #F5F5F7; }
+
+  .feat { padding-block: clamp(64px, 9vw, 140px); border-top: 1px solid rgb(255 255 255 / .08); }
+  .feat-in { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .feat-txt { display: grid; gap: 16px; max-width: 560px; }
+  .k { font-size: 17px; font-weight: 600; background: linear-gradient(90deg, #FF375F, #BF5AF2, #0A84FF); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .feat .lede { color: #A1A1A6; }
+  .feat-ph { justify-self: center; width: min(340px, 72vw); }
+  @media (min-width: 900px) {
+    .feat-in { grid-template-columns: 1fr 1fr; }
+    .rev .feat-txt { order: 2; }
+  }
+
+  .id { padding-block: clamp(72px, 10vw, 160px) clamp(48px, 6vw, 80px); background: linear-gradient(#000, #0B0B10); }
+  .id-in { display: grid; gap: clamp(36px, 5vw, 64px); align-items: center; }
+  .id-mark { display: grid; place-items: center; }
+  .id-mark :global(.id-icon) { width: clamp(140px, 16vw, 220px); height: auto; border-radius: 24%; box-shadow: 0 30px 80px -10px rgb(191 90 242 / .55); }
+  .id-txt { display: grid; gap: 18px; }
+  .id-txt .lede { color: #A1A1A6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: #A1A1A6; font-variant-numeric: tabular-nums; }
+  .chips li { display: flex; align-items: center; gap: 8px; }
+  .chips span { width: 22px; height: 22px; border-radius: 50%; }
+  .id-ph { justify-self: center; width: min(280px, 60vw); }
+  @media (min-width: 1000px) { .id-in { grid-template-columns: .8fr 1.4fr 1fr; } }
+  .note { margin-top: clamp(40px, 5vw, 64px); color: #86868B; }
+</style>

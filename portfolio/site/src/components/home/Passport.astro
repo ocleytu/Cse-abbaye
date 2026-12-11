@@ -11,7 +11,7 @@ const t = ui[lang].home;
 ---
 <section class="pp-stage" aria-labelledby="pp-title">
   <div class="desk-stamps" aria-hidden="true">
-    {projects.map((p, i) => (<Stamp place={p.place[lang]} name={p.name} color={['#253262', '#8A7252', '#B21F7B', '#3B82F6', '#606D5F'][i]} rotate={[-12, 8, -4, 14, -9][i]} shape={i % 2 ? 'rect' : 'round'} class={`ds ds${i}`} />))}
+    {projects.map((p, i) => (<Stamp place={p.place[lang]} name={p.name} color={['#1F6B45', '#B21F7B', '#8E44D8', '#253262', '#8A7252'][i]} rotate={[-12, 8, -4, 14, -9][i]} shape={i % 2 ? 'rect' : 'round'} class={`ds ds${i}`} />))}
   </div>
   <div class="pp-desk">
     <div class="pp" data-pp>

@@ -6,6 +6,7 @@ import mmCover from '../assets/maison-mariage/motif-vert.jpg';
 import giCover from '../assets/ginga/ginga-carte.webp';
 import clCover from '../assets/cleuber-carlos/site-hero.webp';
 import cseCover from '../assets/cse/cse-hero.webp';
+import nousCover from '../assets/nous/accueil.webp';
 
 type T = Record<Lang, string>;
 
@@ -27,7 +28,7 @@ export interface Project {
   description: T;
 }
 
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: 'concept-chassis',
     name: 'Concept Chassis',
@@ -240,9 +241,56 @@ export const projects: Project[] = [
       en: 'La Gazette and the FR/EN website of the Abbaye des Vaux de Cernay staff council, on a toile de Jouy.',
     },
   },
+  {
+    slug: 'nous',
+    name: 'Nous',
+    place: { fr: 'Paris · France', en: 'Paris · France' },
+    line: {
+      fr: 'Une app de couple que j’ai conçue et codée : missions, budget partagé et agenda.',
+      en: 'A couples app I designed and built: missions, shared budget and agenda.',
+    },
+    context: {
+      fr: 'Nous est une app pour deux. Chacun envoie des missions à l’autre, on épargne ensemble pour un projet, on note les sorties à venir. Je l’ai conçue, dessinée et codée : c’est une web app qui s’installe sur l’écran d’accueil du téléphone et envoie des notifications.',
+      en: 'Nous is an app for two. Each person sends the other missions, you save together for a project, you keep track of upcoming plans. I designed and built it: a web app that installs on the phone’s home screen and sends notifications.',
+    },
+    role: {
+      fr: 'Concepteur, designer et développeur.',
+      en: 'Concept, design and development.',
+    },
+    deliverables: {
+      fr: [
+        'Nom, icône et mot-symbole',
+        'Interface sombre, pensée comme une app native',
+        'Missions et défis de la semaine, avec points et niveaux',
+        'Budget partagé et projets d’épargne',
+        'Agenda, rappels et notifications',
+      ],
+      en: [
+        'Name, icon and wordmark',
+        'Dark interface, designed like a native app',
+        'Weekly missions and challenges, with points and levels',
+        'Shared budget and savings goals',
+        'Agenda, reminders and notifications',
+      ],
+    },
+    cover: nousCover,
+    coverAlt: {
+      fr: 'Écran d’accueil de l’app Nous : « Aujourd’hui », compteur de jours et statut du moment.',
+      en: 'Nous app home screen: “Aujourd’hui”, day counter and current mood.',
+    },
+    world: { bg: '#000000', ink: '#F5F5F7', accent: '#BF5AF2' },
+    description: {
+      fr: 'Nous, app de couple conçue et codée par Cleyton Silva : missions, budget partagé, agenda.',
+      en: 'Nous, a couples app designed and built by Cleyton Silva: missions, shared budget, agenda.',
+    },
+  },
 ];
 
-export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
+/** Shown in this order. Cleuber Carlos stays in the data but is no longer shown. */
+const ORDER = ['cse-abbaye', 'ginga', 'nous', 'concept-chassis', 'maison-mariage'];
+export const projects: Project[] = ORDER.map((s) => all.find((p) => p.slug === s)!);
+
+export const bySlug = (slug: string) => all.find((p) => p.slug === slug)!;
 export const nextOf = (slug: string) => {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
