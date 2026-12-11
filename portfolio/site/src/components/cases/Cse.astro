@@ -10,7 +10,8 @@ import Shot from './Shot.astro';
 import Stamp from '../Stamp.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
-import gazette from '../../assets/cse/gazette.webp';
+import gazette from '../../assets/cse/gazette-p1.png';
+import gazette2 from '../../assets/cse/gazette-p2.png';
 import toile from '../../assets/cse/toile.webp';
 import sHero from '../../assets/cse/site-hero.webp';
 import sEn from '../../assets/cse/site-en.webp';
@@ -240,10 +241,15 @@ const explain = [
   <section class="une" aria-label={fr ? 'La une de la Gazette n° 2' : 'Front page of Gazette no. 2'}>
     <div class="une-pin">
       <div class="toile" aria-hidden="true" data-bg={`url(${toileUrl})`}></div>
-      <figure class="paper">
-        <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 1000px) 60vw, 92vw" alt={fr ? 'Une de La Gazette du CSE n° 2, novembre 2026 : titre « Novembre au CSE : ce qui avance pour vous », frise en toile de Jouy et photo aérienne de l’abbaye' : 'Front page of La Gazette du CSE no. 2, November 2026: headline “Novembre au CSE : ce qui avance pour vous”, toile de Jouy frieze and aerial photo of the abbey'} loading="lazy" />
-        <div class="paper-stamp"><Stamp shape="rect" rotate={0} name="CSE" place={fr ? 'Élu · 2026' : 'Elected · 2026'} /></div>
-      </figure>
+      <div class="papers">
+        <figure class="paper2">
+          <Picture src={gazette2} formats={['avif']} fallbackFormat="webp" widths={[480, 900]} sizes="(min-width: 900px) 40vw, 1px" alt={fr ? 'Page 2 de la Gazette n° 2 : la réunion du 10 novembre, plannings et heures, santé et sécurité, comment réagir, un résumé en anglais et un lexique' : 'Page 2 of Gazette no. 2: the 10 November meeting, rotas and hours, health and safety, how to respond, an English summary and a glossary'} loading="lazy" />
+        </figure>
+        <figure class="paper">
+          <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 900, 1240]} sizes="(min-width: 900px) 40vw, 92vw" alt={fr ? 'Une de La Gazette du CSE n° 2, novembre 2026 : « Reportée mais pas oubliée : la NAO continue », frise en toile de Jouy, photo aérienne de l’abbaye, colonne « En 30 secondes » et dates clés' : 'Front page of La Gazette du CSE no. 2, November 2026: “Reportée mais pas oubliée : la NAO continue”, toile de Jouy frieze, aerial photo of the abbey, an “In 30 seconds” column and key dates'} loading="lazy" />
+          <div class="paper-stamp"><Stamp shape="rect" rotate={0} name="CSE" place={fr ? 'Élu · 2026' : 'Elected · 2026'} /></div>
+        </figure>
+      </div>
     </div>
   </section>
   <section class="gz-site wrap" aria-label={fr ? 'La Gazette sur le site' : 'The Gazette on the site'}>
@@ -397,11 +403,18 @@ const explain = [
   .gz-intro .h2 { color: #143625; }
   .gz-intro .body { max-width: 62ch; }
   .une { background: #fff; }
-  .une-pin { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 80px var(--g); }
+  .une-pin { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 130px var(--g) 50px; }
   .toile { position: absolute; inset: 0; background: center / 560px auto repeat; opacity: .9; }
-  .paper { position: relative; z-index: 1; width: min(100%, 980px); box-shadow: 0 30px 60px -20px rgb(20 54 37 / .45), 0 2px 0 rgb(0 0 0 / .05); transform: rotate(-2.5deg); background: #F7F2E8; }
-  .paper :global(img) { display: block; width: 100%; height: auto; }
-  @media (max-width: 600px) { .une-pin { padding-inline: 10px; } .paper { width: 100%; } }
+  .papers { --pw: min(100%, calc((100svh - 230px) * .707), 620px); position: relative; z-index: 1; width: var(--pw); }
+  .paper, .paper2 { margin: 0; background: #F7F2E8; box-shadow: 0 30px 60px -20px rgb(20 54 37 / .45), 0 2px 0 rgb(0 0 0 / .05); }
+  .paper { position: relative; z-index: 2; transform: rotate(-2.5deg); }
+  .paper2 { display: none; }
+  .paper :global(img), .paper2 :global(img) { display: block; width: 100%; height: auto; }
+  @media (min-width: 900px) {
+    .papers { translate: -26% 0; }
+    .paper2 { display: block; position: absolute; z-index: 1; inset: 3% auto auto 54%; width: 100%; transform: rotate(3.5deg); }
+  }
+  @media (max-width: 600px) { .une-pin { padding-inline: 16px; } }
   .paper-stamp { position: absolute; width: clamp(110px, 18%, 190px); right: -2%; bottom: -10%; transform: rotate(-9deg); }
   .gz-site { display: grid; gap: 40px; padding-block: clamp(64px, 10vw, 140px) 0; align-items: end; }
   @media (min-width: 900px) { .gz-site { grid-template-columns: 1fr 240px; } }
@@ -430,6 +443,7 @@ const explain = [
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ scrollTrigger: { trigger: '.une-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.6 } })
       .fromTo('.une-pin .paper', { yPercent: 70, rotate: 7, scale: 0.86 }, { yPercent: 0, rotate: 0, scale: 1, ease: 'power2.out', duration: 1 }, 0)
+      .fromTo('.une-pin .paper2', { xPercent: -40, rotate: -4, opacity: 0 }, { xPercent: 0, rotate: 3.5, opacity: 1, ease: 'power2.out', duration: 0.7 }, 0.3)
       .fromTo('.une-pin .toile', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
       .fromTo('.une-pin .paper-stamp', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, ease: 'back.out(2)', duration: 0.25 }, 0.8);
   });
