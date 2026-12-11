@@ -64,5 +64,23 @@ const style = [bg && `--bg:${bg}`, ink && `--ink:${ink}`, accent && `--accent:${
     <slot />
   </main>
   <Footer lang={lang} />
+  <script>
+    // Reveal on scroll. Skips anything inside pinned/scrubbed scenes, which GSAP drives.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const pick = '.h1:not(.display), .h2, .lede, .ctx, .cols, .shot, .one-list li, .sv-list li, .steps li, .entries li, figure';
+      const skip = '.cover, .pp-stage, .une-pin, .lay-pin, .seal-pin, .cover-pin, [data-reel], .nav, .one-head';
+      const els = [...document.querySelectorAll<HTMLElement>(`main :is(${pick})`)].filter((e) => !e.closest(skip) && !e.parentElement?.closest('[data-rv]'));
+      const vh = innerHeight;
+      els.forEach((e) => {
+        if (e.getBoundingClientRect().top < vh) return; // already on screen: leave it alone
+        e.dataset.rv = '';
+        const i = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0;
+        if (i > 0) e.style.transitionDelay = `${Math.min(i, 4) * 70}ms`;
+      });
+      document.documentElement.classList.add('rv-on');
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-rv]').forEach((e) => io.observe(e));
+    }
+  </script>
 </body>
 </html>

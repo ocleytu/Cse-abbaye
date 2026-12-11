@@ -17,15 +17,51 @@ const h = onePage ? '' : homePath(lang);
   </nav>
 </header>
 <style>
+  /* Floating translucent bar: content scrolls underneath. */
   .nav {
-    position: absolute; inset: 0 0 auto; z-index: 50;
+    position: fixed; inset: 0 0 auto; z-index: 80; height: var(--nav-h);
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding: 14px var(--g); color: var(--nav-ink, var(--ink));
-    font-size: 15px; font-weight: 600;
+    padding: 0 var(--g); color: #1D1D1F; font-size: 14px; font-weight: 500; letter-spacing: -.01em;
+    background: rgb(245 245 247 / .72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / .08);
   }
-  .brand { font-weight: 800; letter-spacing: -.06em; font-size: 22px; text-decoration: none; }
-  ul { display: flex; gap: clamp(4px, 2vw, 28px); }
-  ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; text-decoration: none; padding: 0 4px; }
-  ul a:hover { text-decoration: underline; }
+  .brand { font-weight: 800; letter-spacing: -.05em; font-size: 19px; text-decoration: none; }
+  ul { display: flex; gap: clamp(2px, 1.6vw, 24px); }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; text-decoration: none; padding: 0 6px; opacity: .8; transition: opacity .2s; }
+  ul a:hover { opacity: 1; }
+  .nav.dark { color: #F5F5F7; background: rgb(22 22 23 / .82); box-shadow: inset 0 -1px 0 rgb(255 255 255 / .1); }
+  .nav { transition: background-color .35s, color .35s; }
   @media (max-width: 420px) { .hide-s { display: none; } }
+  @media (prefers-reduced-transparency: reduce) { .nav { background: #F5F5F7; backdrop-filter: none; } }
 </style>
+<script>
+  // The bar takes the tone of what scrolls under it: dark glass over dark sections.
+  const nav = document.querySelector<HTMLElement>('.nav');
+  if (nav) {
+    const lum = (c: string) => {
+      const m = c.match(/[\d.]+/g); if (!m) return 1;
+      const n = m.map(Number);
+      const k = c.startsWith('color(') ? 1 : 255; // color-mix() comes back as color(srgb 0..1)
+      const [r, g, b] = n.slice(-4, -1).length === 3 && n.length >= 4 && c.includes('/') ? n.slice(-4, -1) : n.slice(-3);
+      const a = c.includes('/') || c.startsWith('rgba') ? n[n.length - 1] : 1;
+      if (a < .5) return 1;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / k;
+    };
+    let busy = false;
+    const tone = () => {
+      busy = false;
+      const y = nav.offsetHeight + 4;
+      let el = document.elementFromPoint(innerWidth / 2, y) as HTMLElement | null;
+      let bg = 'rgba(0, 0, 0, 0)';
+      while (el && el !== document.documentElement) {
+        const c = getComputedStyle(el).backgroundColor;
+        if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) { bg = c; break; }
+        el = el.parentElement;
+      }
+      nav.classList.toggle('dark', lum(bg) < .45);
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(tone); } }, { passive: true });
+    addEventListener('load', tone); tone();
+  }
+</script>

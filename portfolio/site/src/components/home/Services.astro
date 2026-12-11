@@ -33,13 +33,22 @@ const t = ui[lang].home;
   @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 
 
-  .compact { padding-block: clamp(56px, 8vw, 110px); gap: clamp(24px, 3vw, 40px); }
-  .compact .sv-list { display: grid; border-top: 0; gap: 0 clamp(24px, 3vw, 48px); }
-  @media (min-width: 800px) { .compact .sv-list { grid-template-columns: 1fr 1fr; } }
+  /* Compact: product-page tiles. */
+  .compact { padding-block: clamp(72px, 9vw, 140px); gap: clamp(28px, 3.4vw, 48px); }
+  .compact > .h2 { text-align: center; }
+  .compact .sv-list { display: grid; gap: 16px; border: 0; }
+  @media (min-width: 760px) { .compact .sv-list { grid-template-columns: 1fr 1fr; gap: 20px; } }
   @media (min-width: 1200px) { .compact .sv-list { grid-template-columns: repeat(4, 1fr); } }
-  .compact .sv-list li { grid-template-columns: auto 1fr; border-bottom: 0; border-top: 2px solid var(--ink); padding: 18px 0 8px; align-content: start; }
-  .compact .sv-list .body { grid-column: 2; font-size: 16px; }
-  .compact .sv-name { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.035em; line-height: 1.05; }
-  .compact :global(.sv-ast) { width: 18px; }
+  .compact .sv-list li {
+    display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 2.6vw, 36px);
+    background: #fff; border: 0; border-radius: 28px;
+    transition: transform .5s var(--spring), box-shadow .5s var(--spring);
+  }
+  .compact .sv-list li:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(0 0 0 / .25); }
+  .compact :global(.sv-ast) { width: 28px; transform: none; }
+  .compact .sv-name { font-size: clamp(24px, 2vw, 30px); font-weight: 600; letter-spacing: -.025em; line-height: 1.08; margin-top: 56px; }
+  .compact .sv-list .body { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+  .compact .steps-title { text-align: center; margin-top: clamp(24px, 4vw, 56px); }
+  .compact .steps li { border-top: 1px solid rgb(0 0 0 / .12); }
   .compact .steps .h3 { font-size: clamp(19px, 1.6vw, 22px); }
 </style>

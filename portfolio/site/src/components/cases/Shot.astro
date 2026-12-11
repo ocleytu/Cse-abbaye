@@ -41,9 +41,9 @@ const w = widths ?? (kind === 'phone' ? [390, 780] : [700, 1400, 2200]);
 <style>
   .shot { margin: 0; min-width: 0; }
   .frame { position: relative; overflow: hidden; background: #fff; }
-  .shot-browser .frame { border-radius: 10px; box-shadow: var(--shot-shadow, 0 40px 80px -44px rgb(0 0 0 / .55)), 0 0 0 1px var(--shot-line, rgb(0 0 0 / .08)); }
-  .chrome { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: var(--shot-chrome, #ECEDEF); }
-  .chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgb(0 0 0 / .16); flex: none; }
+  .shot-browser .frame { border-radius: 14px; box-shadow: var(--shot-shadow, 0 34px 70px -36px rgb(0 0 0 / .38)), 0 0 0 1px var(--shot-line, rgb(0 0 0 / .06)); }
+  .chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; background: var(--shot-chrome, #F2F2F4); }
+  .chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgb(0 0 0 / .12); flex: none; }
   .chrome span { margin-left: 8px; font: 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; color: #4A4F5C; background: #fff; border-radius: 99px; padding: 1px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .scr { overflow: hidden; }
   .scr :global(img) { display: block; width: 100%; height: auto; }
@@ -52,6 +52,6 @@ const w = widths ?? (kind === 'phone' ? [390, 780] : [700, 1400, 2200]);
   .shot-phone .scr { border-radius: 27px; aspect-ratio: 390 / 844; background: #fff; }
   .shot-phone .scr :global(img) { height: 100%; object-fit: cover; object-position: top; }
   figcaption { display: grid; gap: 4px; margin-top: 14px; max-width: 56ch; }
-  figcaption b { font-size: 17px; }
+  figcaption b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
   figcaption span { opacity: .82; line-height: 1.5; }
 </style>

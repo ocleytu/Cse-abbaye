@@ -28,31 +28,40 @@ const list = order.map((s) => projects.find((p) => p.slug === s)!);
   {list.map((p, i) => (
     <section id={p.slug} class="one-case" aria-label={p.name} style={`--bg:${p.world.bg};--ink:${p.world.ink};--accent:${p.world.accent}`}>
       <header class="one-head">
-        <p class="one-n">{fr ? 'Projet' : 'Project'} {pad(i + 1)} / {pad(list.length)}</p>
         <p class="one-nm">{p.name}</p>
-        <p class="one-pl">{p.place[lang]}</p>
+        <p class="one-n">{pad(i + 1)} / {pad(list.length)} · {p.place[lang]}</p>
       </header>
       <Case slug={p.slug} lang={lang} single />
     </section>
   ))}
 </Home>
 <style>
-  .one-intro { display: grid; gap: 16px; padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 72px); border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
-  .one-intro .h1 { font-size: clamp(44px, 6vw, 96px); }
-  .one-list { list-style: none; padding: 0; margin: 12px 0 0; border-top: 2px solid var(--ink); }
-  .one-list a { color: inherit; text-decoration: none; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: baseline; padding: 14px 0; font-weight: 800; letter-spacing: -.03em; font-size: clamp(22px, 2.6vw, 36px); }
-  .one-list li { border-bottom: 1px solid var(--ink); }
+  .one-intro { display: grid; gap: 16px; padding-block: clamp(72px, 9vw, 140px); background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+  .one-intro .h1 { font-size: clamp(44px, 6vw, 96px); text-align: center; }
+  .one-intro > .lede { text-align: center; margin-inline: auto; color: var(--ink-soft); }
+  .one-list { list-style: none; padding: 0; margin: 24px auto 0; width: 100%; max-width: 1100px; border-top: 1px solid rgb(0 0 0 / .12); }
+  .one-list a { color: inherit; text-decoration: none; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: baseline; padding: 14px 0; font-weight: 600; letter-spacing: -.025em; font-size: clamp(22px, 2.6vw, 36px); padding-block: 18px; transition: color .2s; }
+  .one-list li { border-bottom: 1px solid rgb(0 0 0 / .12); }
   .one-list a:hover b, .one-list a:hover { color: var(--cobalt); }
-  .one-list span { font: 400 14px/1 var(--mono); letter-spacing: 0; }
+  .one-list span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .one-list em { grid-column: 2; font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 0; color: var(--ink-soft); }
   @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; } }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
-  .one-head { position: relative; z-index: 60; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: baseline; padding: 16px var(--g); border-top: 6px solid var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-  .one-head p { margin: 0; }
-  .one-n { font: 14px/1.4 var(--mono); }
-  .one-nm { font-weight: 800; letter-spacing: -.03em; font-size: 20px; }
-  .one-pl { grid-column: 2; font-size: 14px; opacity: .8; }
-  @media (min-width: 800px) { .one-head { grid-template-columns: auto 1fr auto; } .one-pl { grid-column: 3; } }
+  /* Local nav: sticks under the main bar while you read the project. */
+  .one-head {
+    position: sticky; top: var(--nav-h); z-index: 70; height: 52px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 0 var(--g); color: var(--ink);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .one-head p { margin: 0; white-space: nowrap; }
+  .one-nm { font-weight: 600; letter-spacing: -.02em; font-size: clamp(17px, 1.6vw, 21px); }
+  .one-n { font-size: 13px; opacity: .72; overflow: hidden; text-overflow: ellipsis; }
+  /* Pinned scenes start below the two bars. */
+  .one-case :global(:is(.lay-pin, .seal-pin, .une-pin)) { padding-top: calc(var(--nav-h) + 76px); }
+  @media (prefers-reduced-transparency: reduce) { .one-head { background: var(--bg); backdrop-filter: none; } }
 </style>
 
 <script>
