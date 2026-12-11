@@ -7,6 +7,7 @@
 import Home from '../home/Home.astro';
 import Case from '../cases/Case.astro';
 import AppPreview from './AppPreview.astro';
+import { Picture } from 'astro:assets';
 import { projects } from '../../data/projects';
 import { ui, hl, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
@@ -21,6 +22,17 @@ const list = projects;
   <section id="projets" class="one-intro wrap" aria-labelledby="one-title">
     <h2 id="one-title" class="h1" set:html={hl(t.workTitle)} data-rv />
     <p class="lede" data-rv>{t.workIntro}</p>
+    <div class="deck" aria-hidden="true" data-deck>
+      {list.map((p, i) => {
+        const c = i - (list.length - 1) / 2;
+        return (
+          <a class:list={["dk", { r: c > 0 }]} href={`#${p.slug}`} tabindex="-1" style={`--c:${c};--ac:${Math.abs(c)};z-index:${10 - Math.abs(c) * 2}`}>
+            <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 560]} sizes="(min-width: 900px) 240px, 26vw" alt="" loading="lazy" />
+            <span>{p.name}</span>
+          </a>
+        );
+      })}
+    </div>
     <ol class="one-list">
       {list.map((p, i) => (<li><a href={`#${p.slug}`} style={p.pitch ? `--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl.at(-1)}` : ''}><span>{pad(i + 1)}</span> <b>{p.name}</b> <em>{p.pitch?.kick[lang] ?? p.place[lang]}</em></a></li>))}
     </ol>
@@ -51,6 +63,19 @@ const list = projects;
   .one-list small { grid-column: 2; font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); max-width: 60ch; }
   .one-list a:hover b { letter-spacing: -.01em; }
   @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; grid-row: 1; } .one-list small { grid-column: 2 / 4; } }
+  /* The five covers as a deck that fans out in 3D as the section arrives. */
+  .deck { --s: 1; --cw: clamp(84px, 20vw, 240px); position: relative; height: calc(var(--cw) * 1.62); margin: 8px auto 0; width: 100%; perspective: 1600px; perspective-origin: 50% 20%; }
+  .dk { position: absolute; left: 50%; top: 4%; width: var(--cw); aspect-ratio: 3 / 4; margin-left: calc(var(--cw) / -2); border-radius: clamp(10px, 1.4vw, 18px); overflow: hidden; color: #fff; text-decoration: none;
+    transform-origin: 50% 120%;
+    transform: translateX(calc(var(--c) * var(--cw) * .78 * var(--s))) translateY(calc(var(--ac) * var(--cw) * .07 * var(--s))) translateZ(calc(var(--ac) * -60px * var(--s)))
+      rotateY(calc(var(--c) * -16deg * var(--s))) rotateZ(calc(var(--c) * (7deg - 4deg * var(--s))));
+    box-shadow: 0 30px 60px -24px rgb(12 13 26 / .45), 0 0 0 1px rgb(12 13 26 / .08); background: #ddd; }
+  .dk :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dk span { position: absolute; left: 10px; right: 10px; bottom: 10px; font-weight: 600; letter-spacing: -.02em; font-size: clamp(11px, 1.2vw, 15px); padding: 6px 10px; border-radius: 99px; width: fit-content; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgb(12 13 26 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .dk.r span { left: auto; right: 10px; }
+  @media (max-width: 640px) { .dk span { display: none; } }
+  .dk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(155deg, rgb(255 255 255 / .35), transparent 38%); pointer-events: none; }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
   /* Local nav: sticks under the main bar while you read the project. */
   .one-head {
@@ -70,7 +95,14 @@ const list = projects;
 </style>
 
 <script>
+  import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // The project deck fans out as it scrolls in.
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  if (deck) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.fromTo(deck, { '--s': 0 }, { '--s': 1, ease: 'power2.out', scrollTrigger: { trigger: deck, start: 'top 92%', end: 'top 40%', scrub: 0.7 } });
+  });
   // Several pinned sections share one long page: when anything above them changes height
   // (lazy images, content-visibility), recompute the pin positions.
   let t: number | undefined;

@@ -81,7 +81,7 @@ const style = [bg && `--bg:${bg}`, ink && `--ink:${ink}`, accent && `--accent:${
     }
     // Reveal on scroll. Skips anything inside pinned/scrubbed scenes, which GSAP drives.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      const pick = '.h1:not(.display), .h2, .lede, .ctx, .cols, .shot, .one-list li, .sv-list li, .steps li, .entries li, figure';
+      const pick = '.h1:not(.display), .h2, .lede, .ctx, .cols, .shot, .bt, .one-list li, .sv-list li, .steps li, .entries li, figure';
       const skip = '.cover, .pp-stage, .une-pin, .lay-pin, .seal-pin, .cover-pin, [data-reel], .nav, .one-head';
       const els = [...document.querySelectorAll<HTMLElement>(`main :is(${pick})`)].filter((e) => !e.closest(skip) && !e.parentElement?.closest('[data-rv]'));
       const vh = innerHeight;
