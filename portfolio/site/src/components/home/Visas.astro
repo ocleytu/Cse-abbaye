@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/cormorant-garamond';
 import '@fontsource-variable/unbounded';
+import '@fontsource-variable/fraunces';
 import { Picture } from 'astro:assets';
 import Stamp from '../Stamp.astro';
 import { bySlug } from '../../data/projects';
@@ -84,21 +85,28 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
   <!-- Cleuber Carlos: masthead + illustrations -->
   <article class="v v-cl on-dark" style={`--bg:${cl.world.bg};--ink:${cl.world.ink};--accent:${cl.world.accent}`}>
     <div class="wrap">
-      <div class="cl-mast"><span set:html={ccLogo} aria-hidden="true"></span><span class="cl-quote">« Quem apura, assina. »</span></div>
-      <div class="cl-grid">
-        <a class="v-img cl-big" href={href(cl.slug)} tabindex="-1" aria-hidden="true">
-          <Picture src={cl.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 900px) 50vw, 100vw" alt="" class="fill" style={`view-transition-name:vt-${cl.slug}`} />
-        </a>
-        <div class="cl-side">
-          <h3 class="h2"><a href={href(cl.slug)}>{cl.name}</a></h3>
-          <p class="body">{cl.line[lang]}</p>
-          <a class="act" href={href(cl.slug)}>{t.see}<Fragment set:html={arrow} /></a>
-        </div>
-        <div class="cl-strip" aria-hidden="true">
-          {[ville, cerrado, pequi].map((im) => (<Picture src={im} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(min-width: 900px) 22vw, 33vw" alt="" loading="lazy" />))}
-        </div>
+      <a class="cl-front" href={href(cl.slug)} tabindex="-1" aria-hidden="true">
+        <span class="cl-mast"><span class="cl-logo" set:html={ccLogo}></span><span class="cl-quote" lang="pt">Quem apura, assina.</span></span>
+        <span class="cl-eds" lang="pt">{['Política', 'Justiça', 'Goiás', 'Brasil e mundo', 'Bola', 'Opinião', 'Documentos'].map((e, i) => <span class={i === 1 ? 'on' : ''}>{e}</span>)}</span>
+        <span class="cl-hero">
+          <Picture src={cl.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 1100px) 1000px, 100vw" alt="" class="fill" style={`view-transition-name:vt-${cl.slug}`} />
+          <span class="cl-head" lang="pt">
+            <span class="cl-chip">Justiça</span>
+            <span class="cl-hl">Recurso de Jerônymo Siqueira contra cassação será julgado nesta terça, às 9h, no TJGO</span>
+          </span>
+        </span>
+      </a>
+      <div class="cl-side">
+        <h3 class="cl-name"><a href={href(cl.slug)}>{cl.name}</a></h3>
+        <p class="body">{cl.line[lang]}</p>
+        <a class="act" href={href(cl.slug)}>{t.see}<Fragment set:html={arrow} /></a>
+        <Stamp place={cl.place[lang]} name={cl.name} color={cl.world.accent} rotate={9} class="cl-stamp" />
       </div>
-      <Stamp place={cl.place[lang]} name={cl.name} color={cl.world.accent} rotate={9} class="cl-stamp" />
+      <div class="cl-strip" aria-hidden="true">
+        {[[ville, 'Brasil e mundo'], [cerrado, 'Goiás'], [pequi, 'Opinião']].map(([im, ed]) => (
+          <span class="cl-th"><Picture src={im as ImageMetadata} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(min-width: 900px) 22vw, 60vw" alt="" loading="lazy" /><span class="cl-tag" lang="pt">{ed as string}</span></span>
+        ))}
+      </div>
     </div>
   </article>
 
@@ -166,16 +174,38 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
 
   /* Cleuber */
   .v-cl .wrap { position: relative; padding-block: clamp(56px, 8vw, 120px); }
-  .cl-mast { background: #fff; color: #0B1B3F; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 14px clamp(14px, 2vw, 28px); }
-  .cl-mast :global(svg) { width: clamp(180px, 26vw, 360px); height: auto; }
-  .cl-quote { font-style: italic; font-size: clamp(14px, 1.4vw, 18px); color: #0B1B3F; }
-  .cl-grid { display: grid; gap: 24px; margin-top: 3px; }
-  .cl-big { aspect-ratio: 640 / 361; }
-  .cl-side { display: grid; gap: 14px; align-content: center; padding-block: 8px; }
-  .cl-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-  .cl-strip :global(img) { width: 100%; height: auto; }
-  .v-cl :global(.cl-stamp) { width: clamp(100px, 11vw, 170px); top: 30%; right: calc(var(--g) + 2%); }
-  @media (min-width: 900px) { .cl-grid { grid-template-columns: 1.25fr 1fr; column-gap: 4vw; } .cl-strip { grid-column: 1 / -1; } }
+  .cl-front { display: block; background: #fff; color: #0A1530; box-shadow: 0 40px 80px -36px rgb(0 0 0 / .7); }
+  .cl-mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding: 14px clamp(14px, 2vw, 28px) 10px; }
+  .cl-logo :global(svg) { width: clamp(170px, 24vw, 330px); height: auto; display: block; }
+  .cl-quote { font-family: 'Fraunces Variable', Georgia, serif; font-style: italic; font-size: clamp(14px, 1.4vw, 19px); }
+  .cl-eds { display: flex; gap: 18px; overflow: hidden; white-space: nowrap; padding: 8px clamp(14px, 2vw, 28px) 10px; border-top: 1px solid #C7D5F5; font-size: 13px; font-weight: 600; color: #33415F; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .cl-eds > span { flex: none; }
+  .cl-eds .on { color: #2563EB; }
+  .cl-hero { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #060B14; }
+  @media (min-width: 600px) { .cl-hero { aspect-ratio: 640 / 361; } }
+  .cl-hero :global(img) { object-position: 60% 50%; }
+  .cl-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(6 11 20 / .95) 0%, rgb(6 11 20 / .55) 40%, transparent 70%); }
+  @media (min-width: 900px) { .cl-hero::after { background: linear-gradient(90deg, rgb(6 11 20 / .9) 0%, rgb(6 11 20 / .45) 50%, transparent 75%); } }
+  .cl-head { position: absolute; z-index: 1; left: 0; bottom: 0; display: grid; gap: 12px; justify-items: start; padding: clamp(18px, 3.4vw, 44px); max-width: 620px; color: #fff; }
+  .cl-chip { background: #2563EB; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .cl-hl { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(22px, 3.2vw, 40px); line-height: 1.08; text-wrap: balance; }
+  .cl-side { position: relative; display: grid; gap: 14px; padding-block: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px); max-width: 760px; }
+  .cl-name { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(48px, 9vw, 128px); line-height: .92; letter-spacing: -.03em; margin: 0; }
+  .cl-name a { color: inherit; }
+  .cl-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); }
+  .cl-strip::-webkit-scrollbar { display: none; }
+  @media (min-width: 900px) { .cl-strip { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; gap: 16px; } }
+  .cl-th { position: relative; scroll-snap-align: start; display: block; }
+  .cl-th :global(img) { width: 100%; height: auto; display: block; }
+  .cl-tag { position: absolute; left: 10px; top: 10px; background: #fff; color: #0A1530; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; }
+  .v-cl :global(.cl-stamp) { width: clamp(92px, 13vw, 150px); top: clamp(-70px, -8vw, -50px); bottom: auto; right: -6px; z-index: 2; }
+  @media (min-width: 1000px) {
+    .v-cl .wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); align-items: center; }
+    .cl-strip { grid-column: 1 / -1; margin-top: clamp(32px, 4vw, 56px); }
+    .cl-side { padding: 0; align-self: center; }
+    .cl-name { font-size: clamp(64px, 6.6vw, 120px); }
+    .v-cl :global(.cl-stamp) { width: clamp(120px, 11vw, 170px); top: clamp(-190px, -12vw, -150px); right: 0; }
+  }
 
   /* CSE */
   .cse-toile { content-visibility: auto; contain-intrinsic-size: auto 900px; background-size: 520px auto; background-repeat: repeat; padding: clamp(48px, 9vw, 140px) var(--g); display: grid; place-items: center; }
