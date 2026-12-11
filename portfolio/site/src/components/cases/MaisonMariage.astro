@@ -1,17 +1,19 @@
 ---
 import '@fontsource-variable/cormorant-garamond';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Facts from './Facts.astro';
 import Palette from './Palette.astro';
 import Next from './Next.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import monoClaro from '../../assets/maison-mariage/monograma-claro.png';
+const monoWebp = await getImage({ src: monoClaro, format: 'webp', width: 400 });
 import mono from '../../assets/maison-mariage/monograma.png';
 import ecusson from '../../assets/maison-mariage/ecusson-or.png';
 import sceau from '../../assets/maison-mariage/sceau.png';
-import ivoire from '../../assets/maison-mariage/motif-ivoire.jpg';
+import ivoireSrc from '../../assets/maison-mariage/motif-ivoire.jpg';
+const ivoire = await getImage({ src: ivoireSrc, format: 'webp', width: 900, quality: 70 });
 import convite from '../../assets/maison-mariage/convite.jpg';
 import papelaria from '../../assets/maison-mariage/papelaria.jpg';
 import caixa from '../../assets/maison-mariage/caixa.jpg';
@@ -50,9 +52,9 @@ const tx = {
 ---
 <article class="mm" style={`--serif:${serif}`}>
   <header class="cover on-dark">
-    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[600, 1100]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
+    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[600, 1100]} sizes="100vw" alt={p.coverAlt[lang]} loading={single ? 'lazy' : 'eager'} fetchpriority={single ? 'auto' : 'high'} class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
     <div class="cover-in">
-      <img src={monoClaro.src} width="400" height="393" alt="" class="cover-mono" />
+      <img src={monoWebp.src} width="400" height="393" alt="" class="cover-mono" loading="lazy" decoding="async" />
       <h1 class="mm-h1">Maison Mariage</h1>
       <p class="tagline" lang="pt">sim, oui, para sempre</p>
     </div>
@@ -89,7 +91,7 @@ const tx = {
 
   <figure class="full"><Picture src={convite} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Invitation « Ana & Pedro » avec la tour Eiffel gravée, enveloppe doublée du motif, sceau de cire ivoire' : '“Ana & Pedro” invitation with an engraved Eiffel Tower, pattern-lined envelope, ivory wax seal'} loading="lazy" class="fill" /><figcaption class="wrap small">{tx.inv}</figcaption></figure>
 
-  <section class="seal" aria-labelledby="mm-seal" style={`background-image:url(${ivoire.src})`}>
+  <section class="seal" aria-labelledby="mm-seal" data-bg={`url(${ivoire.src})`}>
     <div class="seal-pin">
       <h2 id="mm-seal" class="mm-h2 seal-t">{tx.sealT}</h2>
       <Picture src={sceau} formats={['avif']} fallbackFormat="webp" widths={[300, 500]} sizes="(min-width: 900px) 360px, 60vw" alt={fr ? 'Sceau de cire verte au monogramme MM' : 'Green wax seal with the MM monogram'} loading="lazy" class="seal-img" />

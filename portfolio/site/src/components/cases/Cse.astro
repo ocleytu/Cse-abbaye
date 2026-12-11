@@ -2,7 +2,7 @@
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/cormorant-garamond';
 import '@fontsource-variable/eb-garamond';
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import Facts from './Facts.astro';
 import Palette from './Palette.astro';
 import Next from './Next.astro';
@@ -32,7 +32,7 @@ interface Props { lang: Lang; single?: boolean }
 const { lang, single = false } = Astro.props;
 const p = bySlug('cse-abbaye');
 const fr = lang === 'fr';
-const toileUrl = toile.src;
+const toileUrl = (await getImage({ src: toile, format: 'webp', width: 1100, quality: 62 })).src;
 const host = 'hotelabbayecse.netlify.app';
 
 const pages = fr
@@ -50,10 +50,10 @@ const explain = [
   { img: sInfos, t: fr ? 'Infos pratiques' : 'Practical info', d: fr ? 'Temps de travail, compteurs d’heures, santé et sécurité, résultat du sondage du personnel.' : 'Working time, hour counters, health and safety, the staff survey result.', alt: fr ? 'Page Infos pratiques : temps de travail, santé et sécurité, sondage du personnel' : 'Practical info page: working time, health and safety, staff survey' },
 ];
 ---
-<article class="cse" style={`--toile:url(${toileUrl})`}>
+<article class="cse">
   <header class="cover hero">
     <div class="hero-bg" style={`view-transition-name:vt-${p.slug}`}>
-      <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1206]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill" />
+      <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1206]} sizes="100vw" alt={p.coverAlt[lang]} loading={single ? 'lazy' : 'eager'} fetchpriority={single ? 'auto' : 'high'} class="fill" />
     </div>
     <div class="wrap hero-txt">
       {!single && <p class="hero-k">{fr ? 'Le site et le journal du comité des salariés' : 'The staff council’s website and newspaper'}</p>}
@@ -65,7 +65,7 @@ const explain = [
       </div>
     </div>
     <div class="wrap hero-stage">
-      <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager />
+      <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager={!single} />
     </div>
   </header>
 
@@ -201,7 +201,7 @@ const explain = [
   </section>
   <section class="une" aria-label={fr ? 'La une de la Gazette n° 2' : 'Front page of Gazette no. 2'}>
     <div class="une-pin">
-      <div class="toile" aria-hidden="true"></div>
+      <div class="toile" aria-hidden="true" data-bg={`url(${toileUrl})`}></div>
       <figure class="paper">
         <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 1000px) 60vw, 92vw" alt={fr ? 'Une de La Gazette du CSE n° 2, novembre 2026 : titre « Novembre au CSE : ce qui avance pour vous », frise en toile de Jouy et photo aérienne de l’abbaye' : 'Front page of La Gazette du CSE no. 2, November 2026: headline “Novembre au CSE : ce qui avance pour vous”, toile de Jouy frieze and aerial photo of the abbey'} loading="lazy" />
         <div class="paper-stamp"><Stamp shape="rect" rotate={0} name="CSE" place={fr ? 'Élu · 2026' : 'Elected · 2026'} /></div>
@@ -216,7 +216,7 @@ const explain = [
     <h2 id="cse-toile" class="h2 serif">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
     <p class="body">{fr ? 'L’abbaye, ses arches et ses jardins, en vert sur blanc, en frise sous le titre.' : 'The abbey, its arches and gardens, green on white, as a frieze under the masthead.'}</p>
   </section>
-  <div class="toile-band" aria-hidden="true"></div>
+  <div class="toile-band" aria-hidden="true" data-bg={`url(${toileUrl})`}></div>
 
   <!-- 8. Around it -->
 {!single && (<>
@@ -351,7 +351,7 @@ const explain = [
   .gz-intro .body { max-width: 62ch; }
   .une { background: #fff; }
   .une-pin { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 80px var(--g); }
-  .toile { position: absolute; inset: 0; background: var(--toile) center / 560px auto repeat; opacity: .9; }
+  .toile { position: absolute; inset: 0; background: center / 560px auto repeat; opacity: .9; }
   .paper { position: relative; z-index: 1; width: min(100%, 980px); box-shadow: 0 30px 60px -20px rgb(20 54 37 / .45), 0 2px 0 rgb(0 0 0 / .05); transform: rotate(-2.5deg); background: #F7F2E8; }
   .paper :global(img) { display: block; width: 100%; height: auto; }
   @media (max-width: 600px) { .une-pin { padding-inline: 10px; } .paper { width: 100%; } }
@@ -361,7 +361,7 @@ const explain = [
   .gz-site :global(.gz-ph) { width: 240px; justify-self: center; }
   .mot { display: grid; gap: 16px; padding-block: clamp(64px, 10vw, 140px) clamp(32px, 5vw, 64px); }
   @media (min-width: 900px) { .mot { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .toile-band { height: clamp(220px, 34vw, 520px); background: var(--toile) center / auto 100% repeat-x; }
+  .toile-band { height: clamp(220px, 34vw, 520px); background: center / auto 100% repeat-x; }
 
   /* 8. around */
   .around { padding-block: clamp(64px, 10vw, 140px) 0; }

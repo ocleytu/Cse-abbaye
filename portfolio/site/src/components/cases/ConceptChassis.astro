@@ -60,7 +60,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
 ---
 <article class="cc">
   <header class="cover on-dark">
-    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1400]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
+    <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1400]} sizes="100vw" alt={p.coverAlt[lang]} loading={single ? 'lazy' : 'eager'} fetchpriority={single ? 'auto' : 'high'} class="fill cover-img" style={`view-transition-name:vt-${p.slug}`} />
     <div class="cover-txt wrap">
       <div class="cover-logo" set:html={logoWhite} aria-hidden="true"></div>
       <h1 class="display">Concept <br />Chassis</h1>

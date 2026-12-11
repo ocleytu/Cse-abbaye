@@ -44,9 +44,9 @@ const journey = [
     <div class="cover-pin">
       <h1 class="gi-word" aria-label="Ginga">ginga</h1>
       <div class="fan" aria-hidden="true">
-        <span class="ph f1"><Picture src={home} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" /></span>
-        <span class="ph f2" style={`view-transition-name:vt-${p.slug}`}><Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" fetchpriority="high" /></span>
-        <span class="ph f3"><Picture src={profil} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading="eager" /></span>
+        <span class="ph f1"><Picture src={home} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading={single ? 'lazy' : 'eager'} /></span>
+        <span class="ph f2" style={`view-transition-name:vt-${p.slug}`}><Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading={single ? 'lazy' : 'eager'} fetchpriority={single ? 'auto' : 'high'} /></span>
+        <span class="ph f3"><Picture src={profil} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 42vw" alt="" loading={single ? 'lazy' : 'eager'} /></span>
       </div>
       <p class="proto">{fr ? 'Prototype · pas encore lancée' : 'Prototype · not launched yet'}</p>
     </div>

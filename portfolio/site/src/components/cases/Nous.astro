@@ -49,13 +49,13 @@ const features = [
   <header class="cover">
     <div class="glow" aria-hidden="true"></div>
     <div class="cover-in wrap">
-      <Picture src={icon} formats={['webp']} widths={[180, 360]} sizes="120px" alt="" class="icon" loading="eager" />
+      <Picture src={icon} formats={['webp']} widths={[180, 360]} sizes="120px" alt="" class="icon" loading={single ? 'lazy' : 'eager'} />
       <h1 class="word">Nous<span class="dot">.</span></h1>
       {!single && <p class="tag">{fr ? 'Une app pour deux.' : 'An app for two.'}</p>}
     </div>
     <div class="fan" aria-hidden="true">
       <Shot kind="phone" src={missions} alt="" sizes="(min-width: 900px) 260px, 34vw" class="f f1" />
-      <Shot kind="phone" src={accueil} alt="" sizes="(min-width: 900px) 300px, 40vw" class="f f2" eager vt={`vt-${p.slug}`} />
+      <Shot kind="phone" src={accueil} alt="" sizes="(min-width: 900px) 300px, 40vw" class="f f2" eager={!single} vt={`vt-${p.slug}`} />
       <Shot kind="phone" src={budget} alt="" sizes="(min-width: 900px) 260px, 34vw" class="f f3" />
     </div>
   </header>

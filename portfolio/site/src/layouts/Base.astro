@@ -65,6 +65,15 @@ const style = [bg && `--bg:${bg}`, ink && `--ink:${ink}`, accent && `--accent:${
   </main>
   <Footer lang={lang} />
   <script>
+    // Heavy background images load only when their section comes near.
+    {
+      const bgs = document.querySelectorAll<HTMLElement>('[data-bg]');
+      const set = (e: HTMLElement) => { const v = e.dataset.bgVar; if (v) e.style.setProperty(v, e.dataset.bg!); else e.style.backgroundImage = e.dataset.bg!; };
+      if ('IntersectionObserver' in window) {
+        const bo = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { set(x.target as HTMLElement); bo.unobserve(x.target); } }), { rootMargin: '1200px 0px' });
+        bgs.forEach((e) => bo.observe(e));
+      } else bgs.forEach(set);
+    }
     // Reveal on scroll. Skips anything inside pinned/scrubbed scenes, which GSAP drives.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       const pick = '.h1:not(.display), .h2, .lede, .ctx, .cols, .shot, .one-list li, .sv-list li, .steps li, .entries li, figure';

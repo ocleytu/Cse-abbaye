@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].home;
 ---
-<section class="pp-stage" aria-labelledby="pp-title">
+<div class="pp-spacer"><section class="pp-stage" aria-labelledby="pp-title">
   <div class="desk-stamps" aria-hidden="true">
     {projects.map((p, i) => (<Stamp place={p.place[lang]} name={p.name} color={['#1F6B45', '#B21F7B', '#8E44D8', '#253262', '#8A7252'][i]} rotate={[-12, 8, -4, 14, -9][i]} shape={i % 2 ? 'rect' : 'round'} class={`ds ds${i}`} />))}
   </div>
@@ -45,7 +45,7 @@ const t = ui[lang].home;
     </div>
   </div>
   <p class="hint" aria-hidden="true">{t.scrollHint}</p>
-</section>
+</section></div>
 <section class="pp-after wrap" aria-labelledby="mf-title">
   <p class="mf-k" data-rv>{t.heroKick}</p>
   <h2 id="mf-title" class="mf-t" data-rv set:html={hl(t.heroTitle)} />
@@ -157,7 +157,7 @@ const t = ui[lang].home;
         // Wide screens: the passport sits as the right page, then centres as an open spread.
         if (wide) gsap.set(pp, { xPercent: 0 });
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: '.pp-stage', start: 'top top', end: '+=110%', pin: true, scrub: 0.6 },
+          scrollTrigger: { trigger: '.pp-stage', start: 'top top', end: '+=110%', pin: true, pinSpacer: '.pp-spacer', scrub: 0.6 },
         });
         tl.to('.desk-stamps', { opacity: 0.35, duration: 1 }, 0)
           .fromTo(cover, { rotateY: 0 }, { rotateY: -180, ease: 'power2.inOut', duration: 1 }, 0)
