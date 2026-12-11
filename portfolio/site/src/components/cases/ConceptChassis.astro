@@ -82,7 +82,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
 
   <Facts p={p} lang={lang} />
 
-  <section class="site-sec wrap" aria-labelledby="cc-site">
+  {!single && <section class="site-sec wrap" aria-labelledby="cc-site">
     <div class="site-txt">
       <h2 id="cc-site" class="h2">{fr ? 'Le site' : 'The website'}</h2>
       <p class="body">{fr ? 'On choisit sa fenêtre avant de lire quoi que ce soit. En français et en néerlandais, sur téléphone d’abord.' : 'You pick your window before reading anything. In French and Dutch, phone first.'}</p>
@@ -91,7 +91,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
       <Shot src={sHero} alt={fr ? 'Accueil du site Concept Chassis : « Configurez votre châssis », avec choix du matériau, de la couleur et du vitrage' : 'Concept Chassis home page: “Configurez votre châssis”, with material, colour and glazing choices'} url="concept-chassis.netlify.app" class="cc-main" />
       <Shot kind="phone" src={sMHero} alt={fr ? 'Le même accueil sur téléphone' : 'The same home page on a phone'} sizes="220px" class="cc-ph" />
     </div>
-  </section>
+  </section>}
 
   {!single && <section class="logo-sec" aria-labelledby="cc-logo">
     <div class="logo-board grid-paper"><div class="lg" set:html={logoColor} role="img" aria-label="Concept Chassis"></div></div>
@@ -136,7 +136,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   </section>
 )}
 
-  <section class="devis" aria-labelledby="cc-devis">
+  {!single && <section class="devis" aria-labelledby="cc-devis">
     <div class="wrap devis-grid">
       <div class="devis-txt">
         <h2 id="cc-devis" class="h2">{fr ? 'Du configurateur au devis' : 'From configurator to quote'}</h2>
@@ -149,9 +149,9 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
       <Shot src={sMat} alt={fr ? 'Section matériaux : PVC, aluminium et bois comparés' : 'Materials section: PVC, aluminium and wood compared'} title={fr ? 'Les matériaux' : 'Materials'} caption={fr ? 'PVC, aluminium et bois, comparés en phrases courtes.' : 'PVC, aluminium and wood, compared in short sentences.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
       <Shot src={sPrimes} alt={fr ? 'Section primes : Mijn VerbouwPremie, primes RENOLUTION et TVA à 6 %' : 'Grants section: Mijn VerbouwPremie, RENOLUTION grants and 6% VAT'} title={fr ? 'Les primes' : 'Grants'} caption={fr ? 'Les aides à la rénovation en Belgique, expliquées avant la demande de devis.' : 'Belgian renovation grants, explained before the quote request.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
     </div>}
-  </section>
+  </section>}
 
-  <section class="layers" aria-labelledby="cc-lay">
+  {!single && <section class="layers" aria-labelledby="cc-lay">
     <div class="lay-pin">
       <div class="wrap lay-txt"><h2 id="cc-lay" class="h2">{tx.layT}</h2><p class="body">{tx.layP}</p></div>
       <div class="lay-stage">
@@ -159,7 +159,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
         <Picture src={anaOpen} formats={['avif']} fallbackFormat="webp" widths={[500, 997]} sizes="(min-width: 900px) 40vw, 80vw" alt={fr ? 'La même fenêtre ouverte en couches : dormant, vitrage, ouvrant' : 'The same window opened in layers: frame, glazing, sash'} loading="lazy" class="open" />
       </div>
     </div>
-  </section>
+  </section>}
 
   {single && (
     <section class="cc-bento wrap" aria-labelledby="cc-more">
@@ -192,21 +192,6 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
             <Picture src={cat1} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 1000px) 220px, 40vw" alt={fr ? 'Couverture du catalogue Concept Chassis' : 'Concept Chassis catalogue cover'} loading="lazy" class="cat c1" />
             <Picture src={cat3} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 1000px) 220px, 40vw" alt={fr ? 'Page produits du catalogue' : 'Catalogue products page'} loading="lazy" class="cat c2" />
           </div>
-        </div>
-        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
-          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
-          <h3 class="bt-t">{fr ? 'Les produits' : 'Products'}</h3>
-          <div class="bt-bleed"><Shot src={sProd} alt={fr ? 'Section produits : fenêtres, portes, volets' : 'Products section: windows, doors, shutters'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
-        </div>
-        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
-          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
-          <h3 class="bt-t">{fr ? 'PVC, alu ou bois' : 'PVC, aluminium or wood'}</h3>
-          <div class="bt-bleed"><Shot src={sMat} alt={fr ? 'Section matériaux : PVC, aluminium et bois comparés' : 'Materials section: PVC, aluminium and wood compared'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
-        </div>
-        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
-          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
-          <h3 class="bt-t">{fr ? 'Les primes, expliquées' : 'Grants, explained'}</h3>
-          <div class="bt-bleed"><Shot src={sPrimes} alt={fr ? 'Section primes : Mijn VerbouwPremie, primes RENOLUTION et TVA à 6 %' : 'Grants section: Mijn VerbouwPremie, RENOLUTION grants and 6% VAT'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
         </div>
       </div>
     </section>
@@ -413,7 +398,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   });
 
   // The one big motion: the window opens in layers.
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  if (document.querySelector('.lay-pin')) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ scrollTrigger: { trigger: '.lay-pin', start: 'top top', end: '+=120%', pin: true, scrub: 0.6 } })
       .to('.lay-stage .closed', { xPercent: -160, rotateY: 30, opacity: 0, ease: 'power2.in', duration: 1 }, 0)
       .fromTo('.lay-stage .open', { opacity: 0, scale: 0.86, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0)', ease: 'power2.out', duration: 1 }, 0.15);

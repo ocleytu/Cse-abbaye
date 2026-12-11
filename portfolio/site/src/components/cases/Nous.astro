@@ -62,7 +62,7 @@ const features = [
 
   <Facts p={p} lang={lang} />
 
-  {features.map((f, i) => (
+  {(single ? features.slice(0, 2) : features).map((f, i) => (
     <section class={`feat ${i % 2 ? 'rev' : ''}`} aria-labelledby={`nous-f${i}`}>
       <div class="wrap feat-in">
         <div class="feat-txt">

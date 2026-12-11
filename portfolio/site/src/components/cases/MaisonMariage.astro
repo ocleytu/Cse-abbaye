@@ -89,7 +89,7 @@ const tx = {
   </section>
 </>)}
 
-  <figure class="full"><Picture src={convite} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Invitation « Ana & Pedro » avec la tour Eiffel gravée, enveloppe doublée du motif, sceau de cire ivoire' : '“Ana & Pedro” invitation with an engraved Eiffel Tower, pattern-lined envelope, ivory wax seal'} loading="lazy" class="fill" /><figcaption class="wrap small">{tx.inv}</figcaption></figure>
+  {!single && <figure class="full"><Picture src={convite} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Invitation « Ana & Pedro » avec la tour Eiffel gravée, enveloppe doublée du motif, sceau de cire ivoire' : '“Ana & Pedro” invitation with an engraved Eiffel Tower, pattern-lined envelope, ivory wax seal'} loading="lazy" class="fill" /><figcaption class="wrap small">{tx.inv}</figcaption></figure>}
 
   <section class="seal" aria-labelledby="mm-seal" data-bg={`url(${ivoire.src})`}>
     <div class="seal-pin">
@@ -99,10 +99,10 @@ const tx = {
     </div>
   </section>
 
-  <div class="dip">
+  {!single && <div class="dip">
     <figure><Picture src={papelaria} formats={['avif']} fallbackFormat="webp" widths={[650, 1300]} sizes="(min-width: 900px) 50vw, 100vw" alt={fr ? 'Cartes de visite et enveloppes Maison Mariage' : 'Maison Mariage business cards and envelopes'} loading="lazy" class="fill" /><figcaption>{tx.paper}</figcaption></figure>
     <figure><Picture src={caixa} formats={['avif']} fallbackFormat="webp" widths={[550, 1100]} sizes="(min-width: 900px) 50vw, 100vw" alt={fr ? 'Coffret de bienvenue Maison Mariage ouvert sur une table en marbre' : 'Maison Mariage welcome box open on a marble table'} loading="lazy" class="fill" /><figcaption>{tx.box}</figcaption></figure>
-  </div>
+  </div>}
 
 {!single && (<>
   <section class="detail wrap band">
@@ -111,10 +111,10 @@ const tx = {
   </section>
 </>)}
 
-  <section class="sign" aria-labelledby="mm-sign">
+  {!single && <section class="sign" aria-labelledby="mm-sign">
     <Picture src={placa} formats={['avif']} fallbackFormat="webp" widths={[450, 900]} sizes="(min-width: 900px) 45vw, 100vw" alt={fr ? 'Panneau « Bem-vindos » sur un chevalet devant un château, entouré d’hortensias blancs' : '“Bem-vindos” sign on an easel in front of a château, surrounded by white hydrangeas'} loading="lazy" class="sign-img" />
     <div class="sign-txt wrap"><h2 id="mm-sign" class="mm-h2">{tx.signT}</h2><p class="body">{tx.signP}</p></div>
-  </section>
+  </section>}
 
   <section class="web" aria-labelledby="mm-web">
     <div class="wrap web-head">
@@ -126,14 +126,14 @@ const tx = {
       <Shot kind="phone" src={wMHero} alt={fr ? 'Le même accueil sur téléphone' : 'The same home page on a phone'} sizes="220px" class="mm-ph" />
     </div>
 
-    <div class="wrap simu">
+    {!single && <div class="wrap simu">
       <div class="simu-txt">
         <h3 class="mm-h3">{fr ? 'Un simulateur de budget' : 'A budget simulator'}</h3>
         <p class="body">{fr ? 'Invités, saison, style : le site répond par un budget et une formule.' : 'Guests, season, style: the site answers with a budget and a package.'}</p>
         <Shot kind="phone" src={wMSimu} alt={fr ? 'Le simulateur sur téléphone' : 'The simulator on a phone'} sizes="220px" class="mm-ph2" />
       </div>
       <Shot src={wSimu} alt={fr ? 'Simulateur de budget : curseurs d’invités, de saison et de style, et estimation' : 'Budget simulator: sliders for guests, season and style, and the estimate'} sizes="(min-width: 900px) 58vw, 94vw" />
-    </div>
+    </div>}
 
 {!single && (<>
     <div class="wrap web-grid">

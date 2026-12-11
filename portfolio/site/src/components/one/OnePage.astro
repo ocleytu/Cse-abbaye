@@ -31,12 +31,6 @@ const list = projects;
         <p class="one-nm">{p.name}</p>
         <p class="one-n">{pad(i + 1)} / {pad(list.length)} · {p.place[lang]}</p>
       </header>
-      {p.pitch && (
-        <div class="one-pitch wrap" style={`--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl[1] ?? p.pitch.hl[0]};--h3:${p.pitch.hl[2] ?? p.pitch.hl[1] ?? p.pitch.hl[0]}`}>
-          <p class="pitch-k" data-rv><span>{pad(i + 1)}</span>{p.pitch.kick[lang]}</p>
-          <p class="pitch-t" data-rv set:html={hl(p.pitch.text[lang])} />
-        </div>
-      )}
       <AppPreview slug={p.slug} lang={lang} />
       <Case slug={p.slug} lang={lang} single />
     </section>
@@ -57,11 +51,6 @@ const list = projects;
   .one-list small { grid-column: 2; font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); max-width: 60ch; }
   .one-list a:hover b { letter-spacing: -.01em; }
   @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; grid-row: 1; } .one-list small { grid-column: 2 / 4; } }
-  /* Opening statement of each project. */
-  .one-pitch { padding-block: clamp(64px, 9vw, 150px) clamp(40px, 6vw, 96px); display: grid; gap: 22px; }
-  .pitch-k { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 72%, transparent); }
-  .pitch-k span { display: inline-grid; place-items: center; min-width: 38px; height: 26px; padding: 0 10px; border-radius: 99px; background: linear-gradient(90deg, var(--h1), var(--h2)); color: #fff; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-  .pitch-t { font-weight: 700; letter-spacing: -.04em; line-height: 1.02; font-size: clamp(40px, 7.2vw, 116px); max-width: 16ch; text-wrap: balance; }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
   /* Local nav: sticks under the main bar while you read the project. */
   .one-head {
