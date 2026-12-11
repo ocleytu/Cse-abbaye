@@ -7,7 +7,12 @@
 import Home from '../home/Home.astro';
 import Case from '../cases/Case.astro';
 import AppPreview from './AppPreview.astro';
-import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/unbounded';
+import cseMask from '../../assets/cse/logo-mask.png';
+import nousIcon from '../../assets/nous/icon.png';
+import mmCrest from '../../assets/maison-mariage/ecusson-or.png';
+import ccLogo from '../../assets/concept-chassis/logo-blanc.svg?raw';
 import { projects } from '../../data/projects';
 import { ui, hl, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
@@ -17,6 +22,8 @@ const t = ui[lang].home;
 const pad = (n: number) => String(n).padStart(2, '0');
 // Order comes from the data.
 const list = projects;
+// Each project's own mark, for the deck.
+const [nousImg, mmImg] = await Promise.all([getImage({ src: nousIcon, format: 'webp', width: 240 }), getImage({ src: mmCrest, format: 'webp', width: 320 })]);
 ---
 <Home lang={lang} visas={false} servicesFirst>
   <section id="projets" class="one-intro wrap" aria-labelledby="one-title">
@@ -26,9 +33,15 @@ const list = projects;
       {list.map((p, i) => {
         const c = i - (list.length - 1) / 2;
         return (
-          <a class:list={["dk", { r: c > 0 }]} href={`#${p.slug}`} tabindex="-1" style={`--c:${c};--ac:${Math.abs(c)};z-index:${10 - Math.abs(c) * 2}`}>
-            <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[300, 560]} sizes="(min-width: 900px) 240px, 26vw" alt="" loading="lazy" />
-            <span>{p.name}</span>
+          <a class:list={['dk', `dk-${p.slug}`]} href={`#${p.slug}`} tabindex="-1" style={`--c:${c};--ac:${Math.abs(c)};z-index:${10 - Math.abs(c) * 2}`}>
+            <span class="dk-mark">
+              {p.slug === 'cse-abbaye' && (<><i class="m-cse" style={`--q:url(${cseMask.src})`}></i><b class="m-nm serif">CSE de l’Abbaye</b></>)}
+              {p.slug === 'ginga' && <b class="m-gi">ginga</b>}
+              {p.slug === 'nous' && (<><img src={nousImg.src} width="240" height="240" alt="" loading="lazy" decoding="async" class="m-nous" /><b class="m-nm">Nous.</b></>)}
+              {p.slug === 'concept-chassis' && <span class="m-cc" set:html={ccLogo} />}
+              {p.slug === 'maison-mariage' && (<><img src={mmImg.src} width="320" height="320" alt="" loading="lazy" decoding="async" class="m-mm" /><b class="m-nm serif">Maison Mariage</b></>)}
+            </span>
+            <span class="dk-k">{p.pitch?.kick[lang] ?? p.place[lang]}</span>
           </a>
         );
       })}
@@ -64,17 +77,30 @@ const list = projects;
   .one-list a:hover b { letter-spacing: -.01em; }
   @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; grid-row: 1; } .one-list small { grid-column: 2 / 4; } }
   /* The five covers as a deck that fans out in 3D as the section arrives. */
-  .deck { --s: 1; --cw: clamp(84px, 20vw, 240px); position: relative; height: calc(var(--cw) * 1.62); margin: 8px auto 0; width: 100%; perspective: 1600px; perspective-origin: 50% 20%; }
+  .deck { --s: 1; --cw: clamp(68px, 18.5vw, 214px); position: relative; height: calc(var(--cw) * 1.62); margin: 8px auto 0; width: 100%; perspective: 1600px; perspective-origin: 50% 20%; }
   .dk { position: absolute; left: 50%; top: 4%; width: var(--cw); aspect-ratio: 3 / 4; margin-left: calc(var(--cw) / -2); border-radius: clamp(10px, 1.4vw, 18px); overflow: hidden; color: #fff; text-decoration: none;
     transform-origin: 50% 120%;
-    transform: translateX(calc(var(--c) * var(--cw) * .78 * var(--s))) translateY(calc(var(--ac) * var(--cw) * .07 * var(--s))) translateZ(calc(var(--ac) * -60px * var(--s)))
+    transform: translateX(calc(var(--c) * var(--cw) * 1.04 * var(--s))) translateY(calc(var(--ac) * var(--cw) * .07 * var(--s))) translateZ(calc(var(--ac) * -60px * var(--s)))
       rotateY(calc(var(--c) * -16deg * var(--s))) rotateZ(calc(var(--c) * (7deg - 4deg * var(--s))));
     box-shadow: 0 30px 60px -24px rgb(12 13 26 / .45), 0 0 0 1px rgb(12 13 26 / .08); background: #ddd; }
-  .dk :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .dk span { position: absolute; left: 10px; right: 10px; bottom: 10px; font-weight: 600; letter-spacing: -.02em; font-size: clamp(11px, 1.2vw, 15px); padding: 6px 10px; border-radius: 99px; width: fit-content; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: rgb(12 13 26 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .dk.r span { left: auto; right: 10px; }
-  @media (max-width: 640px) { .dk span { display: none; } }
+  .dk { container-type: inline-size; display: grid; grid-template-rows: 1fr auto; background: var(--dbg); color: var(--dink); }
+  .dk-cse-abbaye { --dbg: radial-gradient(120% 90% at 50% 20%, #FFFDF8, #F1E9DA); --dink: #143625; }
+  .dk-ginga { --dbg: radial-gradient(110% 80% at 50% 25%, #3A2C93, #1C1F5E 70%); --dink: #F7F1EA; }
+  .dk-nous { --dbg: radial-gradient(100% 70% at 50% 30%, #1C1430, #000 70%); --dink: #F5F5F7; }
+  .dk-concept-chassis { --dbg: radial-gradient(110% 80% at 50% 25%, #34448A, #253262 70%); --dink: #F4F2EC; }
+  .dk-maison-mariage { --dbg: radial-gradient(110% 80% at 50% 25%, #2F4C28, #1C3018 75%); --dink: #F3EBD8; }
+  .dk-mark { display: grid; place-items: center; align-content: center; gap: 6cqi; padding: 8cqi 8cqi 0; min-height: 0; }
+  .m-cse { width: 52cqi; aspect-ratio: 1; background: currentColor; -webkit-mask: var(--q) center / contain no-repeat; mask: var(--q) center / contain no-repeat; }
+  .m-nm { font-weight: 700; letter-spacing: -.03em; font-size: 11cqi; line-height: 1; text-align: center; }
+  .m-nm.serif { font-family: 'Cormorant Garamond Variable', Garamond, Georgia, serif; font-weight: 600; letter-spacing: -.01em; font-size: 12.5cqi; }
+  .m-gi { font-family: 'Unbounded Variable', system-ui, sans-serif; font-weight: 700; letter-spacing: -.06em; font-size: 18cqi; line-height: 1;
+    background: linear-gradient(90deg, #DA401D, #D7135E 50%, #7D2ACA); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgb(215 19 94 / .35)); }
+  .m-nous { width: 46cqi; height: auto; border-radius: 22%; box-shadow: 0 14px 34px -10px rgb(191 90 242 / .6); }
+  .m-cc { width: 82cqi; display: block; }
+  .m-cc :global(svg) { width: 100%; height: auto; display: block; }
+  .m-mm { width: 62cqi; height: auto; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }
+  .dk-k { margin: 0 8cqi 8cqi; justify-self: center; text-align: center; font-size: max(9px, 5cqi); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .78; text-wrap: balance; line-height: 1.35; max-width: 100%; }
+  @media (max-width: 640px) { .dk-k { display: none; } .dk { grid-template-rows: 1fr; } }
   .dk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(155deg, rgb(255 255 255 / .35), transparent 38%); pointer-events: none; }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
   /* Local nav: sticks under the main bar while you read the project. */

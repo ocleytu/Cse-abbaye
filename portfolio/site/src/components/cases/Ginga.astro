@@ -124,10 +124,10 @@ const journey = [
   .cover-pin { position: relative; height: 100svh; min-height: 620px; display: grid; place-items: center; perspective: 1600px; }
   .gi-word { position: absolute; top: 12%; left: 0; right: 0; text-align: center; font-family: var(--uf); font-weight: 700; letter-spacing: -.05em; line-height: .9;
     font-size: clamp(96px, 26vw, 420px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; }
-  .fan { position: relative; z-index: 1; width: min(88vw, 900px); height: min(62svh, 120vw); margin-top: 18svh; transform-style: preserve-3d; }
+  .fan { position: relative; z-index: 1; width: min(88vw, 900px); height: min(62svh, 100vw); margin-top: 18svh; transform-style: preserve-3d; }
   .ph { display: block; border: clamp(5px, .6vw, 9px) solid #07081F; border-radius: clamp(22px, 2.6vw, 40px); overflow: hidden; background: #07081F; box-shadow: 0 50px 80px -30px rgb(0 0 0 / .7); }
   .ph :global(img) { width: 100%; height: auto; }
-  .fan .ph { position: absolute; left: 50%; top: 0; width: auto; height: 100%; aspect-ratio: 600 / 1298; translate: -50% 0; }
+  .fan .ph { position: absolute; left: 0; right: 0; margin-inline: auto; top: 0; width: auto; height: 100%; aspect-ratio: 600 / 1298; }
   .fan .ph :global(img) { height: 100%; object-fit: cover; }
   .f1 { transform: translateX(-62%) rotateY(28deg) translateZ(-80px); }
   .f3 { transform: translateX(62%) rotateY(-28deg) translateZ(-80px); }
@@ -162,9 +162,12 @@ const journey = [
   gsap.registerPlugin(ScrollTrigger);
   // The one big motion: three screens spread out in perspective.
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // The side phones open as far as the screen allows, so they stay inside the frame.
+    const pw = document.querySelector<HTMLElement>('.fan .f2')?.offsetWidth ?? 300;
+    const spread = Math.round(Math.max(30, Math.min(104, ((innerWidth / 2 - 44 - pw * 0.42) / (pw * 1.49)) * 100)));
     gsap.timeline({ scrollTrigger: { trigger: '.cover-pin', start: 'top top', end: '+=100%', pin: true, scrub: 0.6 } })
-      .fromTo('.f1', { transform: 'translateX(-4%) rotateY(0deg) translateZ(-20px)' }, { transform: 'translateX(-104%) rotateY(34deg) translateZ(-120px)', duration: 1, ease: 'power2.out' }, 0)
-      .fromTo('.f3', { transform: 'translateX(4%) rotateY(0deg) translateZ(-20px)' }, { transform: 'translateX(104%) rotateY(-34deg) translateZ(-120px)', duration: 1, ease: 'power2.out' }, 0)
+      .fromTo('.f1', { transform: 'translateX(-4%) rotateY(0deg) translateZ(-20px)' }, { transform: `translateX(-${spread}%) rotateY(34deg) translateZ(-120px)`, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo('.f3', { transform: 'translateX(4%) rotateY(0deg) translateZ(-20px)' }, { transform: `translateX(${spread}%) rotateY(-34deg) translateZ(-120px)`, duration: 1, ease: 'power2.out' }, 0)
       .fromTo('.f2', { transform: 'translateZ(0) rotateX(0deg)' }, { transform: 'translateZ(60px) rotateX(6deg)', duration: 1 }, 0)
       .to('.gi-word', { yPercent: -18, scale: 0.92, duration: 1 }, 0);
   });

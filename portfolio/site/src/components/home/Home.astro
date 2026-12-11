@@ -25,6 +25,8 @@ const stampNames = ['Cernay', 'Olha o Clic', 'RMT'];
 // The contact orbit: real pieces of the five projects, turning in 3D behind the card.
 const orbitSrc = [cseCover, gazette, giCover, gChat, nousCover, nAgenda, ccCover, w7016, mmConvite, mmPapelaria];
 const orbit = await Promise.all(orbitSrc.map((src) => getImage({ src, format: 'webp', width: 360 })));
+// How each piece sits in its tile: screens and the paper from the top, the window whole.
+const orbitFit = ['50% 50%', '50% 0%', '50% 0%', '50% 0%', '50% 0%', '50% 0%', '50% 50%', 'contain', '50% 50%', '50% 50%'];
 const face = await getImage({ src: portrait, format: 'webp', width: 112 });
 ---
 <Passport lang={lang} />
@@ -62,7 +64,7 @@ const face = await getImage({ src: portrait, format: 'webp', width: 112 });
   <div class="ct-stage" data-orbit-stage>
     <div class="orbit" aria-hidden="true">
       <div class="ring" data-ring style={`--n:${orbit.length}`}>
-        {orbit.map((im, i) => <span class="tile" style={`--i:${i}`} data-tile><img src={im.src} width="360" height="480" alt="" loading="lazy" decoding="async" /></span>)}
+        {orbit.map((im, i) => <span class:list={['tile', { fit: orbitFit[i] === 'contain' }]} style={`--i:${i};--op:${orbitFit[i] === 'contain' ? '50% 50%' : orbitFit[i]}`} data-tile><img src={im.src} width="360" height="480" alt="" loading="lazy" decoding="async" /></span>)}
       </div>
     </div>
 
@@ -122,7 +124,9 @@ const face = await getImage({ src: portrait, format: 'webp', width: 112 });
   .tile { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden;
     transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--cw) * 2.15));
     box-shadow: 0 20px 40px -12px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .25); background: #1a1f6e; }
-  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); display: block; }
+  .tile.fit { background: #F1F0EA; }
+  .tile.fit img { object-fit: contain; padding: 12%; }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / .28), transparent 40%); }
 
   /* The card sits in front of the ring. */
