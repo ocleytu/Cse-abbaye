@@ -190,9 +190,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
   .cl-side { position: relative; display: grid; gap: 14px; padding-block: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px); max-width: 760px; }
   .cl-name { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(48px, 9vw, 128px); line-height: .92; letter-spacing: -.03em; margin: 0; }
   .cl-name a { color: inherit; }
-  .cl-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); }
-  .cl-strip::-webkit-scrollbar { display: none; }
-  @media (min-width: 900px) { .cl-strip { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; gap: 16px; } }
+  .cl-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (min-width: 900px) { .cl-strip { gap: 16px; } }
   .cl-th { position: relative; scroll-snap-align: start; display: block; }
   .cl-th :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; display: block; border-radius: 6px; box-shadow: 0 24px 50px -30px rgb(0 0 0 / .8); }
   .cl-tag { position: absolute; left: 10px; bottom: 10px; background: #fff; color: #0A1530; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; }

@@ -21,7 +21,8 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 * { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
 body {
   background: var(--bg);
   color: var(--ink);
