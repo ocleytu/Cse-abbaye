@@ -110,3 +110,25 @@ ul, ol { list-style: none; }
 @keyframes hl-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .hl { animation: none !important; background-position: 0 0; } }
 @media (forced-colors: active) { .hl { color: CanvasText; background: none; } }
+
+/* Bento grid: rounded tiles of different sizes, product-page style. */
+.bento { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento > .b-wide { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .bento > .b-2 { grid-column: span 2; } .bento > .b-3 { grid-column: span 3; } .bento > .b-4 { grid-column: span 4; } .bento > .b-6, .bento > .b-wide { grid-column: span 6; }
+  .bento > .b-r2 { grid-row: span 2; }
+}
+.bt {
+  position: relative; overflow: hidden; border-radius: 28px; min-height: 260px;
+  padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 8px;
+  background: var(--bt-bg, #fff); color: var(--bt-ink, var(--ink));
+  transition: transform .6s var(--spring), box-shadow .6s var(--spring);
+}
+.bt:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(0 0 0 / .35); }
+.bt-k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bt-k, currentColor); opacity: .85; }
+.bt-t { font-size: clamp(24px, 2.2vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; }
+.bt-p { font-size: 16px; line-height: 1.45; opacity: .78; max-width: 40ch; }
+.bt-m { margin-top: auto; padding-top: 18px; }
+.bt-bleed { margin: auto calc(-1 * clamp(24px, 2.4vw, 36px)) calc(-1 * clamp(24px, 2.4vw, 36px)); padding-top: 22px; }
+.bt-bleed .shot { margin-inline: clamp(24px, 2.4vw, 36px); }

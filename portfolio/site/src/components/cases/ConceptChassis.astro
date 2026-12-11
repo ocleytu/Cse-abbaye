@@ -69,6 +69,17 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     <Stamp place={p.place[lang]} name={p.name} color={p.world.accent} rotate={-12} class="cover-stamp" />
   </header>
 
+  {single && (
+    <section class="cc-stats" aria-label={fr ? 'Le projet en chiffres' : 'The project in numbers'}>
+      <ul class="wrap">
+        <li data-rv><b>2</b><span>{fr ? 'langues, français et néerlandais' : 'languages, French and Dutch'}</span></li>
+        <li data-rv><b>26</b><span>{fr ? 'pages par ville et par produit' : 'pages by town and product'}</span></li>
+        <li data-rv><b>3</b><span>{fr ? 'matériaux au configurateur' : 'materials in the configurator'}</span></li>
+        <li data-rv><b>21<small>s</small></b><span>{fr ? 'de Reel, en deux langues' : 'of Reel, in two languages'}</span></li>
+      </ul>
+    </section>
+  )}
+
   <Facts p={p} lang={lang} />
 
   <section class="site-sec wrap" aria-labelledby="cc-site">
@@ -82,11 +93,11 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     </div>
   </section>
 
-  <section class="logo-sec" aria-labelledby="cc-logo">
+  {!single && <section class="logo-sec" aria-labelledby="cc-logo">
     <div class="logo-board grid-paper"><div class="lg" set:html={logoColor} role="img" aria-label="Concept Chassis"></div></div>
     <div class="logo-board navy"><div class="lg" set:html={logoWhite} aria-hidden="true"></div></div>
     <div class="wrap logo-txt"><h2 id="cc-logo" class="h2">{tx.logoT}</h2><p class="body">{tx.logoP}</p></div>
-  </section>
+  </section>}
 
 {!single && (<>
   <section aria-labelledby="cc-pal">
@@ -100,7 +111,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   </section>
 </>)}
 
-{!single && (
+{(
   <section class="cfg" aria-labelledby="cc-cfg">
     <div class="wrap cfg-grid">
       <div class="cfg-stage" aria-live="polite">
@@ -109,6 +120,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
         ))}
       </div>
       <div class="cfg-ui">
+        <p class="cfg-k">{fr ? 'Essayez' : 'Try it'}</p>
         <h2 id="cc-cfg" class="h2">{tx.cfgT}</h2>
         <p class="body">{tx.cfgP}</p>
         <div class="sw-row" role="radiogroup" aria-labelledby="cc-cfg">
@@ -132,11 +144,11 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
       </div>
       <Shot src={sDevis} alt={fr ? 'Formulaire « Votre projet en quelques lignes », avec la configuration choisie reprise en haut' : '“Votre projet en quelques lignes” form, with the chosen configuration shown at the top'} url="concept-chassis.netlify.app/#devis" sizes="(min-width: 900px) 58vw, 94vw" />
     </div>
-    <div class="wrap cc-trio">
+    {!single && <div class="wrap cc-trio">
       <Shot src={sProd} alt={fr ? 'Section produits : fenêtres, portes, volets' : 'Products section: windows, doors, shutters'} title={fr ? 'Les produits' : 'Products'} caption={fr ? 'Fenêtres, portes et volets, chacun en une phrase.' : 'Windows, doors and shutters, each in one sentence.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
       <Shot src={sMat} alt={fr ? 'Section matériaux : PVC, aluminium et bois comparés' : 'Materials section: PVC, aluminium and wood compared'} title={fr ? 'Les matériaux' : 'Materials'} caption={fr ? 'PVC, aluminium et bois, comparés en phrases courtes.' : 'PVC, aluminium and wood, compared in short sentences.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
       <Shot src={sPrimes} alt={fr ? 'Section primes : Mijn VerbouwPremie, primes RENOLUTION et TVA à 6 %' : 'Grants section: Mijn VerbouwPremie, RENOLUTION grants and 6% VAT'} title={fr ? 'Les primes' : 'Grants'} caption={fr ? 'Les aides à la rénovation en Belgique, expliquées avant la demande de devis.' : 'Belgian renovation grants, explained before the quote request.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
-    </div>
+    </div>}
   </section>
 
   <section class="layers" aria-labelledby="cc-lay">
@@ -149,13 +161,64 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     </div>
   </section>
 
-  <section class="print wrap band" aria-label={tx.catT}>
+  {single && (
+    <section class="cc-bento wrap" aria-labelledby="cc-more">
+      <h2 id="cc-more" class="h2 more-t">{fr ? 'Et tout le reste de la marque.' : 'And the rest of the brand.'}</h2>
+      <div class="bento">
+        <div class="bt b-2 b-r2 bt-reel" style="--bt-bg:#0E1530;--bt-ink:#fff">
+          <p class="bt-k" style="--bt-k:#F3E255">Reel · 21 s</p>
+          <h3 class="bt-t">{fr ? '3 signes qu’il est temps de changer vos châssis' : '3 signs it’s time to replace your windows'}</h3>
+          <div class="bt-m">
+            <div class="reel" data-reel data-src="/video/concept-chassis-reel.mp4" data-auto="">
+              <img src={poster.src} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+              <button type="button" class="play" aria-label={tx.play}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="bt b-2 bt-logo" style="--bt-bg:#34448A;--bt-ink:#fff">
+          <p class="bt-k" style="--bt-k:#F3E255">{fr ? 'Logo' : 'Logo'}</p>
+          <h3 class="bt-t">{fr ? 'Redessiné en vectoriel' : 'Redrawn as vector'}</h3>
+          <div class="bt-m lg" set:html={logoWhite} aria-hidden="true"></div>
+        </div>
+        <div class="bt b-2 bt-logo grid-paper" style="--bt-ink:#253262">
+          <p class="bt-k" style="--bt-k:#4EA850">{fr ? 'Sur fond clair' : 'On light grounds'}</p>
+          <h3 class="bt-t">{fr ? 'En couleur' : 'In colour'}</h3>
+          <div class="bt-m lg" set:html={logoColor} role="img" aria-label="Concept Chassis"></div>
+        </div>
+        <div class="bt b-4 bt-cat" style="--bt-bg:#F3E255;--bt-ink:#253262">
+          <p class="bt-k">{fr ? 'Imprimé' : 'Print'}</p>
+          <h3 class="bt-t">{fr ? 'Un catalogue de 6 pages' : 'A 6-page catalogue'}</h3>
+          <div class="bt-m cats-mini">
+            <Picture src={cat1} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 1000px) 220px, 40vw" alt={fr ? 'Couverture du catalogue Concept Chassis' : 'Concept Chassis catalogue cover'} loading="lazy" class="cat c1" />
+            <Picture src={cat3} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 1000px) 220px, 40vw" alt={fr ? 'Page produits du catalogue' : 'Catalogue products page'} loading="lazy" class="cat c2" />
+          </div>
+        </div>
+        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
+          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
+          <h3 class="bt-t">{fr ? 'Les produits' : 'Products'}</h3>
+          <div class="bt-bleed"><Shot src={sProd} alt={fr ? 'Section produits : fenêtres, portes, volets' : 'Products section: windows, doors, shutters'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
+        </div>
+        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
+          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
+          <h3 class="bt-t">{fr ? 'PVC, alu ou bois' : 'PVC, aluminium or wood'}</h3>
+          <div class="bt-bleed"><Shot src={sMat} alt={fr ? 'Section matériaux : PVC, aluminium et bois comparés' : 'Materials section: PVC, aluminium and wood compared'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
+        </div>
+        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#253262">
+          <p class="bt-k">{fr ? 'Sur le site' : 'On the site'}</p>
+          <h3 class="bt-t">{fr ? 'Les primes, expliquées' : 'Grants, explained'}</h3>
+          <div class="bt-bleed"><Shot src={sPrimes} alt={fr ? 'Section primes : Mijn VerbouwPremie, primes RENOLUTION et TVA à 6 %' : 'Grants section: Mijn VerbouwPremie, RENOLUTION grants and 6% VAT'} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 11" /></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {!single && <section class="print wrap band" aria-label={tx.catT}>
     <figure class="cats">
       <Picture src={cat1} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 900px) 360px, 44vw" alt={fr ? 'Couverture du catalogue Concept Chassis' : 'Concept Chassis catalogue cover'} loading="lazy" class="cat c1" />
       <Picture src={cat3} formats={['avif']} fallbackFormat="webp" widths={[360]} sizes="(min-width: 900px) 360px, 44vw" alt={fr ? 'Page produits du catalogue' : 'Catalogue products page'} loading="lazy" class="cat c2" />
       <figcaption class="small">{tx.catT}</figcaption>
     </figure>
-  </section>
+  </section>}
 
 {!single && (<>
   <figure class="samples">
@@ -164,13 +227,13 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   </figure>
 </>)}
 
-  <section class="reel-sec wrap band" aria-labelledby="cc-reel">
+  {!single && <section class="reel-sec wrap band" aria-labelledby="cc-reel">
     <div class="reel-txt"><h2 id="cc-reel" class="h2">{tx.reelT}</h2><p class="body">{tx.reelP}</p></div>
     <div class="reel" data-reel data-src="/video/concept-chassis-reel.mp4" data-auto={single ? '' : undefined}>
       <img src={poster.src} width="720" height="1280" alt="" loading="lazy" decoding="async" />
       <button type="button" class="play" aria-label={tx.play}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
     </div>
-  </section>
+  </section>}
 
 {!single && (<>
   <section class="ba" aria-labelledby="cc-ba">
@@ -182,7 +245,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   </section>
 </>)}
 
-  <div class="wrap visit-row"><a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir concept-chassis.netlify.app' : 'Open concept-chassis.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="wrap visit-row"><a class="act solid" href={p.url} rel="noopener">{fr ? 'Ouvrir concept-chassis.netlify.app' : 'Open concept-chassis.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 
   {!single && <Next slug={p.slug} lang={lang} />}
 </article>
@@ -240,13 +303,13 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   .sw-r { font: 12px/1.2 var(--mono); color: #4B5578; }
   @media (min-width: 900px) { .cfg-grid { grid-template-columns: 1.1fr .9fr; gap: 6vw; } }
 
-  .layers { background: #fff; color: #253262; }
+  .layers { background: #fff; color: #253262; overflow: clip; }
   .lay-pin { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: clamp(48px, 6vw, 80px); }
   .lay-txt { display: grid; gap: 12px; }
   .lay-stage { position: relative; display: grid; place-items: center; height: 66svh; margin-block: 24px 40px; }
-  .lay-stage > :global(picture) { position: absolute; inset: 0; display: grid; place-items: center; }
-  .lay-stage :global(.closed) { height: 100%; width: 100%; object-fit: contain; }
-  .lay-stage :global(.open) { height: 100%; width: 100%; object-fit: contain; opacity: 0; }
+  .lay-stage > :global(picture) { position: absolute; inset: 0; display: block; }
+  .lay-stage :global(.closed), .lay-stage :global(.open) { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
+  .lay-stage :global(.open) { opacity: 0; }
   @media (min-width: 900px) { .lay-txt { grid-template-columns: 1fr 1fr; gap: 6vw; } .lay-stage { height: 70svh; } }
 
   .print { background: transparent; }
@@ -274,7 +337,36 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   .ba-pair figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
   .ba-pair figcaption { position: absolute; left: 16px; bottom: 14px; background: #253262; color: #fff; padding: 6px 10px; font-weight: 700; }
   @media (min-width: 800px) { .ba-pair { grid-template-columns: 1fr 1fr; } .ba-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .visit-row { padding-block: 24px clamp(64px, 8vw, 120px); }
+  .visit-row { padding-block: 24px clamp(64px, 8vw, 120px); display: flex; justify-content: center; }
+  .visit-row .act.solid { background: #F3E255; border-color: #F3E255; color: #253262; }
+
+  /* One-page: numbers band */
+  .cc-stats { background: #1B2550; padding-block: clamp(56px, 8vw, 110px); }
+  .cc-stats ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); }
+  @media (min-width: 900px) { .cc-stats ul { grid-template-columns: repeat(4, 1fr); } }
+  .cc-stats li { display: grid; gap: 10px; border-top: 1px solid rgb(255 255 255 / .18); padding-top: 18px; }
+  .cc-stats b { font-weight: 800; font-size: clamp(60px, 7.4vw, 116px); line-height: .9; letter-spacing: -.05em; background: linear-gradient(100deg, #F3E255, #7FD1FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cc-stats small { font-size: .4em; letter-spacing: 0; margin-left: .08em; }
+  .cc-stats span { color: rgb(244 242 236 / .78); font-size: clamp(15px, 1.2vw, 18px); max-width: 22ch; }
+
+  /* Configurator */
+  .cfg-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #4EA850; }
+  .cfg-stage { border-radius: 32px; overflow: hidden; background: #EEF2F8; box-shadow: 0 40px 80px -50px rgb(37 50 98 / .5); }
+  .sw { border-radius: 18px; transition: background-color .3s, border-color .3s, transform .4s var(--spring); }
+  .sw:hover { transform: translateY(-2px); }
+  .sw:active { transform: scale(.97); }
+
+  /* One-page: bento */
+  .cc-bento { padding-block: clamp(72px, 10vw, 150px); }
+  .more-t { text-align: center; margin: 0 auto clamp(32px, 5vw, 64px); max-width: 16ch; color: #F4F2EC; }
+  .bt-reel .reel { width: 100%; max-width: 320px; margin-inline: auto; border-radius: 22px; }
+  .bt-logo { min-height: 240px; }
+  .bt-logo .lg { width: min(78%, 260px); align-self: center; }
+  .bt-logo .lg :global(svg) { width: 100%; height: auto; display: block; }
+  .cats-mini { display: flex; justify-content: center; gap: clamp(12px, 3vw, 36px); padding-bottom: 8px; }
+  .cats-mini :global(.cat) { width: min(40vw, 220px); height: auto; box-shadow: 0 24px 40px -20px rgb(0 0 0 / .45); border-radius: 6px; }
+  .cats-mini :global(picture:first-child .cat), .cats-mini > :global(picture:first-child) { transform: rotate(-4deg); }
+  .cats-mini > :global(picture:last-child) { transform: rotate(3deg) translateY(10px); }
 </style>
 
 <script>

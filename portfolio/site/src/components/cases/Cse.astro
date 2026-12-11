@@ -93,11 +93,12 @@ const explain = [
         <p class="small ph-hint" aria-hidden="true">{fr ? 'Faites défiler l’écran' : 'Scroll the screen'}</p>
       </div>
     </div>
-    <ul class="wrap pages" aria-label={fr ? 'Les pages du site' : 'The site’s pages'}>
-      {pages.map(([n, d]) => <li><b>{n}</b>{!single && <span>{d}</span>}</li>)}
-    </ul>
+    {!single && <ul class="wrap pages" aria-label={fr ? 'Les pages du site' : 'The site’s pages'}>
+      {pages.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}
+    </ul>}
   </section>
 
+{!single && (<>
   <!-- 2. Home: what's new + front-page meeting -->
   <section class="home-sec" aria-labelledby="cse-home">
     <div class="wrap two">
@@ -113,6 +114,7 @@ const explain = [
     </div>
 </>)}
   </section>
+</>)}
 
   <!-- 3. The request flow -->
   <section class="req on-dark" aria-labelledby="cse-req">
@@ -138,6 +140,41 @@ const explain = [
 </>)}
   </section>
 
+  {single && (
+    <section class="cse-bento wrap" aria-labelledby="cse-more">
+      <p class="kick">{fr ? 'Le site, en détail' : 'The site, in detail'}</p>
+      <h2 id="cse-more" class="h2 serif more-t">{fr ? 'Tout expliquer, en phrases simples.' : 'Explain everything, in plain words.'}</h2>
+      <div class="bento">
+        <div class="bt b-4" style="--bt-bg:#143625;--bt-ink:#F7F2E8">
+          <p class="bt-k" style="--bt-k:#C9B27A">{fr ? 'Accueil' : 'Home'}</p>
+          <h3 class="bt-t serif">{fr ? 'Les nouveautés en tête' : 'What’s new comes first'}</h3>
+          <p class="bt-p">{fr ? 'Puis la dernière réunion : obtenu, demandé, à l’étude.' : 'Then the last meeting: obtained, requested, under review.'}</p>
+          <div class="bt-bleed"><Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} sizes="(min-width: 1000px) 56vw, 90vw" ratio="16 / 9" /></div>
+        </div>
+        <div class="bt b-2 bt-rub" style="--bt-bg:#EFE7D6;--bt-ink:#143625">
+          <p class="bt-k">{fr ? 'Rubriques' : 'Sections'}</p>
+          <p class="rub-n">{pages.length}</p>
+          <ul class="rub" aria-label={fr ? 'Les pages du site' : 'The site’s pages'}>{pages.map(([n]) => <li>{n}</li>)}</ul>
+        </div>
+        {explain.slice(0, 2).map((e) => (
+          <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#143625">
+            <p class="bt-k" style="--bt-k:#526A50">{fr ? 'Page' : 'Page'}</p>
+            <h3 class="bt-t serif">{e.t}</h3>
+            <p class="bt-p">{e.d}</p>
+            <div class="bt-bleed"><Shot src={e.img} alt={e.alt} url={host} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 12" /></div>
+          </div>
+        ))}
+        <div class="bt b-2" style="--bt-bg:#fff;--bt-ink:#143625">
+          <p class="bt-k" style="--bt-k:#526A50">{fr ? 'Recherche' : 'Search'}</p>
+          <h3 class="bt-t serif">{fr ? 'Une recherche qui répond' : 'A search that answers'}</h3>
+          <p class="bt-p">{fr ? 'Résultats triés par page, résumé en tête.' : 'Results sorted by page, summary on top.'}</p>
+          <div class="bt-bleed"><Shot src={sSearch} alt={fr ? 'Recherche du mot « heures » : onglets par page, résumé « Réponse du CSE » et résultats' : 'Search for “heures”: tabs by page, a “Réponse du CSE” summary and results'} url={`${host}/#recherche`} sizes="(min-width: 1000px) 28vw, 90vw" ratio="16 / 12" /></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+{!single && (<>
   <!-- 4. Explain everything -->
   <section class="explain" aria-labelledby="cse-exp">
     <div class="wrap">
@@ -157,6 +194,7 @@ const explain = [
       </div>
     </div>
   </section>
+</>)}
 
 {!single && (<>
   <!-- 5. Bilingual -->
@@ -212,10 +250,10 @@ const explain = [
     <Shot src={sGazette} alt={fr ? 'La Gazette sur le site : le bilan en un coup d’œil et les articles en texte' : 'The Gazette on the site: the summary at a glance and the articles as text'} url={`${host}/#gazette`} sizes="(min-width: 900px) 60vw, 94vw" ratio="2880 / 2600" title={fr ? 'La Gazette sur le site' : 'The Gazette on the site'} caption={fr ? 'Le bilan, puis chaque article, filtrable par sujet.' : 'The summary, then each article, filterable by topic.'} />
     <Shot kind="phone" src={mGazette} alt={fr ? 'La Gazette sur téléphone' : 'The Gazette on a phone'} sizes="240px" class="gz-ph" />
   </section>
-  <section class="mot wrap" aria-labelledby="cse-toile">
+  {!single && <section class="mot wrap" aria-labelledby="cse-toile">
     <h2 id="cse-toile" class="h2 serif">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
     <p class="body">{fr ? 'L’abbaye, ses arches et ses jardins, en vert sur blanc, en frise sous le titre.' : 'The abbey, its arches and gardens, green on white, as a frieze under the masthead.'}</p>
-  </section>
+  </section>}
   <div class="toile-band" aria-hidden="true" data-bg={`url(${toileUrl})`}></div>
 
   <!-- 8. Around it -->
@@ -283,6 +321,15 @@ const explain = [
     .site-head { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 8vw; align-items: center; }
     .site-head .st-phone { margin-top: 0; }
   }
+  .cse-bento { padding-block: clamp(72px, 10vw, 150px); display: grid; gap: 14px; }
+  .cse-bento .kick { text-align: center; }
+  .cse-bento .more-t { text-align: center; margin: 0 auto clamp(28px, 4vw, 56px); max-width: 18ch; color: #143625; }
+  .bt .serif, .bt-t.serif { font-family: var(--serif-news); font-weight: 500; letter-spacing: -.02em; }
+  .bt-rub { justify-content: flex-start; }
+  .rub-n { font-family: var(--serif-news); font-size: clamp(88px, 9vw, 150px); line-height: .85; letter-spacing: -.05em; }
+  .rub { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; }
+  .rub li { font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 99px; background: #fff; }
+  .rub li:nth-child(3n+1) { background: #143625; color: #F7F2E8; }
   .pages { list-style: none; padding-block: 0; margin-top: clamp(80px, 9vw, 140px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
   .pages li { display: grid; gap: 4px; align-content: start; padding: 22px 22px 24px; border-radius: 22px; background: #EFE7D6; transition: transform .5s var(--spring), background-color .3s; }
   .pages li:hover { transform: translateY(-3px); background: #E9DFCA; }
