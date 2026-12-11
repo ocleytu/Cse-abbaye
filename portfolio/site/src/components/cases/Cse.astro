@@ -8,7 +8,7 @@ import Palette from './Palette.astro';
 import Next from './Next.astro';
 import Shot from './Shot.astro';
 import Stamp from '../Stamp.astro';
-import CseStage3D from './CseStage3D.astro';
+import CseLive from './CseLive.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import gazette from '../../assets/cse/gazette-p1.png';
@@ -53,25 +53,24 @@ const explain = [
 ];
 ---
 <article class="cse">
-  <header class="cover hero">
+  <header class:list={['cover hero', { 'hero-s': single }]}>
     <div class="hero-bg" style={`view-transition-name:vt-${p.slug}`}>
       <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1206]} sizes="100vw" alt={p.coverAlt[lang]} loading={single ? 'lazy' : 'eager'} fetchpriority={single ? 'auto' : 'high'} class="fill" />
     </div>
     <div class="wrap hero-txt">
       {!single && <p class="hero-k">{fr ? 'Le site et le journal du comité des salariés' : 'The staff council’s website and newspaper'}</p>}
       <h1 class="title">{fr ? 'CSE de l’Abbaye' : 'The Abbey staff council'}</h1>
-      {!single && <p class="hero-line">{fr ? 'Tout ce que fait le CSE, sur le téléphone de chaque salarié.' : 'Everything the staff council does, on every employee’s phone.'}</p>}
+      {<p class="hero-line">{fr ? 'Tout ce que fait le CSE, sur le téléphone de chaque salarié.' : 'Everything the staff council does, on every employee’s phone.'}</p>}
       <div class="hero-acts">
         <a class="act solid" href={p.url} rel="noopener">{fr ? 'Ouvrir le site' : 'Open the site'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <a class="act" href="#cse-gz">{fr ? 'Voir la Gazette' : 'See the Gazette'}</a>
       </div>
     </div>
-    <div class="wrap hero-stage">
-      {single
-        ? <Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} class="hero-shot" />
-        : <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager />}
-    </div>
+    {!single && <div class="wrap hero-stage">
+      {<Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager />}
+    </div>}
   </header>
+  {single && <CseLive lang={lang} />}
 
   <section class="stats wrap" aria-label={fr ? 'Le site en quelques chiffres' : 'The site in a few numbers'}>
     <ul>
@@ -84,7 +83,6 @@ const explain = [
 
   <Facts p={p} lang={lang} titleFont="var(--serif-news)" />
 
-  {single && <CseStage3D lang={lang} />}
 
   <!-- 1. The site -->
   {!single && <section class="site" aria-labelledby="cse-site">
@@ -268,6 +266,9 @@ const explain = [
   .hero-line { font-size: clamp(19px, 2vw, 28px); line-height: 1.3; letter-spacing: -.01em; max-width: 30ch; opacity: .92; text-wrap: balance; }
   .hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; --accent: #F7F2E8; }
   .hero-acts .solid { color: #0F2A1A; }
+  .hero-s { background: #0F2A1A; padding-bottom: clamp(56px, 8vw, 110px); }
+  .hero-s .hero-bg { inset: 0; }
+  .hero-s .hero-bg::after { background: linear-gradient(180deg, rgb(15 42 26 / .5), rgb(15 42 26 / .7) 55%, #0F2A1A 100%); }
   .hero-stage { position: relative; margin-top: clamp(48px, 6vw, 88px); max-width: 1240px; }
   .hero :global(.hero-shot) { --shot-shadow: 0 60px 120px -40px rgb(0 0 0 / .6); }
 
