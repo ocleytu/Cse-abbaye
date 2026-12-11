@@ -29,8 +29,8 @@ import wFoot from '../../assets/maison-mariage/site-footer.webp';
 import wMHero from '../../assets/maison-mariage/site-m-hero.webp';
 import wMSimu from '../../assets/maison-mariage/site-m-simu.webp';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; single?: boolean }
+const { lang, single = false } = Astro.props;
 const p = bySlug('maison-mariage');
 const fr = lang === 'fr';
 const serif = "'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif";
@@ -141,7 +141,7 @@ const tx = {
     </figure>
   </section>
 
-  <Next slug={p.slug} lang={lang} />
+  {!single && <Next slug={p.slug} lang={lang} />}
 </article>
 
 <style>

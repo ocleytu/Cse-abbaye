@@ -1,12 +1,12 @@
 ---
 import { ui, homePath, type Lang } from '../data/i18n';
-interface Props { lang: Lang; altPath: string }
-const { lang, altPath } = Astro.props;
+interface Props { lang: Lang; altPath: string; onePage?: boolean }
+const { lang, altPath, onePage = false } = Astro.props;
 const t = ui[lang];
-const h = homePath(lang);
+const h = onePage ? '' : homePath(lang);
 ---
 <header class="nav">
-  <a class="brand" href={h} aria-label="Cleyton Silva">Cleyton.</a>
+  <a class="brand" href={h || '#main'} aria-label="Cleyton Silva">Cleyton.</a>
   <nav aria-label={lang === 'fr' ? 'Principale' : 'Main'}>
     <ul>
       <li><a href={`${h}#projets`}>{t.nav.work}</a></li>

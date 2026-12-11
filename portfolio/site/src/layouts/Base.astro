@@ -19,8 +19,10 @@ interface Props {
   ink?: string;
   accent?: string;
   navInk?: string;
+  /** Everything on one scrolling page: nav links stay on the page. */
+  onePage?: boolean;
 }
-const { lang, title, description, altPath, og = '/og/home.jpg', bg, ink, accent, navInk } = Astro.props;
+const { lang, title, description, altPath, og = '/og/home.jpg', bg, ink, accent, navInk, onePage = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -57,7 +59,7 @@ const style = [bg && `--bg:${bg}`, ink && `--ink:${ink}`, accent && `--accent:${
 </head>
 <body style={style}>
   <a class="skip" href="#main">{t.skip}</a>
-  <Nav lang={lang} altPath={altPath} />
+  <Nav lang={lang} altPath={altPath} onePage={onePage} />
   <main id="main">
     <slot />
   </main>

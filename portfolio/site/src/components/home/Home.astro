@@ -4,14 +4,15 @@ import Visas from './Visas.astro';
 import Stamp from '../Stamp.astro';
 import Asterisk from '../Asterisk.astro';
 import { ui, EMAIL, INSTAGRAM, type Lang } from '../../data/i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; anchors?: boolean }
+const { lang, anchors = false } = Astro.props;
 const t = ui[lang].home;
 const stampColors = ['#141DBE', '#B3261E', '#1F6B45'];
 const stampNames = ['Cernay', 'Olha o Clic', 'RMT'];
 ---
 <Passport lang={lang} />
-<Visas lang={lang} />
+<Visas lang={lang} anchors={anchors} />
+<slot />
 
 <section class="services wrap band" aria-labelledby="sv-title">
   <h2 id="sv-title" class="h2">{t.servicesTitle}</h2>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import OnePage from '../../components/one/OnePage.astro';
+import { ui } from '../../data/i18n';
+const t = ui.en.home;
+---
+<Base lang="en" title={t.title} description={t.description} altPath="/fr/tout/" navInk="var(--ink)" onePage>
+  <OnePage lang="en" />
+</Base>

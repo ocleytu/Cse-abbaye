@@ -21,11 +21,11 @@ import cseSite from '../../assets/cse/site-hero.webp';
 import cseM from '../../assets/cse/site-m-res.webp';
 import ccLogoWhite from '../../assets/concept-chassis/logo-blanc.svg?raw';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; anchors?: boolean }
+const { lang, anchors = false } = Astro.props;
 const t = ui[lang].home;
 const cc = bySlug('concept-chassis'), mm = bySlug('maison-mariage'), gi = bySlug('ginga'), cl = bySlug('cleuber-carlos'), cse = bySlug('cse-abbaye');
-const href = (s: string) => projectPath(lang, s);
+const href = (s: string) => (anchors ? `#${s}` : projectPath(lang, s));
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 ---
 <section id="projets" class="visas" aria-labelledby="visas-title">

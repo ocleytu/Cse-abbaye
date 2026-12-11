@@ -28,8 +28,8 @@ import mDemande from '../../assets/cse/site-m-demande.webp';
 import mRes from '../../assets/cse/site-m-res.webp';
 import mGazette from '../../assets/cse/site-m-gazette.webp';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; single?: boolean }
+const { lang, single = false } = Astro.props;
 const p = bySlug('cse-abbaye');
 const fr = lang === 'fr';
 const toileUrl = toile.src;
@@ -216,7 +216,7 @@ const explain = [
     <a class="act" href={p.url} rel="noopener">{fr ? `Ouvrir ${host}` : `Open ${host}`}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </section>
 
-  <Next slug={p.slug} lang={lang} />
+  {!single && <Next slug={p.slug} lang={lang} />}
 </article>
 
 <style>
@@ -361,8 +361,8 @@ const explain = [
   // The one big motion: the Gazette's front page rises and settles flat on the toile.
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ scrollTrigger: { trigger: '.une-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.6 } })
-      .fromTo('.paper', { yPercent: 70, rotate: 7, scale: 0.86 }, { yPercent: 0, rotate: 0, scale: 1, ease: 'power2.out', duration: 1 }, 0)
-      .fromTo('.toile', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
-      .fromTo('.paper-stamp', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, ease: 'back.out(2)', duration: 0.25 }, 0.8);
+      .fromTo('.une-pin .paper', { yPercent: 70, rotate: 7, scale: 0.86 }, { yPercent: 0, rotate: 0, scale: 1, ease: 'power2.out', duration: 1 }, 0)
+      .fromTo('.une-pin .toile', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
+      .fromTo('.une-pin .paper-stamp', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, ease: 'back.out(2)', duration: 0.25 }, 0.8);
   });
 </script>

@@ -1,0 +1,34 @@
+---
+/** The whole portfolio on one scrolling page: home, the five case studies in turn, then services, path and contact. */
+import Home from '../home/Home.astro';
+import Case from '../cases/Case.astro';
+import { projects } from '../../data/projects';
+import type { Lang } from '../../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const top = lang === 'fr' ? 'Retour aux projets' : 'Back to projects';
+---
+<Home lang={lang} anchors>
+  {projects.map((p, i) => (
+    <section id={p.slug} class="one-case" aria-label={p.name} style={`--bg:${p.world.bg};--ink:${p.world.ink};--accent:${p.world.accent}`}>
+      <Case slug={p.slug} lang={lang} single />
+      <p class="one-back"><a href="#projets">{top}</a><span aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span></p>
+    </section>
+  ))}
+</Home>
+<style>
+  .one-case { background: var(--bg); color: var(--ink); position: relative; }
+  .one-back { display: flex; justify-content: space-between; gap: 16px; padding: 18px var(--g) 22px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-weight: 600; font-size: 15px; }
+  .one-back a { display: inline-flex; align-items: center; min-height: 44px; }
+  .one-back span { font-family: var(--mono); font-weight: 400; align-self: center; }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  // Five pinned sections share one long page: when anything above them changes height
+  // (lazy images, content-visibility), recompute the pin positions.
+  let t: number | undefined;
+  const refresh = () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 150); };
+  new ResizeObserver(refresh).observe(document.querySelector('main') ?? document.body);
+  window.addEventListener('load', refresh);
+</script>

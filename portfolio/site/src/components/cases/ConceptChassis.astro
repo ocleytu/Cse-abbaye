@@ -29,8 +29,8 @@ import sDevis from '../../assets/concept-chassis/site-devis.webp';
 import sPrimes from '../../assets/concept-chassis/site-primes.webp';
 import sMHero from '../../assets/concept-chassis/site-m-hero.webp';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; single?: boolean }
+const { lang, single = false } = Astro.props;
 const p = bySlug('concept-chassis');
 const fr = lang === 'fr';
 const tx = {
@@ -176,7 +176,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
 
   <div class="wrap visit-row"><a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir concept-chassis.netlify.app' : 'Open concept-chassis.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 
-  <Next slug={p.slug} lang={lang} />
+  {!single && <Next slug={p.slug} lang={lang} />}
 </article>
 
 <style>
