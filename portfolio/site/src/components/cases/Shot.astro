@@ -1,0 +1,57 @@
+---
+/**
+ * A capture of a real page, framed as a browser window or a phone.
+ * Used by the case studies to show the sites as they are online.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  kind?: 'browser' | 'phone';
+  url?: string;
+  sizes?: string;
+  widths?: number[];
+  /** Crop the capture to this aspect ratio, from the top. */
+  ratio?: string;
+  caption?: string;
+  title?: string;
+  class?: string;
+  eager?: boolean;
+  vt?: string;
+}
+const { src, alt, kind = 'browser', url, sizes = '(min-width: 1200px) 1100px, 94vw', widths, ratio, caption, title, class: cls = '', eager = false, vt } = Astro.props;
+const w = widths ?? (kind === 'phone' ? [390, 780] : [700, 1400, 2200]);
+---
+<figure class={`shot shot-${kind} ${cls}`}>
+  <div class="frame">
+    {kind === 'browser' && (
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i>{url && <span>{url}</span>}</div>
+    )}
+    <div class="scr" style={[ratio ? `aspect-ratio:${ratio}` : '', vt ? `view-transition-name:${vt}` : ''].filter(Boolean).join(';')}>
+      <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={w} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+    </div>
+  </div>
+  {(caption || title) && (
+    <figcaption>{title && <b>{title}</b>}{caption && <span>{caption}</span>}</figcaption>
+  )}
+</figure>
+
+<style>
+  .shot { margin: 0; min-width: 0; }
+  .frame { position: relative; overflow: hidden; background: #fff; }
+  .shot-browser .frame { border-radius: 10px; box-shadow: var(--shot-shadow, 0 40px 80px -44px rgb(0 0 0 / .55)), 0 0 0 1px var(--shot-line, rgb(0 0 0 / .08)); }
+  .chrome { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: var(--shot-chrome, #ECEDEF); }
+  .chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgb(0 0 0 / .16); flex: none; }
+  .chrome span { margin-left: 8px; font: 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; color: #4A4F5C; background: #fff; border-radius: 99px; padding: 1px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .scr { overflow: hidden; }
+  .scr :global(img) { display: block; width: 100%; height: auto; }
+  .scr[style*='aspect-ratio'] :global(img) { height: 100%; object-fit: cover; object-position: top; }
+  .shot-phone .frame { background: #07080C; padding: 9px; border-radius: 36px; box-shadow: var(--shot-shadow, 0 40px 70px -30px rgb(0 0 0 / .6)), inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+  .shot-phone .scr { border-radius: 27px; aspect-ratio: 390 / 844; background: #fff; }
+  .shot-phone .scr :global(img) { height: 100%; object-fit: cover; object-position: top; }
+  figcaption { display: grid; gap: 4px; margin-top: 14px; max-width: 56ch; }
+  figcaption b { font-size: 17px; }
+  figcaption span { opacity: .82; line-height: 1.5; }
+</style>

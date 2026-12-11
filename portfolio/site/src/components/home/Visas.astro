@@ -17,6 +17,8 @@ import clSearch from '../../assets/cleuber-carlos/site-search.webp';
 import clDocs from '../../assets/cleuber-carlos/site-docs.webp';
 import toile from '../../assets/cse/toile.webp';
 import gazette from '../../assets/cse/gazette.webp';
+import cseSite from '../../assets/cse/site-hero.webp';
+import cseM from '../../assets/cse/site-m-res.webp';
 import ccLogoWhite from '../../assets/concept-chassis/logo-blanc.svg?raw';
 
 interface Props { lang: Lang }
@@ -106,12 +108,13 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
     </div>
   </article>
 
-  <!-- CSE: gazette taped on toile de Jouy -->
+  <!-- CSE: the site in front, the gazette taped behind, on toile de Jouy -->
   <article class="v v-cse" style={`--bg:${cse.world.bg};--ink:${cse.world.ink};--accent:${cse.world.accent}`}>
     <div class="cse-toile" style={`background-image:url(${toile.src})`}>
-      <a class="cse-paper" href={href(cse.slug)} tabindex="-1" aria-hidden="true">
-        <span class="tape t1"></span><span class="tape t2"></span>
-        <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 900px) 56vw, 92vw" alt="" loading="lazy" style={`view-transition-name:vt-${cse.slug}`} />
+      <a class="cse-set" href={href(cse.slug)} tabindex="-1" aria-hidden="true">
+        <span class="cse-paper"><span class="tape t1"></span><Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 900px) 34vw, 60vw" alt="" loading="lazy" /></span>
+        <span class="cse-web"><span class="cse-bar"><i></i><i></i><i></i><b>hotelabbayecse.netlify.app</b></span><Picture src={cseSite} formats={['avif']} fallbackFormat="webp" widths={[700, 1400]} sizes="(min-width: 900px) 62vw, 92vw" alt="" loading="lazy" style={`view-transition-name:vt-${cse.slug}`} /></span>
+        <span class="cse-ph"><Picture src={cseM} formats={['webp']} widths={[390]} sizes="200px" alt="" loading="lazy" /></span>
       </a>
     </div>
     <div class="wrap v-body cse-body">
@@ -204,11 +207,19 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l
 
   /* CSE */
   .cse-toile { content-visibility: auto; contain-intrinsic-size: auto 900px; background-size: 520px auto; background-repeat: repeat; padding: clamp(48px, 9vw, 140px) var(--g); display: grid; place-items: center; }
-  .cse-paper { position: relative; display: block; width: min(92%, 980px); transform: rotate(-2.2deg); box-shadow: 0 30px 50px -24px rgb(31 51 38 / .55); background: #fff; }
-  .cse-paper :global(img) { width: 100%; height: auto; }
-  .tape { position: absolute; z-index: 1; width: 22%; height: 9%; background: rgb(244 239 227 / .82); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
-  .t1 { left: -4%; top: -3%; transform: rotate(-24deg); }
-  .t2 { right: -4%; top: -3%; transform: rotate(22deg); }
+  .cse-set { position: relative; display: block; width: min(100%, 1180px); padding: 6% 0 4% 0; }
+  .cse-paper { position: absolute; left: 0; top: 0; width: 40%; transform: rotate(-4deg); box-shadow: 0 30px 50px -24px rgb(31 51 38 / .55); background: #fff; }
+  .cse-paper :global(img) { display: block; width: 100%; height: auto; }
+  .cse-web { position: relative; z-index: 1; display: block; width: 78%; margin-left: auto; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 40px 70px -30px rgb(20 54 37 / .6), 0 0 0 1px rgb(20 54 37 / .12); }
+  .cse-web :global(img) { display: block; width: 100%; height: auto; }
+  .cse-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; background: #ECEDEF; }
+  .cse-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(0 0 0 / .16); }
+  .cse-bar b { margin-left: 8px; font: 400 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; color: #4A4F5C; background: #fff; border-radius: 99px; padding: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cse-ph { position: absolute; z-index: 2; right: -1%; bottom: -6%; width: 17%; background: #07080C; padding: .6%; border-radius: 22px; box-shadow: 0 30px 50px -20px rgb(0 0 0 / .55); }
+  .cse-ph :global(img) { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 17px; }
+  @media (max-width: 700px) { .cse-web { width: 92%; } .cse-paper { width: 52%; } .cse-ph { width: 26%; border-radius: 16px; } .cse-ph :global(img) { border-radius: 12px; } .cse-bar b { display: none; } }
+  .tape { position: absolute; z-index: 1; width: 30%; height: 7%; background: rgb(244 239 227 / .82); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+  .t1 { left: -6%; top: -2%; transform: rotate(-24deg); }
   .cse-body { position: relative; }
   .cse-body :global(.cse-stamp) { position: relative; width: clamp(150px, 16vw, 230px); }
   @media (min-width: 900px) { .cse-body { grid-template-columns: 1.4fr 1fr auto; gap: 5vw; } }

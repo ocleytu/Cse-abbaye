@@ -8,6 +8,14 @@ import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import home from '../../assets/ginga/ginga-home.webp';
 import profil from '../../assets/ginga/ginga-profil.webp';
+import Shot from './Shot.astro';
+import gLanding from '../../assets/ginga/g-landing.webp';
+import gCriar from '../../assets/ginga/g-criar.webp';
+import gCartes from '../../assets/ginga/g-cartes.webp';
+import gJour from '../../assets/ginga/g-profil-jour.webp';
+import gChat from '../../assets/ginga/g-chat.webp';
+import gRdv from '../../assets/ginga/g-rdv.webp';
+import gAmis from '../../assets/ginga/g-amis.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +28,15 @@ const screens = [
   { img: p.cover, t: fr ? 'Les profils du jour' : 'Today’s profiles', d: fr ? 'Trois cartes par jour, avec ce que vous avez en commun et le parcours de chacun : d’où il vient, depuis quand il est en Europe.' : 'Three cards a day, with what you share and each person’s route: where they’re from, how long they’ve been in Europe.', alt: fr ? 'Écran « Seus perfis de hoje » : carte de profil vérifiée de Beatriz, 32 ans' : '“Seus perfis de hoje” screen: Beatriz, 32, verified profile card' },
   { img: home, t: fr ? 'Conversations et rendez-vous' : 'Chats and dates', d: fr ? 'Chaque match a une semaine pour proposer un rendez-vous. Après, l’app demande s’il a eu lieu.' : 'Each match has one week to suggest a date. Afterwards, the app asks whether it happened.', alt: fr ? 'Écran « Suas conversas » : cartes du jour, rendez-vous, match qui expire dans 6 jours' : '“Suas conversas” screen: today’s cards, dates, a match expiring in 6 days' },
   { img: profil, t: fr ? 'Profil et confiance' : 'Profile and trust', d: fr ? 'Un indice de confiance visible : identité vérifiée, temps de réponse, rendez-vous honorés.' : 'A visible trust score: verified identity, response time, dates kept.', alt: fr ? 'Écran « Perfil e confiança » : indice de confiance 92 %, badges, rendez-vous réalisés' : '“Perfil e confiança” screen: 92% trust score, badges, dates kept' },
+];
+const journey = [
+  { img: gLanding, t: fr ? 'La promesse' : 'The promise', d: fr ? '« Menos swipes. Mais encontros de verdade. »' : '“Menos swipes. Mais encontros de verdade.”', alt: fr ? 'Page d’accueil : « Menos swipes. Mais encontros de verdade. »' : 'Landing page: “Menos swipes. Mais encontros de verdade.”' },
+  { img: gCriar, t: fr ? 'Créer son profil' : 'Create a profile', d: fr ? 'Cinq étapes courtes, la première : « Quem é você? »' : 'Five short steps, the first: “Quem é você?”', alt: fr ? 'Création du profil, étape 1 sur 5 : « Quem é você? »' : 'Profile creation, step 1 of 5: “Quem é você?”' },
+  { img: gCartes, t: fr ? 'Trois cartes' : 'Three cards', d: fr ? 'Les profils du jour arrivent face cachée. L’app explique pourquoi il n’y en a que trois.' : 'Today’s profiles arrive face down. The app explains why there are only three.', alt: fr ? 'Trois cartes retournées et la question « Por que só 3? »' : 'Three face-down cards and the question “Por que só 3?”' },
+  { img: gJour, t: fr ? 'Un parcours' : 'A route', d: fr ? 'Chaque profil montre sa route de vie, par exemple de Belo Horizonte à Paris.' : 'Each profile shows its life route, for example from Belo Horizonte to Paris.', alt: fr ? 'Profil de Beatriz, 32 ans, avec sa « Rota de vida » BH → Paris' : 'Beatriz, 32, with her “Rota de vida” BH → Paris' },
+  { img: gChat, t: fr ? 'Sept jours' : 'Seven days', d: fr ? 'La conversation affiche le temps qui reste pour proposer un rendez-vous, avec un lieu et une heure.' : 'The chat shows the time left to suggest a date, with a place and a time.', alt: fr ? 'Conversation : « Faltam 6 dias para marcar o encontro » et une proposition samedi 15 h' : 'Chat: “Faltam 6 dias para marcar o encontro” and a Saturday 3 pm proposal' },
+  { img: gRdv, t: fr ? 'Après' : 'Afterwards', d: fr ? 'L’app demande si le rendez-vous a eu lieu. La réponse nourrit l’indice de confiance.' : 'The app asks whether the date happened. The answer feeds the trust score.', alt: fr ? 'Écran « O encontro aconteceu? »' : '“O encontro aconteceu?” screen' },
+  { img: gAmis, t: fr ? 'Les amis' : 'Friends', d: fr ? 'Inviter des amis débloque plus de conversations, pas plus de swipes.' : 'Inviting friends unlocks more chats, not more swiping.', alt: fr ? 'Écran « Convide amigos, converse com mais gente »' : '“Convide amigos, converse com mais gente” screen' },
 ];
 ---
 <article class="gi">
@@ -52,6 +69,24 @@ const screens = [
     ))}
   </section>
 
+  <section class="journey" aria-labelledby="gi-j">
+    <div class="wrap j-head">
+      <h2 id="gi-j" class="h2">{fr ? 'Le parcours, écran par écran' : 'The journey, screen by screen'}</h2>
+      <p class="body">{fr ? 'Le prototype se parcourt en entier, de la page d’accueil au rendez-vous. Captures faites avec le compte de démonstration.' : 'The prototype can be used end to end, from landing page to date. Captures made with the demo account.'}</p>
+    </div>
+    <ol class="j-strip" tabindex="0" aria-label={fr ? 'Écrans du parcours, défilement horizontal' : 'Journey screens, horizontal scroll'}>
+      {journey.map((j, i) => (
+        <li>
+          <Shot kind="phone" src={j.img} alt={j.alt} sizes="240px" />
+          <p class="j-n">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="j-t">{j.t}</h3>
+          <p class="j-d">{j.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="wrap small j-note">{fr ? 'Les profils sont fictifs et leurs photos ont été générées par IA.' : 'The profiles are fictional and their photos were generated by AI.'}</p>
+  </section>
+
   <section aria-label={fr ? 'Palette et typographie' : 'Palette and typeface'}>
     <Palette colors={[
       { hex: '#1C1F5E', name: fr ? 'Nuit' : 'Night' },
@@ -69,6 +104,18 @@ const screens = [
 </article>
 
 <style>
+  .journey { background: #1C1F5E; color: #F7F1EA; padding-block: clamp(64px, 10vw, 150px); --shot-shadow: 0 30px 60px -30px rgb(0 0 0 / .8); }
+  .j-head { display: grid; gap: 16px; }
+  .j-head .body { max-width: 56ch; }
+  .j-strip { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0 var(--g) 24px; display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--g); scrollbar-color: #D7135E transparent; }
+  @media (min-width: 900px) { .j-strip { grid-auto-columns: 240px; gap: 36px; } }
+  .j-strip:focus-visible { outline: 2px solid #D7135E; outline-offset: -2px; }
+  .j-strip li { scroll-snap-align: start; display: grid; gap: 6px; align-content: start; }
+  .j-strip li:nth-child(even) { margin-top: 48px; }
+  .j-n { margin: 14px 0 0; font: 600 14px/1 'Unbounded Variable', sans-serif; color: #FF6FA5; }
+  .j-t { font: 600 20px/1.15 'Unbounded Variable', sans-serif; margin: 0; }
+  .j-d { margin: 0; opacity: .85; line-height: 1.45; }
+  .j-note { margin-top: 20px; opacity: .85; }
   .gi { --grad: linear-gradient(90deg, #DA401D, #D7135E 50%, #7D2ACA); --uf: 'Unbounded Variable', Unbounded, sans-serif; }
   .cover { background: radial-gradient(70% 60% at 50% 60%, rgb(215 19 94 / .4), transparent 70%), #1C1F5E; overflow: hidden; }
   .cover-pin { position: relative; height: 100svh; min-height: 620px; display: grid; place-items: center; perspective: 1600px; }

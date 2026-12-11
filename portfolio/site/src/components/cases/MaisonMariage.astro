@@ -18,6 +18,16 @@ import caixa from '../../assets/maison-mariage/caixa.jpg';
 import guardanapo from '../../assets/maison-mariage/guardanapo.jpg';
 import placa from '../../assets/maison-mariage/placa.jpg';
 import selo from '../../assets/maison-mariage/selo.jpg';
+import Shot from './Shot.astro';
+import wHero from '../../assets/maison-mariage/site-hero.webp';
+import wLieux from '../../assets/maison-mariage/site-lieux.webp';
+import wCasais from '../../assets/maison-mariage/site-casais.webp';
+import wSimu from '../../assets/maison-mariage/site-simu.webp';
+import wCol from '../../assets/maison-mariage/site-colecoes.webp';
+import wCustos from '../../assets/maison-mariage/site-custos.webp';
+import wFoot from '../../assets/maison-mariage/site-footer.webp';
+import wMHero from '../../assets/maison-mariage/site-m-hero.webp';
+import wMSimu from '../../assets/maison-mariage/site-m-simu.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -100,10 +110,59 @@ const tx = {
     <div class="sign-txt wrap"><h2 id="mm-sign" class="mm-h2">{tx.signT}</h2><p class="body">{tx.signP}</p></div>
   </section>
 
+  <section class="web" aria-labelledby="mm-web">
+    <div class="wrap web-head">
+      <h2 id="mm-web" class="mm-h2">{fr ? 'Le site' : 'The website'}</h2>
+      <p class="body">{fr ? 'Écrit en portugais pour des couples brésiliens qui veulent se marier à Paris. Il montre les lieux, explique les prix sans détour et laisse chaque couple estimer son budget avant d’écrire à l’agence.' : 'Written in Portuguese for Brazilian couples who want to marry in Paris. It shows the venues, explains prices plainly and lets each couple estimate a budget before contacting the agency.'}</p>
+    </div>
+    <div class="wrap web-stage">
+      <Shot src={wHero} alt={fr ? 'Accueil du site Maison Mariage : « Digam sim em Paris »' : 'Maison Mariage home page: “Digam sim em Paris”'} class="mm-main" eager={false} />
+      <Shot kind="phone" src={wMHero} alt={fr ? 'Le même accueil sur téléphone' : 'The same home page on a phone'} sizes="220px" class="mm-ph" />
+    </div>
+
+    <div class="wrap simu">
+      <div class="simu-txt">
+        <h3 class="mm-h3">{fr ? 'Un simulateur de budget' : 'A budget simulator'}</h3>
+        <p class="body">{fr ? '« Que casamento vocês podem ter em Paris? » Le couple règle le nombre d’invités, la saison et le style ; le site répond par un budget et la formule la plus proche.' : '“Que casamento vocês podem ter em Paris?” The couple sets guests, season and style; the site answers with a budget and the closest package.'}</p>
+        <Shot kind="phone" src={wMSimu} alt={fr ? 'Le simulateur sur téléphone' : 'The simulator on a phone'} sizes="220px" class="mm-ph2" />
+      </div>
+      <Shot src={wSimu} alt={fr ? 'Simulateur de budget : curseurs d’invités, de saison et de style, et estimation' : 'Budget simulator: sliders for guests, season and style, and the estimate'} sizes="(min-width: 900px) 58vw, 94vw" />
+    </div>
+
+    <div class="wrap web-grid">
+      <Shot src={wCol} alt={fr ? 'Les trois formules : Essencial, Elopement et Signature' : 'The three packages: Essencial, Elopement and Signature'} title={fr ? 'Trois formules' : 'Three packages'} caption={fr ? 'Essencial, Elopement, Signature : ce qui est compris, écrit en clair.' : 'Essencial, Elopement, Signature: what is included, written plainly.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
+      <Shot src={wCustos} alt={fr ? 'Section « Quanto custa, de verdade? » qui détaille les coûts' : '“Quanto custa, de verdade?” section detailing costs'} title={fr ? 'Les coûts, ligne par ligne' : 'Costs, line by line'} caption={fr ? '« Quanto custa, de verdade? » : la question que les couples n’osent pas poser.' : '“Quanto custa, de verdade?”: the question couples don’t dare ask.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
+      <Shot src={wLieux} alt={fr ? 'Section « Paris como cenário » : les lieux de cérémonie' : '“Paris como cenário” section: ceremony venues'} title={fr ? 'Paris comme décor' : 'Paris as the setting'} caption={fr ? 'Les lieux, choisis pour la photo autant que pour la cérémonie.' : 'Venues, picked for the photos as much as for the ceremony.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
+      <Shot src={wCasais} alt={fr ? 'Section qui compare l’accompagnement en portugais aux agences internationales' : 'Section comparing Portuguese-language support with international agencies'} title={fr ? 'Pourquoi en portugais' : 'Why in Portuguese'} caption={fr ? 'Une comparaison simple avec les agences internationales.' : 'A simple comparison with international agencies.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
+    </div>
+    <figure class="web-foot">
+      <Picture src={wFoot} formats={['avif']} fallbackFormat="webp" widths={[800, 1600, 2400]} sizes="100vw" alt={fr ? 'Pied de page du site : bande de motif doré et « sim · oui · para sempre »' : 'Site footer: gold pattern band and “sim · oui · para sempre”'} loading="lazy" />
+      <figcaption class="wrap small">{fr ? 'Le pied de page reprend le motif de la papeterie.' : 'The footer reuses the stationery pattern.'}</figcaption>
+    </figure>
+  </section>
+
   <Next slug={p.slug} lang={lang} />
 </article>
 
 <style>
+  .web { padding-block: clamp(72px, 11vw, 160px) 0; background: #F7F2E8; color: #243B1F; }
+  .web-head { display: grid; gap: 18px; }
+  .web-head .body { max-width: 60ch; }
+  .web-stage { position: relative; margin-top: clamp(32px, 5vw, 64px); }
+  .web-stage :global(.mm-ph) { width: min(42vw, 200px); margin: -90px 6% 0 auto; position: relative; }
+  @media (min-width: 1000px) { .web-stage { padding-right: 150px; } .web-stage :global(.mm-ph) { position: absolute; right: var(--g); bottom: -60px; width: 230px; margin: 0; } }
+  .mm-h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4vw, 56px); line-height: 1; }
+  .simu { display: grid; gap: 40px; margin-top: clamp(80px, 11vw, 160px); align-items: center; }
+  .simu-txt { display: grid; gap: 16px; }
+  .simu-txt :global(.mm-ph2) { width: 200px; margin-top: 16px; }
+  @media (min-width: 900px) { .simu { grid-template-columns: 1fr 1.5fr; } }
+  @media (max-width: 899px) { .simu-txt :global(.mm-ph2) { display: none; } }
+  .web-grid { display: grid; gap: 48px 28px; margin-top: clamp(72px, 10vw, 140px); }
+  @media (min-width: 900px) { .web-grid { grid-template-columns: 1fr 1fr; } .web-grid > :global(:nth-child(even)) { margin-top: 70px; } }
+  .web-foot { margin: clamp(72px, 10vw, 140px) 0 0; }
+  .web-foot :global(img) { display: block; width: 100%; height: auto; }
+  .web-foot figcaption { padding-block: 14px clamp(48px, 7vw, 90px); }
+  .web-note { padding-bottom: clamp(48px, 7vw, 90px); opacity: .8; }
   .mm { --gold: #B89A5E; }
   .mm-h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(60px, 13vw, 220px); line-height: .85; letter-spacing: -.02em; text-align: center; color: #F3EBD8; }
   .mm-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 7vw, 120px); line-height: .9; letter-spacing: -.015em; }

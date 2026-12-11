@@ -21,6 +21,13 @@ import baAvant from '../../assets/concept-chassis/ba-avant.webp';
 import baApres from '../../assets/concept-chassis/ba-apres.webp';
 import reelPoster from '../../assets/concept-chassis/reel.webp';
 import { getImage } from 'astro:assets';
+import Shot from './Shot.astro';
+import sHero from '../../assets/concept-chassis/site-hero.webp';
+import sProd from '../../assets/concept-chassis/site-produits.webp';
+import sMat from '../../assets/concept-chassis/site-materiaux.webp';
+import sDevis from '../../assets/concept-chassis/site-devis.webp';
+import sPrimes from '../../assets/concept-chassis/site-primes.webp';
+import sMHero from '../../assets/concept-chassis/site-m-hero.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -64,6 +71,17 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
 
   <Facts p={p} lang={lang} />
 
+  <section class="site-sec wrap" aria-labelledby="cc-site">
+    <div class="site-txt">
+      <h2 id="cc-site" class="h2">{fr ? 'Le site' : 'The website'}</h2>
+      <p class="body">{fr ? 'Une page d’accueil qui commence par le configurateur : on choisit sa fenêtre avant de lire quoi que ce soit. Le site existe en français et en néerlandais, et se lit d’abord sur téléphone.' : 'A home page that opens on the configurator: you pick your window before reading anything. The site is in French and Dutch, and is read on a phone first.'}</p>
+    </div>
+    <div class="site-stage">
+      <Shot src={sHero} alt={fr ? 'Accueil du site Concept Chassis : « Configurez votre châssis », avec choix du matériau, de la couleur et du vitrage' : 'Concept Chassis home page: “Configurez votre châssis”, with material, colour and glazing choices'} url="concept-chassis.netlify.app" class="cc-main" />
+      <Shot kind="phone" src={sMHero} alt={fr ? 'Le même accueil sur téléphone' : 'The same home page on a phone'} sizes="220px" class="cc-ph" />
+    </div>
+  </section>
+
   <section class="logo-sec" aria-labelledby="cc-logo">
     <div class="logo-board grid-paper"><div class="lg" set:html={logoColor} role="img" aria-label="Concept Chassis"></div></div>
     <div class="logo-board navy"><div class="lg" set:html={logoWhite} aria-hidden="true"></div></div>
@@ -99,6 +117,21 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
           ))}
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="devis" aria-labelledby="cc-devis">
+    <div class="wrap devis-grid">
+      <div class="devis-txt">
+        <h2 id="cc-devis" class="h2">{fr ? 'Du configurateur au devis' : 'From configurator to quote'}</h2>
+        <p class="body">{fr ? 'La fenêtre choisie plus haut est déjà dans le formulaire. Le client ajoute ses dimensions et quelques lignes sur son projet, sans tout réexpliquer au téléphone.' : 'The window picked above is already in the form. The customer adds sizes and a few lines about the project, without explaining it all again on the phone.'}</p>
+      </div>
+      <Shot src={sDevis} alt={fr ? 'Formulaire « Votre projet en quelques lignes », avec la configuration choisie reprise en haut' : '“Votre projet en quelques lignes” form, with the chosen configuration shown at the top'} url="concept-chassis.netlify.app/#devis" sizes="(min-width: 900px) 58vw, 94vw" />
+    </div>
+    <div class="wrap cc-trio">
+      <Shot src={sProd} alt={fr ? 'Section produits : fenêtres, portes, volets' : 'Products section: windows, doors, shutters'} title={fr ? 'Les produits' : 'Products'} caption={fr ? 'Fenêtres, portes et volets, chacun en une phrase.' : 'Windows, doors and shutters, each in one sentence.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
+      <Shot src={sMat} alt={fr ? 'Section matériaux : PVC, aluminium et bois comparés' : 'Materials section: PVC, aluminium and wood compared'} title={fr ? 'Les matériaux' : 'Materials'} caption={fr ? 'PVC, aluminium et bois, comparés en phrases courtes.' : 'PVC, aluminium and wood, compared in short sentences.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
+      <Shot src={sPrimes} alt={fr ? 'Section primes : Mijn VerbouwPremie, primes RENOLUTION et TVA à 6 %' : 'Grants section: Mijn VerbouwPremie, RENOLUTION grants and 6% VAT'} title={fr ? 'Les primes' : 'Grants'} caption={fr ? 'Les aides à la rénovation en Belgique, expliquées avant la demande de devis.' : 'Belgian renovation grants, explained before the quote request.'} sizes="(min-width: 900px) 31vw, 94vw" ratio="16 / 11" />
     </div>
   </section>
 
@@ -147,6 +180,18 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
 </article>
 
 <style>
+  .site-sec { display: grid; gap: clamp(32px, 5vw, 64px); padding-block: clamp(64px, 10vw, 150px); }
+  .site-txt { display: grid; gap: 16px; max-width: 62ch; }
+  .site-stage { position: relative; }
+  .site-stage :global(.cc-ph) { width: min(42vw, 200px); margin: -90px 6% 0 auto; position: relative; }
+  @media (min-width: 1000px) { .site-stage { padding-right: 150px; } .site-stage :global(.cc-ph) { position: absolute; right: 0; bottom: -60px; width: 230px; margin: 0; } }
+  .devis { background: #253262; color: #fff; padding-block: clamp(64px, 10vw, 150px); --shot-shadow: 0 40px 80px -40px rgb(0 0 0 / .8); }
+  .devis-grid { display: grid; gap: 36px; align-items: center; }
+  .devis-txt { display: grid; gap: 16px; min-width: 0; }
+  .devis-txt .h2 { font-size: clamp(40px, 4.6vw, 72px); overflow-wrap: anywhere; hyphens: auto; }
+  @media (min-width: 900px) { .devis-grid { grid-template-columns: 1fr 1.5fr; } }
+  .cc-trio { display: grid; gap: 40px 24px; margin-top: clamp(56px, 8vw, 110px); }
+  @media (min-width: 900px) { .cc-trio { grid-template-columns: repeat(3, 1fr); } .cc-trio > :global(:nth-child(2)) { margin-top: 60px; } }
   .cc { --y: #F3E255; }
   .cover { position: relative; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; }
   .cover :global(.cover-img) { position: absolute; inset: 0; }

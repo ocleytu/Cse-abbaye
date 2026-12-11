@@ -201,12 +201,12 @@ export const projects: Project[] = [
     name: 'CSE de l’Abbaye',
     place: { fr: 'Cernay-la-Ville · France', en: 'Cernay-la-Ville · France' },
     line: {
-      fr: 'La gazette et le site du comité des salariés, faits dans mon mandat d’élu.',
-      en: 'The staff council’s newspaper and website, made during my elected term.',
+      fr: 'Le site du comité des salariés, et son journal, faits dans mon mandat d’élu.',
+      en: 'The staff council’s website, and its newspaper, made during my elected term.',
     },
     context: {
-      fr: 'Élu au comité des salariés de l’Abbaye des Vaux de Cernay, je m’occupe aussi de sa communication, dans le cadre de mon mandat. J’ai créé son journal, La Gazette, et son site.',
-      en: 'As an elected member of the staff council at the Abbaye des Vaux de Cernay, I also run its communication, as part of my mandate. I created its newspaper, La Gazette, and its website.',
+      fr: 'Élu au comité des salariés de l’Abbaye des Vaux de Cernay, je m’occupe aussi de sa communication, dans le cadre de mon mandat. J’ai créé son site, où les salariés font leurs demandes de prise en charge et suivent le budget et les réunions, puis son journal, La Gazette.',
+      en: 'As an elected member of the staff council at the Abbaye des Vaux de Cernay, I also run its communication, as part of my mandate. I created its website, where staff send reimbursement requests and follow the budget and meetings, then its newspaper, La Gazette.',
     },
     role: {
       fr: 'Élu, maquettiste et développeur du site.',
@@ -214,14 +214,18 @@ export const projects: Project[] = [
     },
     deliverables: {
       fr: [
+        'Site en français et en anglais, lisible d’abord sur téléphone',
+        'Demande de prise en charge envoyée au trésorier par WhatsApp',
+        'Pages budget, avantages, sigles, infos pratiques et recherche',
         'La Gazette, journal des salariés : maquette et deux numéros',
-        'Site en français et en anglais, avec demandes en ligne',
-        'Affiches avec QR code et présentations',
+        'Affiches avec QR code, groupe WhatsApp et présentations',
       ],
       en: [
+        'Site in French and English, read on a phone first',
+        'Reimbursement request sent to the treasurer on WhatsApp',
+        'Budget, benefits, acronyms, practical info and search pages',
         'La Gazette, the staff newspaper: layout and two issues',
-        'Site in French and English, with online requests',
-        'QR code posters and presentations',
+        'QR code posters, WhatsApp group and presentations',
       ],
     },
     url: 'https://hotelabbayecse.netlify.app',

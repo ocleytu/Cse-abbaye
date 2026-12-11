@@ -1,20 +1,54 @@
 ---
 import '@fontsource-variable/newsreader';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/eb-garamond';
 import { Picture } from 'astro:assets';
 import Facts from './Facts.astro';
 import Palette from './Palette.astro';
 import Next from './Next.astro';
+import Shot from './Shot.astro';
 import Stamp from '../Stamp.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import gazette from '../../assets/cse/gazette.webp';
 import toile from '../../assets/cse/toile.webp';
+import sHero from '../../assets/cse/site-hero.webp';
+import sEn from '../../assets/cse/site-en.webp';
+import sNew from '../../assets/cse/site-new.webp';
+import sUne from '../../assets/cse/site-une.webp';
+import sDemande from '../../assets/cse/site-demande.webp';
+import sSearch from '../../assets/cse/site-search.webp';
+import sBudget from '../../assets/cse/site-budget.webp';
+import sAvantages from '../../assets/cse/site-avantages.webp';
+import sSigles from '../../assets/cse/site-sigles.webp';
+import sGazette from '../../assets/cse/site-gazette.webp';
+import sInfos from '../../assets/cse/site-infos.webp';
+import mFull from '../../assets/cse/site-m-full.webp';
+import mDemande from '../../assets/cse/site-m-demande.webp';
+import mRes from '../../assets/cse/site-m-res.webp';
+import mGazette from '../../assets/cse/site-m-gazette.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = bySlug('cse-abbaye');
 const fr = lang === 'fr';
 const toileUrl = toile.src;
+const host = 'hotelabbayecse.netlify.app';
+
+const pages = fr
+  ? [['Gazette', 'les numéros, en PDF et en texte'], ['Agenda', 'réunions à venir et passées'], ['Budget', 'les deux budgets et où on en est'], ['Avantages', 'ce qui existe, ce qui est à l’étude'], ['Infos pratiques', 'temps de travail, santé, sécurité'], ['Documents', 'tout ce qui se télécharge'], ['Boîte à idées', 'anonyme, lue à chaque réunion'], ['Le CSE', 'qui, pourquoi, avec quel budget'], ['Demande', 'la prise en charge, pas à pas'], ['Recherche', 'dans toutes les pages']]
+  : [['Gazette', 'every issue, as PDF and as text'], ['Agenda', 'upcoming and past meetings'], ['Budget', 'the two budgets and where things stand'], ['Benefits', 'what exists, what is under review'], ['Practical info', 'working time, health, safety'], ['Documents', 'everything to download'], ['Idea box', 'anonymous, read at every meeting'], ['The CSE', 'who, why, with what budget'], ['Request', 'reimbursement, step by step'], ['Search', 'across every page']];
+
+const steps = fr
+  ? [['Remplissez le formulaire', 'Deux minutes, depuis votre téléphone.'], ['Envoyez le message par WhatsApp', 'Il s’ouvre déjà rédigé pour le trésorier du CSE.'], ['Joignez votre justificatif', 'La photo d’une facture nominative et acquittée.'], ['Remettez votre RIB', 'À un élu du CSE, pour le remboursement.']]
+  : [['Fill in the form', 'Two minutes, from your phone.'], ['Send the message on WhatsApp', 'It opens already written for the CSE treasurer.'], ['Attach your receipt', 'A photo of a paid invoice in your name.'], ['Hand in your bank details', 'To a CSE member, for the refund.']];
+
+const explain = [
+  { img: sBudget, t: fr ? 'Le budget, en clair' : 'The budget, plainly', d: fr ? 'Les deux budgets du CSE, ce que la loi impose, ce que le CSE demande, et une frise de ce qui a été fait.' : 'The CSE’s two budgets, what the law requires, what the CSE is asking for, and a timeline of what has been done.', alt: fr ? 'Page Budget : trois chiffres clés, les deux budgets et la frise « Où en est-on ? »' : 'Budget page: three key figures, the two budgets and the “Where do we stand?” timeline' },
+  { img: sAvantages, t: fr ? 'Les avantages' : 'Benefits', d: fr ? 'La carte du groupe et les avantages propres à l’abbaye, présentés comme des cartes à garder.' : 'The group card and the abbey’s own benefits, shown as cards to keep.', alt: fr ? 'Page Avantages : carte Accor ALL Heartists et cartes des avantages de l’abbaye' : 'Benefits page: Accor ALL Heartists card and the abbey’s benefit cards' },
+  { img: sSigles, t: fr ? 'Les sigles, décryptés' : 'Acronyms, decoded', d: fr ? 'BDESE, DUERP, NAO… Un champ filtre la liste pendant qu’on tape.' : 'BDESE, DUERP, NAO… A field filters the list as you type.', alt: fr ? 'Page Le CSE en clair : liste des sigles avec champ de recherche' : 'The CSE explained page: list of acronyms with a search field' },
+  { img: sInfos, t: fr ? 'Infos pratiques' : 'Practical info', d: fr ? 'Temps de travail, compteurs d’heures, santé et sécurité, résultat du sondage du personnel.' : 'Working time, hour counters, health and safety, the staff survey result.', alt: fr ? 'Page Infos pratiques : temps de travail, santé et sécurité, sondage du personnel' : 'Practical info page: working time, health and safety, staff survey' },
+];
 ---
 <article class="cse" style={`--toile:url(${toileUrl})`}>
   <header class="cover">
@@ -29,39 +63,166 @@ const toileUrl = toile.src;
 
   <Facts p={p} lang={lang} titleFont="var(--serif-news)" />
 
-  <section class="une" aria-labelledby="cse-une">
+  <!-- 1. The site -->
+  <section class="site" aria-labelledby="cse-site">
+    <div class="wrap site-head">
+      <p class="kick">{fr ? 'Le site' : 'The website'}</p>
+      <h2 id="cse-site" class="h2 serif">{fr ? 'Un seul endroit pour tout ce que fait le CSE' : 'One place for everything the CSE does'}</h2>
+      <p class="body">{fr ? 'Avant, les informations du CSE passaient par l’affichage et le bouche-à-oreille. Le site réunit les demandes de prise en charge, la Gazette, le budget, l’agenda et la boîte à idées. Il se lit d’abord sur téléphone, en français ou en anglais, et se met sur l’écran d’accueil comme une app.' : 'Before, CSE news travelled by notice board and word of mouth. The site brings together reimbursement requests, the Gazette, the budget, the agenda and the idea box. It is read on a phone first, in French or English, and can sit on the home screen like an app.'}</p>
+    </div>
+    <div class="wrap site-stage">
+      <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="st-main" eager />
+      <div class="st-phone" tabindex="0" role="img" aria-label={fr ? 'La page d’accueil entière sur téléphone ; faites défiler l’écran' : 'The whole home page on a phone; scroll the screen'}>
+        <div class="ph-frame"><div class="ph-scr"><Picture src={mFull} formats={['webp']} widths={[390, 780]} sizes="260px" alt="" loading="lazy" /></div></div>
+        <p class="small ph-hint" aria-hidden="true">{fr ? 'Faites défiler l’écran' : 'Scroll the screen'}</p>
+      </div>
+    </div>
+    <ul class="wrap pages" aria-label={fr ? 'Les pages du site' : 'The site’s pages'}>
+      {pages.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}
+    </ul>
+  </section>
+
+  <!-- 2. Home: what's new + front-page meeting -->
+  <section class="home-sec" aria-labelledby="cse-home">
+    <div class="wrap two">
+      <div class="txt">
+        <h2 id="cse-home" class="h2 serif">{fr ? 'L’accueil dit ce qui a changé' : 'The home page says what has changed'}</h2>
+        <p class="body">{fr ? 'Les nouveautés en tête, en cartes de tailles différentes : la dernière Gazette, la demande de prise en charge, la boîte à idées, le budget, la prochaine réunion.' : 'What’s new comes first, as cards of different sizes: the latest Gazette, the reimbursement request, the idea box, the budget, the next meeting.'}</p>
+        <p class="body">{fr ? 'Puis le compte rendu de la dernière réunion, point par point, avec trois états : obtenu, demandé, à l’étude. Une demande n’est pas une décision, et le site le montre.' : 'Then the last meeting, point by point, with three states: obtained, requested, under review. A request is not a decision, and the site shows it.'}</p>
+      </div>
+      <Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} sizes="(min-width: 900px) 56vw, 94vw" />
+    </div>
+    <div class="wrap">
+      <Shot src={sUne} alt={fr ? 'À la une, réunion du 10 novembre : chaque point marqué obtenu, demandé ou à l’étude' : 'Front page, 10 November meeting: each point marked obtained, requested or under review'} url={host} class="une-shot" />
+    </div>
+  </section>
+
+  <!-- 3. The request flow -->
+  <section class="req on-dark" aria-labelledby="cse-req">
+    <div class="wrap req-grid">
+      <div class="req-txt">
+        <p class="kick">{fr ? 'La fonction principale' : 'The main feature'}</p>
+        <h2 id="cse-req" class="h2 serif">{fr ? 'Une demande de prise en charge, sans papier' : 'A reimbursement request, without paper'}</h2>
+        <p class="body">{fr ? 'Sport, culture, vacances, enfants : le salarié remplit un formulaire court. Le site prépare un message clair pour le trésorier, que le salarié envoie par WhatsApp.' : 'Sport, culture, holidays, children: the employee fills in a short form. The site prepares a clear message for the treasurer, which the employee sends on WhatsApp.'}</p>
+        <ol class="steps">
+          {steps.map(([t, d], i) => <li><span class="n">{i + 1}</span><div><b>{t}</b><span>{d}</span></div></li>)}
+        </ol>
+        <blockquote class="note-q">{fr ? '« Rien n’est enregistré sur ce site : votre demande reste sur votre téléphone jusqu’à son envoi au trésorier. »' : '“Nothing is stored on this site: your request stays on your phone until it is sent to the treasurer.”'}<cite>{fr ? 'Le site, sous le bouton d’envoi' : 'The site, under the send button'}</cite></blockquote>
+      </div>
+      <div class="req-phones">
+        <Shot kind="phone" src={mDemande} alt={fr ? 'Formulaire de demande sur téléphone' : 'Request form on a phone'} sizes="240px" class="rp1" />
+        <Shot kind="phone" src={mRes} alt={fr ? 'Message prêt, avec le bouton « Envoyer au trésorier par WhatsApp »' : 'Message ready, with the “Envoyer au trésorier par WhatsApp” button'} sizes="240px" class="rp2" />
+      </div>
+    </div>
+    <div class="wrap">
+      <Shot src={sDemande} alt={fr ? '« Votre demande est prête » : le message rédigé et les quatre étapes de « Comment ça marche »' : '“Votre demande est prête”: the written message and the four “Comment ça marche” steps'} url={`${host}/#demande`} title={fr ? 'Sur ordinateur' : 'On a computer'} caption={fr ? 'Exemple rempli pour la capture : nom et numéro fictifs.' : 'Example filled in for this capture: made-up name and number.'} class="req-desk" />
+    </div>
+  </section>
+
+  <!-- 4. Explain everything -->
+  <section class="explain" aria-labelledby="cse-exp">
+    <div class="wrap">
+      <h2 id="cse-exp" class="h2 serif">{fr ? 'Tout expliquer, en phrases simples' : 'Explain everything, in plain sentences'}</h2>
+      <p class="body lead">{fr ? 'Le droit du travail est plein de sigles. Chaque page répond à une question qu’un collègue a posée : combien, quand, à qui demander.' : 'Labour law is full of acronyms. Each page answers a question a colleague asked: how much, when, who to ask.'}</p>
+      <div class="ex-grid">
+        {explain.map((e, i) => (
+          <Shot src={e.img} alt={e.alt} title={e.t} caption={e.d} url={host} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 12" class={`ex ex${i}`} />
+        ))}
+      </div>
+      <div class="search-row">
+        <div class="txt">
+          <h3 class="h3 serif">{fr ? 'Une recherche qui répond' : 'A search that answers'}</h3>
+          <p class="body">{fr ? 'On tape un mot, le site trie les résultats par page et propose en tête un court résumé tiré des pages du site, signalé comme un extrait automatique à vérifier.' : 'Type a word: the site sorts results by page and puts a short summary drawn from the site’s pages on top, flagged as an automatic extract to check.'}</p>
+        </div>
+        <Shot src={sSearch} alt={fr ? 'Recherche du mot « heures » : onglets par page, résumé « Réponse du CSE » et résultats' : 'Search for “heures”: tabs by page, a “Réponse du CSE” summary and results'} url={`${host}/#recherche`} sizes="(min-width: 900px) 56vw, 94vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Bilingual -->
+  <section class="bi" aria-labelledby="cse-bi">
+    <div class="wrap bi-grid">
+      <div class="txt">
+        <h2 id="cse-bi" class="h2 serif">{fr ? 'En français et en anglais' : 'In French and English'}</h2>
+        <p class="body">{fr ? 'Une partie de l’équipe ne lit pas le français. Chaque page existe dans les deux langues, et le bouton FR / EN garde la page où l’on se trouve.' : 'Part of the team doesn’t read French. Every page exists in both languages, and the FR / EN button keeps you on the same page.'}</p>
+        <div class="bi-btns" role="group" aria-label={fr ? 'Langue de la capture' : 'Capture language'}>
+          <button type="button" data-bi="fr" aria-pressed="true">FR</button>
+          <button type="button" data-bi="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <div class="bi-stage">
+        <Shot src={sHero} alt={fr ? 'Accueil en français' : 'Home page in French'} url={host} sizes="(min-width: 900px) 56vw, 94vw" class="bi-fr" />
+        <Shot src={sEn} alt={fr ? 'Accueil en anglais : « Welcome to the CSE website of the Abbaye des Vaux-de-Cernay »' : 'Home page in English: “Welcome to the CSE website of the Abbaye des Vaux-de-Cernay”'} url={`${host}/#en`} sizes="(min-width: 900px) 56vw, 94vw" class="bi-en" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Site typography + palette -->
+  <section class="types" aria-labelledby="cse-type">
+    <div class="wrap">
+      <h2 id="cse-type" class="h2 serif">{fr ? 'Les caractères du site' : 'The site’s typefaces'}</h2>
+      <div class="spec">
+        <div><p class="lab">Cormorant Garamond · {fr ? 'titres, en capitales espacées' : 'titles, in spaced capitals'}</p><p class="s-co">Le budget du CSE</p></div>
+        <div><p class="lab">EB Garamond · {fr ? 'texte' : 'text'}</p><p class="s-eb">{fr ? 'Toutes les demandes sont traitées selon les mêmes règles, dans la limite du budget disponible.' : 'Toutes les demandes sont traitées selon les mêmes règles, dans la limite du budget disponible.'}</p></div>
+      </div>
+      <p class="body type-note">{fr ? 'Deux Garamond, pour un site qui ressemble à une abbaye et se lit comme une notice.' : 'Two Garamonds, for a site that looks like an abbey and reads like a leaflet.'}</p>
+    </div>
+  </section>
+  <Palette colors={[
+    { hex: '#1C4220', name: fr ? 'Vert forêt' : 'Forest green' },
+    { hex: '#526A50', name: fr ? 'Vert pied de page' : 'Footer green' },
+    { hex: '#B0A06C', name: fr ? 'Or' : 'Gold', ink: '#1D1B19' },
+    { hex: '#F4EFE8', name: fr ? 'Pierre' : 'Stone', ink: '#1D1B19' },
+    { hex: '#FCF9F6', name: fr ? 'Fond' : 'Ground', ink: '#1D1B19' },
+  ]} />
+
+  <!-- 7. La Gazette -->
+  <section class="gz-intro wrap" aria-labelledby="cse-gz">
+    <p class="kick">{fr ? 'Le journal' : 'The newspaper'}</p>
+    <h2 id="cse-gz" class="h2 serif">{fr ? 'La Gazette du CSE' : 'La Gazette du CSE'}</h2>
+    <p class="body">{fr ? 'Le compte rendu des réunions, mis en page comme un journal. Elle est imprimée et affichée à l’abbaye, téléchargeable en PDF, et ses articles sont repris en texte sur le site pour se lire sur téléphone.' : 'The meeting minutes, laid out like a newspaper. It is printed and posted at the abbey, downloadable as a PDF, and its articles are on the site as text, to read on a phone.'}</p>
+  </section>
+  <section class="une" aria-label={fr ? 'La une de la Gazette n° 2' : 'Front page of Gazette no. 2'}>
     <div class="une-pin">
       <div class="toile" aria-hidden="true"></div>
-      <h2 id="cse-une" class="une-h">{fr ? 'La une' : 'The front page'}</h2>
       <figure class="paper">
         <Picture src={gazette} formats={['avif']} fallbackFormat="webp" widths={[480, 936]} sizes="(min-width: 1000px) 60vw, 92vw" alt={fr ? 'Une de La Gazette du CSE n° 2, novembre 2026 : titre « Novembre au CSE : ce qui avance pour vous », frise en toile de Jouy et photo aérienne de l’abbaye' : 'Front page of La Gazette du CSE no. 2, November 2026: headline “Novembre au CSE : ce qui avance pour vous”, toile de Jouy frieze and aerial photo of the abbey'} loading="lazy" />
         <div class="paper-stamp"><Stamp shape="rect" rotate={0} name="CSE" place={fr ? 'Élu · 2026' : 'Elected · 2026'} /></div>
       </figure>
     </div>
   </section>
-
+  <section class="gz-site wrap" aria-label={fr ? 'La Gazette sur le site' : 'The Gazette on the site'}>
+    <Shot src={sGazette} alt={fr ? 'La Gazette sur le site : le bilan en un coup d’œil et les articles en texte' : 'The Gazette on the site: the summary at a glance and the articles as text'} url={`${host}/#gazette`} sizes="(min-width: 900px) 60vw, 94vw" ratio="2880 / 2600" title={fr ? 'La Gazette sur le site' : 'The Gazette on the site'} caption={fr ? 'Le bilan en un coup d’œil, puis chaque article en texte, avec un filtre par sujet.' : 'The summary at a glance, then each article as text, with a filter by topic.'} />
+    <Shot kind="phone" src={mGazette} alt={fr ? 'La Gazette sur téléphone' : 'The Gazette on a phone'} sizes="240px" class="gz-ph" />
+  </section>
   <section class="mot wrap" aria-labelledby="cse-toile">
-    <h2 id="cse-toile" class="h2">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
+    <h2 id="cse-toile" class="h2 serif">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
     <p class="body">{fr ? 'Le motif montre l’abbaye, ses arches et ses jardins, dessinés en vert sur blanc. Il court en frise sous le titre de la Gazette.' : 'The pattern shows the abbey, its arches and gardens, drawn in green on white. It runs as a frieze under the Gazette’s masthead.'}</p>
   </section>
   <div class="toile-band" aria-hidden="true"></div>
 
-  <Palette colors={[
-    { hex: '#143625', name: fr ? 'Vert abbaye' : 'Abbey green' },
-    { hex: '#606D5F', name: fr ? 'Vert toile' : 'Toile green' },
-    { hex: '#F7F2E8', name: fr ? 'Papier' : 'Paper', ink: '#143625' },
-  ]} />
+  <!-- 8. Around it -->
+  <section class="around wrap" aria-labelledby="cse-around">
+    <h2 id="cse-around" class="h2 serif">{fr ? 'Et autour' : 'And around it'}</h2>
+    <ul>
+      <li><b>{fr ? 'Affiches avec QR code' : 'QR code posters'}</b><span>{fr ? 'Dans les vestiaires et les salles de pause, pour ouvrir le site sans chercher l’adresse.' : 'In the changing rooms and break rooms, to open the site without typing the address.'}</span></li>
+      <li><b>{fr ? 'Groupe WhatsApp du CSE' : 'CSE WhatsApp group'}</b><span>{fr ? 'Les dates de réunion, les nouvelles Gazettes et les avantages, dès qu’ils sont publiés.' : 'Meeting dates, new Gazettes and benefits, as soon as they are published.'}</span></li>
+      <li><b>{fr ? 'Présentations à la Direction' : 'Presentations to management'}</b><span>{fr ? 'Les propositions du CSE, mises en page dans le même univers.' : 'The CSE’s proposals, laid out in the same style.'}</span></li>
+    </ul>
+  </section>
 
   <section class="mandat wrap" aria-label={fr ? 'Le mandat' : 'The mandate'}>
     <p class="big">{fr ? 'Fait pendant mon mandat d’élu au CSE, pour les salariés de l’abbaye.' : 'Made during my elected term on the staff council, for the abbey’s staff.'}</p>
-    <a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir hotelabbayecse.netlify.app' : 'Open hotelabbayecse.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="act" href={p.url} rel="noopener">{fr ? `Ouvrir ${host}` : `Open ${host}`}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </section>
 
   <Next slug={p.slug} lang={lang} />
 </article>
 
 <style>
-  .cse { --serif-news: 'Newsreader Variable', Georgia, serif; }
+  .cse { --serif-news: 'Newsreader Variable', Georgia, serif; --co: 'Cormorant Garamond Variable', Garamond, Georgia, serif; --eb: 'EB Garamond Variable', Garamond, Georgia, serif; --green: #1C4220; }
+  .serif { font-family: var(--serif-news); font-weight: 500; }
+  .kick { font-family: var(--co); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #526A50; margin: 0; }
   .cover { padding-top: clamp(96px, 14vw, 180px); }
   .cover-txt { display: grid; gap: 20px; padding-bottom: clamp(32px, 5vw, 64px); }
   .title { font-family: var(--serif-news); font-weight: 500; font-size: clamp(52px, 11vw, 184px); line-height: .9; letter-spacing: -.035em; color: #143625; }
@@ -69,21 +230,117 @@ const toileUrl = toile.src;
   @media (min-width: 1000px) { .cover-txt { grid-template-columns: 1.6fr 1fr; align-items: end; } }
   .cover-img { position: relative; height: min(78svh, 64vw); min-height: 300px; overflow: hidden; }
 
+  /* 1. site */
+  .site { padding-block: clamp(72px, 11vw, 160px) clamp(48px, 7vw, 100px); }
+  .site-head { display: grid; gap: 18px; }
+  .site-head .h2 { max-width: 18ch; color: #143625; }
+  .site-head .body { max-width: 62ch; }
+  .site-stage { position: relative; margin-top: clamp(36px, 5vw, 64px); display: grid; gap: 32px; justify-items: center; }
+  .site-stage :global(.st-main) { width: 100%; }
+  .st-phone { display: grid; gap: 10px; justify-items: center; }
+  .ph-frame { width: 260px; background: #07080C; padding: 9px; border-radius: 38px; box-shadow: 0 50px 80px -30px rgb(20 54 37 / .55), inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+  .ph-scr { border-radius: 29px; aspect-ratio: 390 / 844; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #fff; }
+  .ph-scr::-webkit-scrollbar { display: none; }
+  .ph-scr :global(img) { display: block; width: 100%; height: auto; }
+  .st-phone:focus-visible { outline: 3px solid #143625; outline-offset: 6px; border-radius: 40px; }
+  .ph-hint { color: #526A50; }
+  @media (min-width: 1000px) {
+    .site-stage { display: block; padding-right: 120px; }
+    .st-phone { position: absolute; right: var(--g); bottom: -70px; }
+  }
+  .pages { list-style: none; padding-block: 0; margin-top: clamp(80px, 9vw, 140px); display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border-top: 1px solid rgb(20 54 37 / .25); }
+  .pages li { display: grid; gap: 2px; padding: 16px 16px 16px 0; border-bottom: 1px solid rgb(20 54 37 / .15); }
+  .pages b { font-family: var(--co); font-size: 22px; font-weight: 600; color: #143625; }
+  .pages span { font-size: 15px; opacity: .8; }
+
+  /* 2. home */
+  .home-sec { background: #F4EFE8; padding-block: clamp(64px, 10vw, 140px); }
+  .two { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .txt { display: grid; gap: 16px; align-content: start; }
+  .txt .h2 { color: #143625; }
+  @media (min-width: 900px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .two .txt { position: sticky; top: 120px; } }
+  .home-sec :global(.une-shot) { margin-top: clamp(40px, 6vw, 80px); }
+
+  /* 3. request */
+  .req { background: #143625; color: #F7F2E8; padding-block: clamp(72px, 11vw, 160px); }
+  .req .kick { color: #B0A06C; }
+  .req-grid { display: grid; gap: clamp(40px, 6vw, 80px); align-items: center; }
+  @media (min-width: 1000px) { .req-grid { grid-template-columns: 1fr 1fr; } }
+  .req-txt { display: grid; gap: 20px; }
+  .steps { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+  .steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .steps .n { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B0A06C; display: grid; place-items: center; font-family: var(--co); font-size: 18px; }
+  .steps b { display: block; font-family: var(--co); font-size: 22px; font-weight: 600; }
+  .steps span { opacity: .82; }
+  .note-q { margin: 12px 0 0; padding: 18px 20px; border-left: 2px solid #B0A06C; background: rgb(255 255 255 / .05); font-family: var(--eb); font-size: 19px; line-height: 1.45; }
+  .note-q cite { display: block; margin-top: 8px; font-family: inherit; font-style: normal; font-size: 14px; opacity: .7; }
+  .req-phones { display: flex; justify-content: center; align-items: flex-start; }
+  .req-phones :global(.shot) { width: min(46vw, 250px); }
+  .req-phones :global(.rp2) { margin-left: -30px; margin-top: 70px; }
+  .req :global(.req-desk) { margin-top: clamp(56px, 8vw, 110px); --shot-shadow: 0 50px 90px -40px rgb(0 0 0 / .8); }
+  .req :global(.req-desk figcaption) { color: #F7F2E8; }
+
+  /* 4. explain */
+  .explain { padding-block: clamp(72px, 11vw, 160px); }
+  .explain .h2 { color: #143625; max-width: 20ch; }
+  .lead { max-width: 60ch; margin-top: 16px; }
+  .ex-grid { display: grid; gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px); margin-top: clamp(36px, 5vw, 64px); }
+  @media (min-width: 900px) { .ex-grid { grid-template-columns: 1fr 1fr; } .ex-grid :global(.ex1), .ex-grid :global(.ex3) { margin-top: 80px; } }
+  .search-row { display: grid; gap: 32px; margin-top: clamp(64px, 9vw, 130px); align-items: center; }
+  .search-row .h3 { color: #143625; font-size: clamp(26px, 2.6vw, 36px); }
+  @media (min-width: 900px) { .search-row { grid-template-columns: 1fr 1.5fr; } }
+
+  /* 5. bilingual */
+  .bi { background: #F4EFE8; padding-block: clamp(64px, 10vw, 140px); }
+  .bi-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .bi-grid { grid-template-columns: 1fr 1.5fr; } }
+  .bi-btns { display: inline-flex; border: 1px solid #143625; border-radius: 99px; padding: 3px; gap: 3px; justify-self: start; }
+  .bi-btns button { font: 600 14px/1 var(--co); letter-spacing: .1em; padding: 10px 18px; border-radius: 99px; color: #143625; background: transparent; border: 0; cursor: pointer; min-height: 44px; min-width: 56px; }
+  .bi-btns button[aria-pressed='true'] { background: #143625; color: #F7F2E8; }
+  .bi-btns button:focus-visible { outline: 2px solid #B0A06C; outline-offset: 2px; }
+  .bi-stage { display: grid; }
+  .bi-stage > :global(*) { grid-area: 1 / 1; transition: opacity .35s; }
+  .bi-stage :global(.bi-en) { opacity: 0; pointer-events: none; }
+  .bi-stage.en :global(.bi-en) { opacity: 1; pointer-events: auto; }
+  .bi-stage.en :global(.bi-fr) { opacity: 0; }
+
+  /* 6. type */
+  .types { padding-block: clamp(64px, 10vw, 140px) clamp(40px, 6vw, 80px); }
+  .types .h2 { color: #143625; }
+  .spec { display: grid; gap: clamp(28px, 4vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
+  .spec > div { border-top: 1px solid rgb(20 54 37 / .25); padding-top: 14px; }
+  .lab { font-family: 'IBM Plex Mono', monospace; font-size: 13px; margin: 0 0 10px; opacity: .8; }
+  .s-co { font-family: var(--co); font-weight: 400; font-size: clamp(40px, 7vw, 104px); line-height: 1; letter-spacing: .08em; text-transform: uppercase; margin: 0; color: #1D1B19; }
+  .s-eb { font-family: var(--eb); font-size: clamp(20px, 2vw, 28px); line-height: 1.45; max-width: 40ch; margin: 0; }
+  .type-note { margin-top: 28px; max-width: 56ch; }
+  .cse :global(.pal) { border-block: 1px solid rgb(20 54 37 / .25); }
+
+  /* 7. gazette */
+  .gz-intro { display: grid; gap: 16px; padding-block: clamp(80px, 12vw, 170px) clamp(32px, 5vw, 64px); }
+  .gz-intro .h2 { color: #143625; }
+  .gz-intro .body { max-width: 62ch; }
   .une { background: #fff; }
   .une-pin { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 80px var(--g); }
   .toile { position: absolute; inset: 0; background: var(--toile) center / 560px auto repeat; opacity: .9; }
-  .une-h { position: absolute; top: 24px; left: var(--g); z-index: 2; font-family: var(--serif-news); font-weight: 500; font-size: clamp(28px, 3vw, 44px); color: #143625; background: #F7F2E8; padding: 4px 14px; }
   .paper { position: relative; z-index: 1; width: min(100%, 980px); box-shadow: 0 30px 60px -20px rgb(20 54 37 / .45), 0 2px 0 rgb(0 0 0 / .05); transform: rotate(-2.5deg); background: #F7F2E8; }
   .paper :global(img) { display: block; width: 100%; height: auto; }
-  @media (max-width: 600px) { .une-pin { padding-inline: 10px; } .paper { width: 100%; } .une-h { font-size: 24px; } }
+  @media (max-width: 600px) { .une-pin { padding-inline: 10px; } .paper { width: 100%; } }
   .paper-stamp { position: absolute; width: clamp(110px, 18%, 190px); right: -2%; bottom: -10%; transform: rotate(-9deg); }
-
+  .gz-site { display: grid; gap: 40px; padding-block: clamp(64px, 10vw, 140px) 0; align-items: end; }
+  @media (min-width: 900px) { .gz-site { grid-template-columns: 1fr 240px; } }
+  .gz-site :global(.gz-ph) { width: 240px; justify-self: center; }
   .mot { display: grid; gap: 16px; padding-block: clamp(64px, 10vw, 140px) clamp(32px, 5vw, 64px); }
   @media (min-width: 900px) { .mot { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .mot .h2 { font-family: var(--serif-news); font-weight: 500; }
   .toile-band { height: clamp(220px, 34vw, 520px); background: var(--toile) center / auto 100% repeat-x; }
 
-  .cse :global(.pal) { border-block: 1px solid rgb(20 54 37 / .25); }
+  /* 8. around */
+  .around { padding-block: clamp(64px, 10vw, 140px) 0; }
+  .around .h2 { color: #143625; }
+  .around ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 0; border-top: 1px solid rgb(20 54 37 / .25); }
+  .around li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid rgb(20 54 37 / .15); }
+  @media (min-width: 800px) { .around li { grid-template-columns: 1fr 2fr; gap: 32px; } }
+  .around b { font-family: var(--co); font-size: 24px; font-weight: 600; color: #143625; }
+
   .mandat { display: grid; gap: 32px; justify-items: start; padding-block: clamp(64px, 10vw, 160px); }
   .big { font-family: var(--serif-news); font-size: clamp(28px, 4vw, 60px); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; color: #143625; }
 </style>
@@ -92,7 +349,16 @@ const toileUrl = toile.src;
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  // The one big motion: the front page rises from below and settles flat on the toile.
+  // FR / EN capture switch.
+  const stage = document.querySelector('.bi-stage');
+  document.querySelectorAll<HTMLButtonElement>('[data-bi]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const en = b.dataset.bi === 'en';
+      stage?.classList.toggle('en', en);
+      document.querySelectorAll('[data-bi]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    });
+  });
+  // The one big motion: the Gazette's front page rises and settles flat on the toile.
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ scrollTrigger: { trigger: '.une-pin', start: 'top top', end: '+=90%', pin: true, scrub: 0.6 } })
       .fromTo('.paper', { yPercent: 70, rotate: 7, scale: 0.86 }, { yPercent: 0, rotate: 0, scale: 1, ease: 'power2.out', duration: 1 }, 0)
