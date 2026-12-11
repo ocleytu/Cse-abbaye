@@ -4,7 +4,7 @@ import Asterisk from '../Asterisk.astro';
 import Stamp from '../Stamp.astro';
 import { projects } from '../../data/projects';
 import portrait from '../../assets/profil/cleyton.webp';
-import { ui, EMAIL, type Lang } from '../../data/i18n';
+import { ui, hl, EMAIL, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].home;
@@ -46,10 +46,15 @@ const t = ui[lang].home;
   </div>
   <p class="hint" aria-hidden="true">{t.scrollHint}</p>
 </section>
-<div class="pp-after wrap">
-  <p class="lede">{t.intro}</p>
-  <a class="act solid" href={`mailto:${EMAIL}`}>{t.cta}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-</div>
+<section class="pp-after wrap" aria-labelledby="mf-title">
+  <p class="mf-k" data-rv>{t.heroKick}</p>
+  <h2 id="mf-title" class="mf-t" data-rv set:html={hl(t.heroTitle)} />
+  <p class="lede mf-s" data-rv>{t.heroSub}</p>
+  <div class="mf-a" data-rv>
+    <a class="act solid" href={`mailto:${EMAIL}`}>{t.cta}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="act" href="#projets">{t.ctaWork}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v12M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  </div>
+</section>
 
 <style>
   .pp-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); }
@@ -111,10 +116,12 @@ const t = ui[lang].home;
   .desk-stamps :global(.ds4) { left: 30%; top: 4%; width: 110px; }
   @media (min-width: 900px) { .desk-stamps { display: block; } }
   .hint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13px; color: var(--ink-soft); }
-  .pp-after { display: grid; gap: 22px; padding-block: 40px 24px; }
-  @media (min-width: 900px) {
-    .pp-after { display: none; }
-  }
+  .pp-after { display: grid; gap: 24px; justify-items: center; text-align: center; padding-block: clamp(72px, 10vw, 160px) clamp(48px, 6vw, 96px); }
+  .mf-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt); }
+  .mf-t { font-weight: 700; letter-spacing: -.045em; line-height: .98; font-size: clamp(46px, 8.4vw, 136px); max-width: 13ch; text-wrap: balance; }
+  .mf-t :global(.hl) { --h1: #141DBE; --h2: #8E44D8; --h3: #F2628B; }
+  .mf-s { color: var(--ink-soft); max-width: 40ch; }
+  .mf-a { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
   @media (prefers-reduced-motion: reduce) {
     .pp-after { display: grid; }
     .cover { display: none; }

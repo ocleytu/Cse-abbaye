@@ -97,3 +97,16 @@ ul, ol { list-style: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Highlighted words: gradient ink (each section sets --h1/--h2/--h3), and a light sweep once revealed. */
+.hl {
+  background: linear-gradient(100deg, var(--h1, var(--cobalt)) 0%, var(--h2, var(--h1, var(--cobalt))) 55%, var(--h3, var(--h2, var(--h1, var(--cobalt)))) 100%);
+  background-size: 200% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding-bottom: .06em;
+}
+.rv-on .in .hl, .rv-on .hl.in { animation: hl-sweep 1.6s var(--spring) .2s both; }
+@keyframes hl-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .hl { animation: none !important; background-position: 0 0; } }
+@media (forced-colors: active) { .hl { color: CanvasText; background: none; } }

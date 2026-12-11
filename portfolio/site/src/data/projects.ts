@@ -26,6 +26,8 @@ export interface Project {
   /** Colours of the project world: background, ink, accent. */
   world: { bg: string; ink: string; accent: string };
   description: T;
+  /** Opening statement on the one-page version: kicker, then a line where *words* are highlighted. */
+  pitch?: { kick: T; text: T; hl: string[] };
 }
 
 const all: Project[] = [
@@ -67,6 +69,7 @@ const all: Project[] = [
       fr: 'Salle à manger lumineuse avec de grandes fenêtres anthracite donnant sur un jardin.',
       en: 'Bright dining room with large anthracite windows opening onto a garden.',
     },
+    pitch: { kick: { fr: 'Identité + site', en: 'Identity + website' }, text: { fr: 'Une marque et un site faits pour *décrocher des devis*.', en: 'A brand and a site built to *bring in quote requests*.' }, hl: ['#F3E255', '#7FD1FF'] },
     world: { bg: '#253262', ink: '#F4F2EC', accent: '#F3E255' },
     description: {
       fr: 'Identité, site FR/NL avec configurateur, catalogue et Reel pour Concept Chassis, fenêtres sur mesure en Belgique.',
@@ -108,6 +111,7 @@ const all: Project[] = [
       fr: 'Motif vert et or : balcons haussmanniens, tour Eiffel et feuillages tropicaux.',
       en: 'Green and gold pattern: Haussmann balconies, the Eiffel Tower and tropical leaves.',
     },
+    pitch: { kick: { fr: 'Identité · ma marque', en: 'Identity · my own brand' }, text: { fr: 'Les balcons de Paris et *les feuillages du Brésil*, dans un seul motif.', en: 'Paris balconies and *Brazilian leaves*, in a single pattern.' }, hl: ['#D9BC7A', '#F3EBD8'] },
     world: { bg: '#243B1F', ink: '#F3EBD8', accent: '#B89A5E' },
     description: {
       fr: 'Nom, monogramme, motif, papeterie et site PT/EN pour Maison Mariage, mariages à Paris pour couples brésiliens.',
@@ -147,6 +151,7 @@ const all: Project[] = [
       fr: 'Écran de l’app Ginga : les profils du jour.',
       en: 'Ginga app screen: today’s profiles.',
     },
+    pitch: { kick: { fr: 'App · prototype', en: 'App · prototype' }, text: { fr: 'Trois profils par jour. *Une semaine* pour se voir en vrai.', en: 'Three profiles a day. *One week* to meet for real.' }, hl: ['#F2628B', '#FFB86B'] },
     world: { bg: '#1C1F5E', ink: '#F7F1EA', accent: '#F2628B' },
     description: {
       fr: 'Nom, logo, règles du produit et prototype de Ginga, app de rencontre pour les Brésiliens d’Europe.',
@@ -235,6 +240,7 @@ const all: Project[] = [
       fr: 'L’Abbaye des Vaux de Cernay au bord de l’étang, en été.',
       en: 'The Abbaye des Vaux de Cernay by the pond, in summer.',
     },
+    pitch: { kick: { fr: 'Site web + journal', en: 'Website + newsletter' }, text: { fr: 'Tout le CSE, *dans la poche* de chaque salarié.', en: 'The whole staff council, *in every employee’s pocket*.' }, hl: ['#1F6B45', '#B08D3C'] },
     world: { bg: '#F7F2E8', ink: '#143625', accent: '#606D5F' },
     description: {
       fr: 'La Gazette et le site FR/EN du CSE de l’Abbaye des Vaux de Cernay, sur une toile de Jouy.',
@@ -278,6 +284,7 @@ const all: Project[] = [
       fr: 'Écran d’accueil de l’app Nous : « Aujourd’hui », compteur de jours et statut du moment.',
       en: 'Nous app home screen: “Aujourd’hui”, day counter and current mood.',
     },
+    pitch: { kick: { fr: 'App · conçue et codée par moi', en: 'App · designed and built by me' }, text: { fr: 'Une app pour deux, *pensée, dessinée et codée* de A à Z.', en: 'An app for two, *designed, drawn and coded* end to end.' }, hl: ['#FF375F', '#BF5AF2', '#0A84FF'] },
     world: { bg: '#000000', ink: '#F5F5F7', accent: '#BF5AF2' },
     description: {
       fr: 'Nous, app de couple conçue et codée par Cleyton Silva : missions, budget partagé, agenda.',

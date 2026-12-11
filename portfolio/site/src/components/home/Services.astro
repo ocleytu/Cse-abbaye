@@ -1,21 +1,21 @@
 ---
 /** What I do, and how we work. `compact` is the shorter version placed right after the cover. */
 import Asterisk from '../Asterisk.astro';
-import { ui, type Lang } from '../../data/i18n';
+import { ui, hl, type Lang } from '../../data/i18n';
 interface Props { lang: Lang; compact?: boolean }
 const { lang, compact = false } = Astro.props;
 const t = ui[lang].home;
 ---
 <section class={`services wrap band ${compact ? 'compact' : ''}`} aria-labelledby="sv-title">
-  <h2 id="sv-title" class="h2">{t.servicesTitle}</h2>
+  <h2 id="sv-title" class="h2" set:html={hl(t.servicesTitle)} data-rv />
   <ul class="sv-list">
-    {t.services.map(([name, text]) => (
-      <li><Asterisk class="sv-ast" /><h3 class="sv-name">{name}</h3><p class="body">{text}</p></li>
+    {t.services.map(([name, hook, text], i) => (
+      <li class={`sv${i}`} data-rv><Asterisk class="sv-ast" /><h3 class="sv-name">{name}</h3><p class="sv-hook">{hook}</p><p class="body">{text}</p></li>
     ))}
   </ul>
-  <h2 class="h3 steps-title">{t.stepsTitle}</h2>
+  <h2 class="h3 steps-title" set:html={hl(t.stepsTitle)} />
   <ol class="steps">
-    {t.steps.map(([name, text]) => (<li><h3 class="h3">{name}</h3><p class="body small">{text}</p></li>))}
+    {t.steps.map(([name, text], i) => (<li data-rv><span class="st-n">{i + 1}</span><h3 class="h3">{name}</h3><p class="body small">{text}</p></li>))}
   </ol>
 </section>
 
@@ -26,6 +26,10 @@ const t = ui[lang].home;
   .sv-list :global(.sv-ast) { width: clamp(18px, 2.4vw, 34px); height: auto; color: var(--cobalt); transform: translateY(.1em); }
   .sv-name { font-weight: 800; letter-spacing: -.055em; line-height: .92; font-size: clamp(40px, 7.4vw, 124px); }
   .sv-list .body { grid-column: 2; color: var(--ink-soft); }
+  .sv-hook { grid-column: 2; font-weight: 600; }
+  .services > .h2 :global(.hl) { --h1: #141DBE; --h2: #8E44D8; --h3: #F2628B; }
+  .steps-title :global(.hl) { --h1: #141DBE; --h2: #0A84FF; }
+  .sv0 { --c1: #141DBE; --c2: #4F6BFF; } .sv1 { --c1: #0A84FF; --c2: #34C3A0; } .sv2 { --c1: #F2628B; --c2: #FF9F45; } .sv3 { --c1: #8E44D8; --c2: #D46AE8; }
   @media (min-width: 1000px) { .sv-list li { grid-template-columns: auto 1fr 30ch; } .sv-list .body { grid-column: 3; } }
   .steps-title { margin-top: 24px; }
   .steps { display: grid; gap: 24px; counter-reset: s; }
@@ -35,7 +39,7 @@ const t = ui[lang].home;
 
   /* Compact: product-page tiles. */
   .compact { padding-block: clamp(72px, 9vw, 140px); gap: clamp(28px, 3.4vw, 48px); }
-  .compact > .h2 { text-align: center; }
+  .compact > .h2 { text-align: center; font-size: clamp(38px, 5.6vw, 88px); max-width: 18ch; margin-inline: auto; }
   .compact .sv-list { display: grid; gap: 16px; border: 0; }
   @media (min-width: 760px) { .compact .sv-list { grid-template-columns: 1fr 1fr; gap: 20px; } }
   @media (min-width: 1200px) { .compact .sv-list { grid-template-columns: repeat(4, 1fr); } }
@@ -46,9 +50,15 @@ const t = ui[lang].home;
   }
   .compact .sv-list li:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(0 0 0 / .25); }
   .compact :global(.sv-ast) { width: 28px; transform: none; }
-  .compact .sv-name { font-size: clamp(24px, 2vw, 30px); font-weight: 600; letter-spacing: -.025em; line-height: 1.08; margin-top: 56px; }
-  .compact .sv-list .body { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
-  .compact .steps-title { text-align: center; margin-top: clamp(24px, 4vw, 56px); }
+  .compact .sv-list li { position: relative; overflow: hidden; }
+  .compact .sv-list li::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+  .compact :global(.sv-ast) { color: var(--c1); }
+  .compact .sv-name { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; margin-top: 40px; background: linear-gradient(90deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .compact .sv-hook { font-size: clamp(24px, 2.1vw, 31px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; color: var(--ink); text-wrap: balance; }
+  .compact .sv-list .body { font-size: 16px; line-height: 1.45; color: var(--ink-soft); margin-top: auto; padding-top: 8px; }
+  .compact .steps-title { text-align: center; margin-top: clamp(24px, 4vw, 56px); font-size: clamp(30px, 3.6vw, 56px); letter-spacing: -.035em; }
   .compact .steps li { border-top: 1px solid rgb(0 0 0 / .12); }
+  .st-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .steps li:nth-child(2) .st-n { background: #0A84FF; } .steps li:nth-child(3) .st-n { background: #8E44D8; }
   .compact .steps .h3 { font-size: clamp(19px, 1.6vw, 22px); }
 </style>

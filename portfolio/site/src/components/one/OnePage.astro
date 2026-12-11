@@ -7,7 +7,7 @@
 import Home from '../home/Home.astro';
 import Case from '../cases/Case.astro';
 import { projects } from '../../data/projects';
-import { ui, type Lang } from '../../data/i18n';
+import { ui, hl, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
@@ -18,10 +18,10 @@ const list = projects;
 ---
 <Home lang={lang} visas={false} servicesFirst>
   <section id="projets" class="one-intro wrap" aria-labelledby="one-title">
-    <h2 id="one-title" class="h1">{t.workTitle}</h2>
-    <p class="lede">{t.workIntro}</p>
+    <h2 id="one-title" class="h1" set:html={hl(t.workTitle)} data-rv />
+    <p class="lede" data-rv>{t.workIntro}</p>
     <ol class="one-list">
-      {list.map((p, i) => (<li><a href={`#${p.slug}`}><span>{pad(i + 1)}</span> {p.name} <em>{p.place[lang]}</em></a></li>))}
+      {list.map((p, i) => (<li><a href={`#${p.slug}`} style={p.pitch ? `--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl.at(-1)}` : ''}><span>{pad(i + 1)}</span> <b>{p.name}</b> <em>{p.pitch?.kick[lang] ?? p.place[lang]}</em><small>{p.line[lang]}</small></a></li>))}
     </ol>
   </section>
   {list.map((p, i) => (
@@ -30,21 +30,36 @@ const list = projects;
         <p class="one-nm">{p.name}</p>
         <p class="one-n">{pad(i + 1)} / {pad(list.length)} · {p.place[lang]}</p>
       </header>
+      {p.pitch && (
+        <div class="one-pitch wrap" style={`--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl[1] ?? p.pitch.hl[0]};--h3:${p.pitch.hl[2] ?? p.pitch.hl[1] ?? p.pitch.hl[0]}`}>
+          <p class="pitch-k" data-rv><span>{pad(i + 1)}</span>{p.pitch.kick[lang]}</p>
+          <p class="pitch-t" data-rv set:html={hl(p.pitch.text[lang])} />
+        </div>
+      )}
       <Case slug={p.slug} lang={lang} single />
     </section>
   ))}
 </Home>
 <style>
   .one-intro { display: grid; gap: 16px; padding-block: clamp(72px, 9vw, 140px); background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
-  .one-intro .h1 { font-size: clamp(44px, 6vw, 96px); text-align: center; }
+  .one-intro .h1 { font-size: clamp(44px, 7vw, 112px); text-align: center; }
+  .one-intro .h1 :global(.hl) { --h1: #141DBE; --h2: #8E44D8; --h3: #F2628B; }
   .one-intro > .lede { text-align: center; margin-inline: auto; color: var(--ink-soft); }
   .one-list { list-style: none; padding: 0; margin: 24px auto 0; width: 100%; max-width: 1100px; border-top: 1px solid rgb(0 0 0 / .12); }
   .one-list a { color: inherit; text-decoration: none; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: baseline; padding: 14px 0; font-weight: 600; letter-spacing: -.025em; font-size: clamp(22px, 2.6vw, 36px); padding-block: 18px; transition: color .2s; }
   .one-list li { border-bottom: 1px solid rgb(0 0 0 / .12); }
   .one-list a:hover b, .one-list a:hover { color: var(--cobalt); }
   .one-list span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-  .one-list em { grid-column: 2; font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 0; color: var(--ink-soft); }
-  @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; } }
+  .one-list b { font-weight: 600; transition: letter-spacing .5s var(--spring); }
+  .one-list em { grid-column: 2; font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--h1, var(--cobalt)) 62%, #1D1D1F); }
+  .one-list small { grid-column: 2; font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); max-width: 60ch; }
+  .one-list a:hover b { letter-spacing: -.01em; }
+  @media (min-width: 800px) { .one-list a { grid-template-columns: 56px 1fr auto; } .one-list em { grid-column: 3; grid-row: 1; } .one-list small { grid-column: 2 / 4; } }
+  /* Opening statement of each project. */
+  .one-pitch { padding-block: clamp(64px, 9vw, 150px) clamp(40px, 6vw, 96px); display: grid; gap: 22px; }
+  .pitch-k { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 72%, transparent); }
+  .pitch-k span { display: inline-grid; place-items: center; min-width: 38px; height: 26px; padding: 0 10px; border-radius: 99px; background: linear-gradient(90deg, var(--h1), var(--h2)); color: #fff; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .pitch-t { font-weight: 700; letter-spacing: -.04em; line-height: 1.02; font-size: clamp(40px, 7.2vw, 116px); max-width: 16ch; text-wrap: balance; }
   .one-case { background: var(--bg); color: var(--ink); position: relative; overflow-x: clip; }
   /* Local nav: sticks under the main bar while you read the project. */
   .one-head {
