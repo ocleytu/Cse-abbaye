@@ -6,6 +6,8 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ui, type Lang } from '../data/i18n';
 import { baseFont } from '../data/fonts';
+import { getImage } from 'astro:assets';
+import capa from '../assets/profil/passaporte-capa.png';
 
 interface Props {
   lang: Lang;
@@ -24,6 +26,8 @@ interface Props {
 }
 const { lang, title, description, altPath, og = '/og/home.jpg', bg, ink, accent, navInk, onePage = false } = Astro.props;
 const t = ui[lang];
+// Home pages open on the passport cover: fetch it before the inline styles are parsed.
+const coverSet = bg ? '' : (await Promise.all([420, 640, 900].map(async (w) => `${(await getImage({ src: capa, format: 'avif', width: w })).src} ${w}w`))).join(', ');
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alt = new URL(altPath, Astro.site);
@@ -35,6 +39,7 @@ const style = [bg && `--bg:${bg}`, ink && `--ink:${ink}`, accent && `--accent:${
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {coverSet && <link rel="preload" as="image" type="image/avif" imagesrcset={coverSet} imagesizes="(min-width: 900px) 520px, 86vw" fetchpriority="high" />}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />

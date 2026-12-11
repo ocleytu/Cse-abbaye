@@ -1,0 +1,137 @@
+---
+/**
+ * An app-store style gallery for one project: tall panels, one idea each,
+ * a big headline, the real screen and a quote lifted from the interface.
+ */
+import { Picture } from 'astro:assets';
+import { previews } from '../../data/previews';
+import type { Lang } from '../../data/i18n';
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const pv = previews[slug];
+const fr = lang === 'fr';
+// *word* -> <em>word</em>
+const em = (s: string) => s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+const plain = (s: string) => s.replace(/\*/g, '');
+---
+{pv && (
+  <section class:list={['ap-sec', `f-${pv.font}`, `e-${pv.emph}`]} aria-label={fr ? `Aperçu de ${pv.wordmark}` : `${pv.wordmark} preview`} data-ap>
+    <div class="wrap ap-head">
+      <h2 class="ap-h">{fr ? 'Aperçu' : 'Preview'}</h2>
+      <div class="ap-nav" aria-hidden="true">
+        <button type="button" class="ap-btn" data-dir="-1" tabindex="-1"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" class="ap-btn" data-dir="1" tabindex="-1"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+    <ul class="ap-row" data-ap-row tabindex="0" aria-label={fr ? 'Faites défiler les visuels' : 'Scroll the panels'}>
+      {pv.panels.map((p, i) => (
+        <li class="ap" style={`--bg:${p.bg};--ink:${p.ink};--acc:${p.acc ?? p.ink}`}>
+          <h3 class="ap-t" set:html={em(p.title[lang])} />
+          {p.sub && <p class="ap-s">{p.sub[lang]}</p>}
+          {p.tabs && <p class="ap-tabs" aria-hidden="true">{p.tabs.map((t, k) => <span class:list={{ on: k === p.tab }}>{t}</span>)}</p>}
+          {p.photos?.map((ph) => (
+            <div class="ap-ph" style={`left:${ph.x}%;top:${ph.y}%;width:${ph.w}%;--r:${ph.rot}deg`}>
+              <Picture src={ph.img} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(min-width: 900px) 260px, 64vw" alt="" loading="lazy" />
+            </div>
+          ))}
+          {p.screen && (
+            <div class="ap-dev" style={`--pos:${p.pos ?? '50% 0%'}`}>
+              <Picture src={p.screen} formats={['avif']} fallbackFormat="webp" widths={[360, 640]} sizes="(min-width: 900px) 250px, 62vw" alt={`${pv.alt[lang]} : ${plain(p.title[lang])}`} loading="lazy" />
+            </div>
+          )}
+          {p.badge && (
+            <svg class="ap-badge" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><linearGradient id={`bg-${slug}-${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB2FF"/><stop offset=".55" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1B3FD1"/></linearGradient></defs>
+              <path fill={`url(#bg-${slug}-${i})`} d="M50 4l9 9 12-3 4 12 12 4-3 12 9 9-9 9 3 12-12 4-4 12-12-3-9 9-9-9-12 3-4-12-12-4 3-12-9-9 9-9-3-12 12-4 4-12 12 3z"/>
+              <path d="M32 51l12 12 25-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          )}
+          {p.bubble && (
+            <p class:list={['ap-bub', p.bubble.x === 'r' ? 'r' : 'l']} style={`--by:${p.bubble.y ?? 14}%`}>
+              {p.bubble.k && <small>{p.bubble.k[lang]}</small>}
+              <span>{p.bubble.t}</span>
+            </p>
+          )}
+          {p.mark && <p class="ap-wm" aria-hidden="true">{pv.wordmark}</p>}
+        </li>
+      ))}
+    </ul>
+    {pv.note && <p class="wrap ap-note">{pv.note[lang]}</p>}
+  </section>
+)}
+
+<style>
+  .ap-sec { padding-block: clamp(24px, 4vw, 56px) clamp(48px, 6vw, 96px); }
+  .ap-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .ap-h { font-weight: 700; letter-spacing: -.03em; font-size: clamp(26px, 2.6vw, 36px); }
+  .ap-nav { display: none; gap: 8px; }
+  @media (hover: hover) and (min-width: 900px) { .ap-nav { display: flex; } }
+  .ap-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+    background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; transition: background-color .2s, transform .12s; }
+  .ap-btn:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+  .ap-btn:active { transform: scale(.94); }
+  .ap-btn svg { width: 16px; height: 16px; }
+  .ap-row {
+    list-style: none; margin: 0; display: flex; gap: clamp(12px, 1.4vw, 20px);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 6px max(var(--g), calc((100vw - 1320px) / 2)) 26px; scroll-padding-inline: max(var(--g), calc((100vw - 1320px) / 2));
+  }
+  .ap-row::-webkit-scrollbar { display: none; }
+  .ap-row:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .ap {
+    position: relative; flex: 0 0 clamp(236px, 21vw, 300px); aspect-ratio: 9 / 19.5; scroll-snap-align: start;
+    border-radius: clamp(26px, 2.6vw, 36px); overflow: hidden; container-type: inline-size; isolation: isolate;
+    background: var(--bg); color: var(--ink);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 24px 50px -26px rgb(0 0 0 / .5);
+    transition: transform .5s var(--spring), box-shadow .5s var(--spring);
+  }
+  @media (max-width: 700px) { .ap { flex-basis: 72vw; } }
+  @media (hover: hover) { .ap:hover { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 40px 70px -30px rgb(0 0 0 / .6); } }
+
+  .ap-t { position: relative; z-index: 3; padding: 14% 8% 0; text-align: center; font-size: 11cqi; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  .ap-s { position: relative; z-index: 3; margin-top: 3.4cqi; padding-inline: 10%; text-align: center; font-size: 4.6cqi; line-height: 1.3; opacity: .8; }
+  .ap-tabs { position: relative; z-index: 3; margin-top: 6cqi; display: flex; justify-content: center; gap: 1cqi; font-size: 3.9cqi; font-weight: 600; white-space: nowrap; }
+  .ap-tabs span { padding: 2.2cqi 3.6cqi; border-radius: 99px; opacity: .78; }
+  .ap-tabs span.on { opacity: 1; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+
+  /* the screen: a phone display rising from the bottom edge */
+  .ap-dev { position: absolute; z-index: 1; left: 9%; right: 9%; bottom: -5%; height: 69%; border-radius: 8cqi 8cqi 0 0; overflow: hidden;
+    box-shadow: 0 0 0 1.6cqi color-mix(in srgb, var(--ink) 92%, var(--bg)), 0 30px 50px -20px rgb(0 0 0 / .55); background: #000; }
+  .ap-dev :global(picture), .ap-dev :global(img) { display: block; width: 100%; height: 100%; }
+  .ap-dev :global(img) { object-fit: cover; object-position: var(--pos); }
+  .ap-ph { position: absolute; z-index: 1; border-radius: 5cqi; overflow: hidden; transform: rotate(var(--r)); box-shadow: 0 22px 40px -16px rgb(0 0 0 / .6); }
+  .ap-ph :global(img) { display: block; width: 100%; height: auto; }
+
+  .ap-bub { position: absolute; z-index: 4; bottom: var(--by); max-width: 78%; display: grid; gap: 1cqi;
+    padding: 3.6cqi 4.4cqi; border-radius: 5cqi; background: #fff; color: #17171C; box-shadow: 0 18px 34px -14px rgb(0 0 0 / .45);
+    font-size: 4.5cqi; line-height: 1.25; font-weight: 600; }
+  .ap-bub.l { left: 5%; transform: rotate(-2deg); }
+  .ap-bub.r { right: 5%; transform: rotate(2deg); }
+  .ap-bub small { font-size: 3.4cqi; font-weight: 500; color: #55555C; }
+  .ap-bub span::before { content: '“ '; color: var(--acc); font-weight: 800; }
+  .ap-badge { position: absolute; z-index: 4; right: 3%; top: 36%; width: 24cqi; height: auto; transform: rotate(12deg); filter: drop-shadow(0 10px 14px rgb(27 63 209 / .45)); }
+  .ap-wm { position: absolute; z-index: 4; left: 0; right: 0; bottom: 4.5%; text-align: center; font-size: 13cqi; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); text-shadow: 0 2px 20px rgb(0 0 0 / .35); }
+  .ap-note { margin-top: 4px; font-size: 13px; opacity: .7; }
+
+  /* each product speaks with its own type */
+  .f-serif .ap-t { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 600; }
+  .f-serif .ap-t :global(em) { font-family: 'Cormorant Garamond Variable', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.12em; color: var(--acc); }
+  .f-serif .ap-wm { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 600; font-size: 10cqi; letter-spacing: -.02em; }
+  .f-unb .ap-t { font-family: 'Unbounded Variable', system-ui, sans-serif; font-weight: 700; font-size: 9cqi; letter-spacing: -.04em; }
+  .f-unb .ap-wm { font-family: 'Unbounded Variable', system-ui, sans-serif; font-size: 14cqi; }
+  .e-mark .ap-t :global(em) { font-style: normal; color: #fff; background: linear-gradient(90deg, #FF3D7F, #B03DF2); padding: 0 .18em; border-radius: .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.2; }
+  .f-sans .ap-t { font-weight: 700; letter-spacing: -.045em; }
+  .e-grad .ap-t :global(em) { font-style: normal; background: linear-gradient(90deg, #FF5E8A, #B66BFF 50%, #4FA3FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .ap { transition: none; } .ap:hover { transform: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ap]').forEach((sec) => {
+    const row = sec.querySelector<HTMLElement>('[data-ap-row]')!;
+    sec.querySelectorAll<HTMLButtonElement>('.ap-btn').forEach((b) => b.addEventListener('click', () => {
+      const card = row.querySelector<HTMLElement>('.ap');
+      const step = card ? card.getBoundingClientRect().width + 16 : 300;
+      row.scrollBy({ left: Number(b.dataset.dir) * step * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+  });
+</script>

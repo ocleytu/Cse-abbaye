@@ -6,6 +6,7 @@
  */
 import Home from '../home/Home.astro';
 import Case from '../cases/Case.astro';
+import AppPreview from './AppPreview.astro';
 import { projects } from '../../data/projects';
 import { ui, hl, type Lang } from '../../data/i18n';
 interface Props { lang: Lang }
@@ -36,6 +37,7 @@ const list = projects;
           <p class="pitch-t" data-rv set:html={hl(p.pitch.text[lang])} />
         </div>
       )}
+      <AppPreview slug={p.slug} lang={lang} />
       <Case slug={p.slug} lang={lang} single />
     </section>
   ))}
