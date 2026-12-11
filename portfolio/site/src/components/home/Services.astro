@@ -1,0 +1,45 @@
+---
+/** What I do, and how we work. `compact` is the shorter version placed right after the cover. */
+import Asterisk from '../Asterisk.astro';
+import { ui, type Lang } from '../../data/i18n';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = ui[lang].home;
+---
+<section class={`services wrap band ${compact ? 'compact' : ''}`} aria-labelledby="sv-title">
+  <h2 id="sv-title" class="h2">{t.servicesTitle}</h2>
+  <ul class="sv-list">
+    {t.services.map(([name, text]) => (
+      <li><Asterisk class="sv-ast" /><h3 class="sv-name">{name}</h3><p class="body">{text}</p></li>
+    ))}
+  </ul>
+  <h2 class="h3 steps-title">{t.stepsTitle}</h2>
+  <ol class="steps">
+    {t.steps.map(([name, text]) => (<li><h3 class="h3">{name}</h3><p class="body small">{text}</p></li>))}
+  </ol>
+</section>
+
+<style>
+  .services { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .sv-list { border-top: 2px solid var(--ink); }
+  .sv-list li { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; padding: 22px 0 24px; border-bottom: 2px solid var(--ink); }
+  .sv-list :global(.sv-ast) { width: clamp(18px, 2.4vw, 34px); height: auto; color: var(--cobalt); transform: translateY(.1em); }
+  .sv-name { font-weight: 800; letter-spacing: -.055em; line-height: .92; font-size: clamp(40px, 7.4vw, 124px); }
+  .sv-list .body { grid-column: 2; color: var(--ink-soft); }
+  @media (min-width: 1000px) { .sv-list li { grid-template-columns: auto 1fr 30ch; } .sv-list .body { grid-column: 3; } }
+  .steps-title { margin-top: 24px; }
+  .steps { display: grid; gap: 24px; counter-reset: s; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 14px; display: grid; gap: 6px; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+
+  .compact { padding-block: clamp(56px, 8vw, 110px); gap: clamp(24px, 3vw, 40px); }
+  .compact .sv-list { display: grid; border-top: 0; gap: 0 clamp(24px, 3vw, 48px); }
+  @media (min-width: 800px) { .compact .sv-list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .compact .sv-list { grid-template-columns: repeat(4, 1fr); } }
+  .compact .sv-list li { grid-template-columns: auto 1fr; border-bottom: 0; border-top: 2px solid var(--ink); padding: 18px 0 8px; align-content: start; }
+  .compact .sv-list .body { grid-column: 2; font-size: 16px; }
+  .compact .sv-name { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.035em; line-height: 1.05; }
+  .compact :global(.sv-ast) { width: 18px; }
+  .compact .steps .h3 { font-size: clamp(19px, 1.6vw, 22px); }
+</style>

@@ -92,9 +92,11 @@ const explain = [
       </div>
       <Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} sizes="(min-width: 900px) 56vw, 94vw" />
     </div>
+{!single && (<>
     <div class="wrap">
       <Shot src={sUne} alt={fr ? 'À la une, réunion du 10 novembre : chaque point marqué obtenu, demandé ou à l’étude' : 'Front page, 10 November meeting: each point marked obtained, requested or under review'} url={host} class="une-shot" />
     </div>
+</>)}
   </section>
 
   <!-- 3. The request flow -->
@@ -114,9 +116,11 @@ const explain = [
         <Shot kind="phone" src={mRes} alt={fr ? 'Message prêt, avec le bouton « Envoyer au trésorier par WhatsApp »' : 'Message ready, with the “Envoyer au trésorier par WhatsApp” button'} sizes="240px" class="rp2" />
       </div>
     </div>
+{!single && (<>
     <div class="wrap">
       <Shot src={sDemande} alt={fr ? '« Votre demande est prête » : le message rédigé et les quatre étapes de « Comment ça marche »' : '“Votre demande est prête”: the written message and the four “Comment ça marche” steps'} url={`${host}/#demande`} title={fr ? 'Sur ordinateur' : 'On a computer'} caption={fr ? 'Exemple rempli pour la capture : nom et numéro fictifs.' : 'Example filled in for this capture: made-up name and number.'} class="req-desk" />
     </div>
+</>)}
   </section>
 
   <!-- 4. Explain everything -->
@@ -125,7 +129,7 @@ const explain = [
       <h2 id="cse-exp" class="h2 serif">{fr ? 'Tout expliquer, en phrases simples' : 'Explain everything, in plain sentences'}</h2>
       <p class="body lead">{fr ? 'Le droit du travail est plein de sigles. Chaque page répond à une question qu’un collègue a posée : combien, quand, à qui demander.' : 'Labour law is full of acronyms. Each page answers a question a colleague asked: how much, when, who to ask.'}</p>
       <div class="ex-grid">
-        {explain.map((e, i) => (
+        {(single ? explain.slice(0, 2) : explain).map((e, i) => (
           <Shot src={e.img} alt={e.alt} title={e.t} caption={e.d} url={host} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 12" class={`ex ex${i}`} />
         ))}
       </div>
@@ -139,6 +143,7 @@ const explain = [
     </div>
   </section>
 
+{!single && (<>
   <!-- 5. Bilingual -->
   <section class="bi" aria-labelledby="cse-bi">
     <div class="wrap bi-grid">
@@ -171,6 +176,7 @@ const explain = [
     { hex: '#F4EFE8', name: fr ? 'Pierre' : 'Stone', ink: '#1D1B19' },
     { hex: '#FCF9F6', name: fr ? 'Fond' : 'Ground', ink: '#1D1B19' },
   ]} />
+</>)}
 
   <!-- 7. La Gazette -->
   <section class="gz-intro wrap" aria-labelledby="cse-gz">
@@ -198,6 +204,7 @@ const explain = [
   <div class="toile-band" aria-hidden="true"></div>
 
   <!-- 8. Around it -->
+{!single && (<>
   <section class="around wrap" aria-labelledby="cse-around">
     <h2 id="cse-around" class="h2 serif">{fr ? 'Et autour' : 'And around it'}</h2>
     <ul>
@@ -206,6 +213,7 @@ const explain = [
       <li><b>{fr ? 'Présentations à la Direction' : 'Presentations to management'}</b><span>{fr ? 'Les propositions du CSE, mises en page dans le même univers.' : 'The CSE’s proposals, laid out in the same style.'}</span></li>
     </ul>
   </section>
+</>)}
 
   <section class="mandat wrap" aria-label={fr ? 'Le mandat' : 'The mandate'}>
     <p class="big">{fr ? 'Fait pendant mon mandat d’élu au CSE, pour les salariés de l’abbaye.' : 'Made during my elected term on the staff council, for the abbey’s staff.'}</p>

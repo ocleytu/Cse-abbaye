@@ -1,31 +1,22 @@
 ---
 import Passport from './Passport.astro';
 import Visas from './Visas.astro';
+import Services from './Services.astro';
 import Stamp from '../Stamp.astro';
 import Asterisk from '../Asterisk.astro';
 import { ui, EMAIL, INSTAGRAM, type Lang } from '../../data/i18n';
-interface Props { lang: Lang; anchors?: boolean; visas?: boolean }
-const { lang, anchors = false, visas = true } = Astro.props;
+interface Props { lang: Lang; anchors?: boolean; visas?: boolean; servicesFirst?: boolean }
+const { lang, anchors = false, visas = true, servicesFirst = false } = Astro.props;
 const t = ui[lang].home;
 const stampColors = ['#141DBE', '#B3261E', '#1F6B45'];
 const stampNames = ['Cernay', 'Olha o Clic', 'RMT'];
 ---
 <Passport lang={lang} />
+{servicesFirst && <Services lang={lang} compact />}
 {visas && <Visas lang={lang} anchors={anchors} />}
 <slot />
 
-<section class="services wrap band" aria-labelledby="sv-title">
-  <h2 id="sv-title" class="h2">{t.servicesTitle}</h2>
-  <ul class="sv-list">
-    {t.services.map(([name, text]) => (
-      <li><Asterisk class="sv-ast" /><h3 class="sv-name">{name}</h3><p class="body">{text}</p></li>
-    ))}
-  </ul>
-  <h2 class="h3 steps-title">{t.stepsTitle}</h2>
-  <ol class="steps">
-    {t.steps.map(([name, text]) => (<li><h3 class="h3">{name}</h3><p class="body small">{text}</p></li>))}
-  </ol>
-</section>
+{!servicesFirst && <Services lang={lang} />}
 
 <section id="parcours" class="about" aria-labelledby="ab-title">
   <div class="wrap band ab-grid">
@@ -69,18 +60,6 @@ const stampNames = ['Cernay', 'Olha o Clic', 'RMT'];
 </section>
 
 <style>
-  .services { display: grid; gap: clamp(28px, 4vw, 56px); }
-  .sv-list { border-top: 2px solid var(--ink); }
-  .sv-list li { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; padding: 22px 0 24px; border-bottom: 2px solid var(--ink); }
-  .sv-list :global(.sv-ast) { width: clamp(18px, 2.4vw, 34px); height: auto; color: var(--cobalt); transform: translateY(.1em); }
-  .sv-name { font-weight: 800; letter-spacing: -.055em; line-height: .92; font-size: clamp(40px, 7.4vw, 124px); }
-  .sv-list .body { grid-column: 2; color: var(--ink-soft); }
-  @media (min-width: 1000px) { .sv-list li { grid-template-columns: auto 1fr 30ch; } .sv-list .body { grid-column: 3; } }
-  .steps-title { margin-top: 24px; }
-  .steps { display: grid; gap: 24px; counter-reset: s; }
-  .steps li { border-top: 1px solid var(--ink); padding-top: 14px; display: grid; gap: 6px; }
-  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-
   .about { background: var(--paper-warm); }
   .ab-grid { display: grid; gap: 48px; }
   .ab-lede { margin-top: 24px; max-width: 30ch; }

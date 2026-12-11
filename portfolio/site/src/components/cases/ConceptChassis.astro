@@ -88,6 +88,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     <div class="wrap logo-txt"><h2 id="cc-logo" class="h2">{tx.logoT}</h2><p class="body">{tx.logoP}</p></div>
   </section>
 
+{!single && (<>
   <section aria-labelledby="cc-pal">
     <h2 id="cc-pal" class="sr-only">{tx.palT}</h2>
     <Palette colors={[
@@ -97,25 +98,9 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
       { hex: '#FFFFFF', name: fr ? 'Blanc' : 'White', ink: '#253262' },
     ]} />
   </section>
+</>)}
 
-{single ? (
-  <section class="cfg" aria-labelledby="cc-cfg">
-    <div class="wrap cfg-all">
-      <div class="cfg-ui">
-        <h2 id="cc-cfg" class="h2">{fr ? 'Quatre couleurs' : 'Four colours'}</h2>
-        <p class="body">{tx.cfgP}</p>
-      </div>
-      <ul class="cfg-list">
-        {colours.map((c) => (
-          <li>
-            <Picture src={c.img} formats={['avif']} fallbackFormat="webp" widths={[300, 600]} sizes="(min-width: 900px) 22vw, 45vw" alt={`${fr ? 'Fenêtre oscillo-battante' : 'Tilt-and-turn window'}, ${c.name}`} loading="lazy" />
-            <p><span class="chip" style={`background:${c.sw}`}></span><b>{c.name}</b><span class="sw-r">{c.ral}</span></p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-) : (
+{!single && (
   <section class="cfg" aria-labelledby="cc-cfg">
     <div class="wrap cfg-grid">
       <div class="cfg-stage" aria-live="polite">
@@ -172,10 +157,12 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     </figure>
   </section>
 
+{!single && (<>
   <figure class="samples">
     <Picture src={samples} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Échantillons de profilés en PVC blanc, aluminium anthracite et bois, avec un mètre ruban' : 'Profile samples in white PVC, anthracite aluminium and wood, with a tape measure'} loading="lazy" class="fill" />
     <figcaption class="wrap small">{tx.samT}</figcaption>
   </figure>
+</>)}
 
   <section class="reel-sec wrap band" aria-labelledby="cc-reel">
     <div class="reel-txt"><h2 id="cc-reel" class="h2">{tx.reelT}</h2><p class="body">{tx.reelP}</p></div>
@@ -185,6 +172,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     </div>
   </section>
 
+{!single && (<>
   <section class="ba" aria-labelledby="cc-ba">
     <div class="wrap ba-head"><h2 id="cc-ba" class="h2">{tx.baT}</h2><p class="body">{tx.baP}</p></div>
     <div class="ba-pair">
@@ -192,6 +180,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
       <figure><Picture src={baApres} formats={['avif']} fallbackFormat="webp" widths={[480, 960]} sizes="(min-width: 800px) 50vw, 100vw" alt={fr ? 'Illustration : même façade avec fenêtres anthracite neuves' : 'Illustration: same front with new anthracite windows'} loading="lazy" class="fill" /><figcaption>{tx.apres}</figcaption></figure>
     </div>
   </section>
+</>)}
 
   <div class="wrap visit-row"><a class="act" href={p.url} rel="noopener">{fr ? 'Ouvrir concept-chassis.netlify.app' : 'Open concept-chassis.netlify.app'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 

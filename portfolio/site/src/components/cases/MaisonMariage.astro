@@ -71,6 +71,7 @@ const tx = {
     </div>
   </section>
 
+{!single && (<>
   <section aria-label={fr ? 'Palette et typographie' : 'Palette and typeface'}>
     <Palette colors={[
       { hex: '#243B1F', name: fr ? 'Vert jardin' : 'Garden green' },
@@ -84,6 +85,7 @@ const tx = {
       </div>
     </div>
   </section>
+</>)}
 
   <figure class="full"><Picture src={convite} formats={['avif']} fallbackFormat="webp" widths={[600, 1200]} sizes="100vw" alt={fr ? 'Invitation « Ana & Pedro » avec la tour Eiffel gravée, enveloppe doublée du motif, sceau de cire ivoire' : '“Ana & Pedro” invitation with an engraved Eiffel Tower, pattern-lined envelope, ivory wax seal'} loading="lazy" class="fill" /><figcaption class="wrap small">{tx.inv}</figcaption></figure>
 
@@ -100,10 +102,12 @@ const tx = {
     <figure><Picture src={caixa} formats={['avif']} fallbackFormat="webp" widths={[550, 1100]} sizes="(min-width: 900px) 50vw, 100vw" alt={fr ? 'Coffret de bienvenue Maison Mariage ouvert sur une table en marbre' : 'Maison Mariage welcome box open on a marble table'} loading="lazy" class="fill" /><figcaption>{tx.box}</figcaption></figure>
   </div>
 
+{!single && (<>
   <section class="detail wrap band">
     <figure class="napkin"><Picture src={guardanapo} formats={['avif']} fallbackFormat="webp" widths={[550, 1100]} sizes="(min-width: 900px) 46vw, 100vw" alt={fr ? 'Serviette en lin brodée du monogramme sur une assiette' : 'Linen napkin embroidered with the monogram on a plate'} loading="lazy" /><figcaption class="small">{tx.table}</figcaption></figure>
     <figure class="selo"><Picture src={selo} formats={['avif']} fallbackFormat="webp" widths={[500, 1000]} sizes="(min-width: 900px) 30vw, 70vw" alt={fr ? 'Sceau de cire ivoire et ruban de satin sur une enveloppe' : 'Ivory wax seal and satin ribbon on an envelope'} loading="lazy" /></figure>
   </section>
+</>)}
 
   <section class="sign" aria-labelledby="mm-sign">
     <Picture src={placa} formats={['avif']} fallbackFormat="webp" widths={[450, 900]} sizes="(min-width: 900px) 45vw, 100vw" alt={fr ? 'Panneau « Bem-vindos » sur un chevalet devant un château, entouré d’hortensias blancs' : '“Bem-vindos” sign on an easel in front of a château, surrounded by white hydrangeas'} loading="lazy" class="sign-img" />
@@ -129,6 +133,7 @@ const tx = {
       <Shot src={wSimu} alt={fr ? 'Simulateur de budget : curseurs d’invités, de saison et de style, et estimation' : 'Budget simulator: sliders for guests, season and style, and the estimate'} sizes="(min-width: 900px) 58vw, 94vw" />
     </div>
 
+{!single && (<>
     <div class="wrap web-grid">
       <Shot src={wCol} alt={fr ? 'Les trois formules : Essencial, Elopement et Signature' : 'The three packages: Essencial, Elopement and Signature'} title={fr ? 'Trois formules' : 'Three packages'} caption={fr ? 'Essencial, Elopement, Signature : ce qui est compris, écrit en clair.' : 'Essencial, Elopement, Signature: what is included, written plainly.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
       <Shot src={wCustos} alt={fr ? 'Section « Quanto custa, de verdade? » qui détaille les coûts' : '“Quanto custa, de verdade?” section detailing costs'} title={fr ? 'Les coûts, ligne par ligne' : 'Costs, line by line'} caption={fr ? '« Quanto custa, de verdade? » : la question que les couples n’osent pas poser.' : '“Quanto custa, de verdade?”: the question couples don’t dare ask.'} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 11" />
@@ -139,6 +144,7 @@ const tx = {
       <Picture src={wFoot} formats={['avif']} fallbackFormat="webp" widths={[800, 1600, 2400]} sizes="100vw" alt={fr ? 'Pied de page du site : bande de motif doré et « sim · oui · para sempre »' : 'Site footer: gold pattern band and “sim · oui · para sempre”'} loading="lazy" />
       <figcaption class="wrap small">{fr ? 'Le pied de page reprend le motif de la papeterie.' : 'The footer reuses the stationery pattern.'}</figcaption>
     </figure>
+</>)}
   </section>
 
   {!single && <Next slug={p.slug} lang={lang} />}

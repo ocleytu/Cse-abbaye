@@ -60,6 +60,7 @@ const journey = [
     </ul>
   </section>
 
+{!single && (<>
   <section class="screens wrap band" aria-label={fr ? 'Écrans du prototype' : 'Prototype screens'}>
     {screens.map((s, i) => (
       <figure class={`scr s${i}`}>
@@ -68,6 +69,7 @@ const journey = [
       </figure>
     ))}
   </section>
+</>)}
 
   <section class="journey" aria-labelledby="gi-j">
     <div class="wrap j-head">

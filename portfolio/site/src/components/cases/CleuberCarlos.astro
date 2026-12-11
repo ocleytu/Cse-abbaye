@@ -109,6 +109,7 @@ const shots = [
     </div>
   </section>
 
+{!single && (<>
   <section aria-label="Palette">
     <Palette colors={[
       { hex: '#0B1B3F', name: fr ? 'Bleu nuit' : 'Night blue' },
@@ -120,6 +121,7 @@ const shots = [
     ]} />
     <p class="wrap pal-note">{fr ? 'Le rouge n’apparaît que sur l’étiquette « Urgente ».' : 'Red only appears on the “Urgente” label.'}</p>
   </section>
+</>)}
 
   {!single && <Next slug={p.slug} lang={lang} />}
 </article>
