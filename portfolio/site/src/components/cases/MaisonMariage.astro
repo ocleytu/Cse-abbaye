@@ -36,7 +36,7 @@ const fr = lang === 'fr';
 const serif = "'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif";
 const tx = {
   monoT: fr ? 'Deux M, une maison' : 'Two Ms, one house',
-  monoP: fr ? 'Le monogramme entrelace les deux M du nom. L’écusson l’entoure de lauriers, avec la tour Eiffel en cimier.' : 'The monogram interlaces the two Ms of the name. The crest wraps it in laurels, with the Eiffel Tower on top.',
+  monoP: fr ? 'Deux M entrelacés, des lauriers et la tour Eiffel en cimier.' : 'Two interlaced Ms, laurels and the Eiffel Tower on top.',
   typeP: fr ? 'Cormorant Garamond pour les titres : un romain classique, qui reste lisible en grand comme sur une carte de table.' : 'Cormorant Garamond for titles: a classic roman that stays readable large and on a place card.',
   sealT: fr ? 'Le sceau' : 'The seal',
   sealP: fr ? 'Il ferme les invitations, en ivoire ou en vert.' : 'It closes the invitations, in ivory or green.',
@@ -117,7 +117,7 @@ const tx = {
   <section class="web" aria-labelledby="mm-web">
     <div class="wrap web-head">
       <h2 id="mm-web" class="mm-h2">{fr ? 'Le site' : 'The website'}</h2>
-      <p class="body">{fr ? 'Écrit en portugais pour des couples brésiliens qui veulent se marier à Paris. Il montre les lieux, explique les prix sans détour et laisse chaque couple estimer son budget avant d’écrire à l’agence.' : 'Written in Portuguese for Brazilian couples who want to marry in Paris. It shows the venues, explains prices plainly and lets each couple estimate a budget before contacting the agency.'}</p>
+      <p class="body">{fr ? 'En portugais, pour les couples brésiliens : les lieux, les prix sans détour, et un budget estimé avant d’écrire.' : 'In Portuguese, for Brazilian couples: the venues, plain prices, and a budget estimate before writing in.'}</p>
     </div>
     <div class="wrap web-stage">
       <Shot src={wHero} alt={fr ? 'Accueil du site Maison Mariage : « Digam sim em Paris »' : 'Maison Mariage home page: “Digam sim em Paris”'} class="mm-main" eager={false} />
@@ -127,7 +127,7 @@ const tx = {
     <div class="wrap simu">
       <div class="simu-txt">
         <h3 class="mm-h3">{fr ? 'Un simulateur de budget' : 'A budget simulator'}</h3>
-        <p class="body">{fr ? '« Que casamento vocês podem ter em Paris? » Le couple règle le nombre d’invités, la saison et le style ; le site répond par un budget et la formule la plus proche.' : '“Que casamento vocês podem ter em Paris?” The couple sets guests, season and style; the site answers with a budget and the closest package.'}</p>
+        <p class="body">{fr ? 'Invités, saison, style : le site répond par un budget et une formule.' : 'Guests, season, style: the site answers with a budget and a package.'}</p>
         <Shot kind="phone" src={wMSimu} alt={fr ? 'Le simulateur sur téléphone' : 'The simulator on a phone'} sizes="220px" class="mm-ph2" />
       </div>
       <Shot src={wSimu} alt={fr ? 'Simulateur de budget : curseurs d’invités, de saison et de style, et estimation' : 'Budget simulator: sliders for guests, season and style, and the estimate'} sizes="(min-width: 900px) 58vw, 94vw" />

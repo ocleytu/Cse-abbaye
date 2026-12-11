@@ -40,8 +40,8 @@ const all: Project[] = [
       en: 'Made-to-measure windows, doors and shutters. A brand and a site that bring in quote requests.',
     },
     context: {
-      fr: 'Concept Chassis pose des fenêtres, portes et volets sur mesure à Asse, en Belgique. Le site devait amener des demandes de devis en Flandre et à Bruxelles.',
-      en: 'Concept Chassis fits made-to-measure windows, doors and shutters in Asse, Belgium. The site had to bring in quote requests from Flanders and Brussels.',
+      fr: 'Fenêtres, portes et volets sur mesure à Asse, en Belgique. Objectif : des demandes de devis.',
+      en: 'Made-to-measure windows, doors and shutters in Asse, Belgium. The goal: quote requests.',
     },
     role: {
       fr: 'Identité, site, configurateur, catalogue et vidéo : tout, du logo à la mise en ligne.',
@@ -50,17 +50,15 @@ const all: Project[] = [
     deliverables: {
       fr: [
         'Logo redessiné en vectoriel et charte graphique',
-        'Site en français et en néerlandais, avec 26 pages par ville et par produit',
-        'Configurateur : matériau, couleur et vitrage, repris dans la demande de devis',
-        'Catalogue PDF de 6 pages',
-        'Modèles de posts et Reel de 21 secondes',
+        'Site en français et en néerlandais, 26 pages par ville et produit',
+        'Configurateur relié à la demande de devis',
+        'Catalogue de 6 pages, posts et Reel de 21 secondes',
       ],
       en: [
         'Logo redrawn as vector, plus brand guidelines',
-        'Site in French and Dutch, with 26 pages by town and product',
-        'Configurator: material, colour and glazing, carried into the quote request',
-        '6-page PDF catalogue',
-        'Post templates and a 21-second Reel',
+        'Site in French and Dutch, 26 pages by town and product',
+        'Configurator linked to the quote request',
+        '6-page catalogue, posts and a 21-second Reel',
       ],
     },
     url: 'https://concept-chassis.netlify.app',
@@ -85,8 +83,8 @@ const all: Project[] = [
       en: 'My wedding brand in Paris for Brazilian couples. A pattern between Haussmann balconies and tropical leaves.',
     },
     context: {
-      fr: 'Maison Mariage est ma propre marque : une maison qui organise à Paris le mariage de couples brésiliens. Le motif mêle balcons haussmanniens et feuillages tropicaux.',
-      en: 'Maison Mariage is my own brand: a house that plans Paris weddings for Brazilian couples. The pattern weaves Haussmann balconies into tropical leaves.',
+      fr: 'Ma propre marque : des mariages à Paris pour couples brésiliens.',
+      en: 'My own brand: Paris weddings for Brazilian couples.',
     },
     role: {
       fr: 'Fondateur et designer : du nom au site.',
@@ -127,8 +125,8 @@ const all: Project[] = [
       en: 'My dating app for Brazilians in Europe. Three profiles a day, one week to set a date.',
     },
     context: {
-      fr: 'Ginga est une app de rencontre que je conçois pour les Brésiliens d’Europe. Trois profils par jour, puis une semaine pour fixer un rendez-vous. C’est un prototype : l’app n’est pas encore lancée.',
-      en: 'Ginga is a dating app I’m designing for Brazilians in Europe. Three profiles a day, then one week to set a date. It’s a prototype: the app hasn’t launched yet.',
+      fr: 'Une app de rencontre pour les Brésiliens d’Europe. Prototype, pas encore lancée.',
+      en: 'A dating app for Brazilians in Europe. A prototype, not launched yet.',
     },
     role: {
       fr: 'Fondateur et designer produit.',
@@ -137,13 +135,13 @@ const all: Project[] = [
     deliverables: {
       fr: [
         'Nom, logo et univers de couleurs',
-        'Règles du produit : pas de swipe infini, profils vérifiés',
-        'Prototype cliquable : inscription, cartes, messages, profil',
+        'Règles : pas de swipe infini, profils vérifiés',
+        'Prototype cliquable complet',
       ],
       en: [
         'Name, logo and colour world',
-        'Product rules: no endless swiping, verified profiles',
-        'Clickable prototype: sign-up, cards, messages, profile',
+        'Rules: no endless swiping, verified profiles',
+        'Full clickable prototype',
       ],
     },
     cover: giCover,
@@ -211,8 +209,8 @@ const all: Project[] = [
       en: 'The staff council’s website, and its newspaper, made during my elected term.',
     },
     context: {
-      fr: 'Élu au comité des salariés de l’Abbaye des Vaux de Cernay, je m’occupe aussi de sa communication, dans le cadre de mon mandat. J’ai créé son site, où les salariés font leurs demandes de prise en charge et suivent le budget et les réunions, puis son journal, La Gazette.',
-      en: 'As an elected member of the staff council at the Abbaye des Vaux de Cernay, I also run its communication, as part of my mandate. I created its website, where staff send reimbursement requests and follow the budget and meetings, then its newspaper, La Gazette.',
+      fr: 'Élu au CSE de l’Abbaye des Vaux de Cernay, j’ai créé son site et son journal pendant mon mandat.',
+      en: 'As an elected staff council member at the Abbaye des Vaux de Cernay, I made its website and newspaper during my term.',
     },
     role: {
       fr: 'Élu, maquettiste et développeur du site.',
@@ -220,18 +218,16 @@ const all: Project[] = [
     },
     deliverables: {
       fr: [
-        'Site en français et en anglais, lisible d’abord sur téléphone',
-        'Demande de prise en charge envoyée au trésorier par WhatsApp',
-        'Pages budget, avantages, sigles, infos pratiques et recherche',
-        'La Gazette, journal des salariés : maquette et deux numéros',
-        'Affiches avec QR code, groupe WhatsApp et présentations',
+        'Site bilingue, pensé pour le téléphone',
+        'Demande de prise en charge par WhatsApp',
+        'Budget, avantages, infos pratiques et recherche',
+        'La Gazette : maquette et deux numéros',
       ],
       en: [
-        'Site in French and English, read on a phone first',
-        'Reimbursement request sent to the treasurer on WhatsApp',
-        'Budget, benefits, acronyms, practical info and search pages',
-        'La Gazette, the staff newspaper: layout and two issues',
-        'QR code posters, WhatsApp group and presentations',
+        'Bilingual site, built for phones',
+        'Reimbursement requests over WhatsApp',
+        'Budget, benefits, practical info and search',
+        'La Gazette: layout and two issues',
       ],
     },
     url: 'https://hotelabbayecse.netlify.app',
@@ -256,8 +252,8 @@ const all: Project[] = [
       en: 'A couples app I designed and built: missions, shared budget and agenda.',
     },
     context: {
-      fr: 'Nous est une app pour deux. Chacun envoie des missions à l’autre, on épargne ensemble pour un projet, on note les sorties à venir. Je l’ai conçue, dessinée et codée : c’est une web app qui s’installe sur l’écran d’accueil du téléphone et envoie des notifications.',
-      en: 'Nous is an app for two. Each person sends the other missions, you save together for a project, you keep track of upcoming plans. I designed and built it: a web app that installs on the phone’s home screen and sends notifications.',
+      fr: 'Une web app pour deux, conçue, dessinée et codée par moi. Elle s’installe sur le téléphone et envoie des notifications.',
+      en: 'A web app for two, designed, drawn and built by me. It installs on the phone and sends notifications.',
     },
     role: {
       fr: 'Concepteur, designer et développeur.',
@@ -266,17 +262,13 @@ const all: Project[] = [
     deliverables: {
       fr: [
         'Nom, icône et mot-symbole',
-        'Interface sombre, pensée comme une app native',
-        'Missions et défis de la semaine, avec points et niveaux',
-        'Budget partagé et projets d’épargne',
-        'Agenda, rappels et notifications',
+        'Interface sombre, comme une app native',
+        'Missions, budget partagé et agenda',
       ],
       en: [
         'Name, icon and wordmark',
-        'Dark interface, designed like a native app',
-        'Weekly missions and challenges, with points and levels',
-        'Shared budget and savings goals',
-        'Agenda, reminders and notifications',
+        'Dark interface, like a native app',
+        'Missions, shared budget and agenda',
       ],
     },
     cover: nousCover,

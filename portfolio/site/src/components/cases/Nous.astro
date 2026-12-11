@@ -22,25 +22,25 @@ const features = [
   {
     img: accueil, k: fr ? 'Aujourd’hui' : 'Today',
     t: fr ? 'Une page d’accueil qui raconte le couple' : 'A home page that tells the couple’s story',
-    d: fr ? 'Le compteur de jours ensemble, le prochain mensiversaire, l’humeur du moment et le défi de la semaine, en cartes, comme l’onglet du jour d’un store d’apps.' : 'Days together, the next monthly anniversary, the current mood and the week’s challenge, as cards, like the Today tab of an app store.',
+    d: fr ? 'Jours ensemble, humeur du moment et défi de la semaine, en cartes.' : 'Days together, current mood and the week’s challenge, as cards.',
     alt: fr ? 'Écran Aujourd’hui : « Jour 546 », mensiversaire, statut du moment' : 'Today screen: “Jour 546”, monthly anniversary, current mood',
   },
   {
     img: missions, k: 'Missions',
     t: fr ? 'Des missions qu’on s’envoie' : 'Missions you send each other',
-    d: fr ? 'Chacun propose une mission à l’autre, avec un lieu, une échéance et des points. Un rythme par semaine évite de tout faire en une soirée.' : 'Each person sends the other a mission, with a place, a deadline and points. A weekly pace keeps it from all happening in one night.',
+    d: fr ? 'Avec un lieu, une échéance et des points.' : 'With a place, a deadline and points.',
     alt: fr ? 'Écran Missions : rythme de la semaine et cartes de missions' : 'Missions screen: weekly pace and mission cards',
   },
   {
     img: budget, k: 'Budget',
     t: fr ? 'On épargne pour un projet' : 'Saving for a plan',
-    d: fr ? 'Un projet commun, un anneau qui se remplit, la part de chacun, et des boutons pour verser 10, 20 ou 50 € d’un geste.' : 'One shared plan, a ring that fills up, each person’s share, and buttons to put in €10, €20 or €50 in one tap.',
+    d: fr ? 'Un anneau qui se remplit, et 10, 20 ou 50 € d’un geste.' : 'A ring that fills up, and €10, €20 or €50 in one tap.',
     alt: fr ? 'Écran Budget : projet « Week-end à Lisbonne », 50 % épargné' : 'Budget screen: “Week-end à Lisbonne” plan, 50% saved',
   },
   {
     img: agenda, k: 'Agenda',
     t: fr ? 'Les prochaines sorties, au même endroit' : 'Upcoming plans, in one place',
-    d: fr ? 'Le prochain rendez-vous en tête, puis la liste, avec un rappel la veille et une page d’idées de sorties.' : 'The next date on top, then the list, with a reminder the day before and a page of ideas for going out.',
+    d: fr ? 'Le prochain rendez-vous en tête, avec un rappel la veille.' : 'The next date on top, with a reminder the day before.',
     alt: fr ? 'Écran Agenda : prochain dîner et anniversaire' : 'Agenda screen: next dinner and a birthday',
   },
 ];
@@ -51,7 +51,7 @@ const features = [
     <div class="cover-in wrap">
       <Picture src={icon} formats={['webp']} widths={[180, 360]} sizes="120px" alt="" class="icon" loading="eager" />
       <h1 class="word">Nous<span class="dot">.</span></h1>
-      <p class="tag">{fr ? 'Une app pour deux.' : 'An app for two.'}</p>
+      {!single && <p class="tag">{fr ? 'Une app pour deux.' : 'An app for two.'}</p>}
     </div>
     <div class="fan" aria-hidden="true">
       <Shot kind="phone" src={missions} alt="" sizes="(min-width: 900px) 260px, 34vw" class="f f1" />
@@ -82,7 +82,7 @@ const features = [
       </div>
       <div class="id-txt">
         <h2 id="nous-id" class="h2">{fr ? 'Deux anneaux, un dégradé' : 'Two rings, one gradient'}</h2>
-        <p class="lede">{fr ? 'L’icône entrelace deux anneaux. Le dégradé passe du rose au bleu, et revient sur les cartes de l’app. Le mot « Nous » finit par un point bleu.' : 'The icon links two rings. The gradient runs from pink to blue, and comes back on the app’s cards. The word “Nous” ends with a blue dot.'}</p>
+        <p class="lede">{fr ? 'Du rose au bleu, de l’icône aux cartes de l’app.' : 'Pink to blue, from the icon to the app’s cards.'}</p>
         <ul class="chips" aria-label={fr ? 'Couleurs' : 'Colours'}>
           <li><span style="background:#FF375F"></span>#FF375F</li>
           <li><span style="background:#BF5AF2"></span>#BF5AF2</li>

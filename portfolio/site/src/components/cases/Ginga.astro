@@ -31,12 +31,12 @@ const screens = [
 ];
 const journey = [
   { img: gLanding, t: fr ? 'La promesse' : 'The promise', d: fr ? '« Menos swipes. Mais encontros de verdade. »' : '“Menos swipes. Mais encontros de verdade.”', alt: fr ? 'Page d’accueil : « Menos swipes. Mais encontros de verdade. »' : 'Landing page: “Menos swipes. Mais encontros de verdade.”' },
-  { img: gCriar, t: fr ? 'Créer son profil' : 'Create a profile', d: fr ? 'Cinq étapes courtes, la première : « Quem é você? »' : 'Five short steps, the first: “Quem é você?”', alt: fr ? 'Création du profil, étape 1 sur 5 : « Quem é você? »' : 'Profile creation, step 1 of 5: “Quem é você?”' },
-  { img: gCartes, t: fr ? 'Trois cartes' : 'Three cards', d: fr ? 'Les profils du jour arrivent face cachée. L’app explique pourquoi il n’y en a que trois.' : 'Today’s profiles arrive face down. The app explains why there are only three.', alt: fr ? 'Trois cartes retournées et la question « Por que só 3? »' : 'Three face-down cards and the question “Por que só 3?”' },
-  { img: gJour, t: fr ? 'Un parcours' : 'A route', d: fr ? 'Chaque profil montre sa route de vie, par exemple de Belo Horizonte à Paris.' : 'Each profile shows its life route, for example from Belo Horizonte to Paris.', alt: fr ? 'Profil de Beatriz, 32 ans, avec sa « Rota de vida » BH → Paris' : 'Beatriz, 32, with her “Rota de vida” BH → Paris' },
-  { img: gChat, t: fr ? 'Sept jours' : 'Seven days', d: fr ? 'La conversation affiche le temps qui reste pour proposer un rendez-vous, avec un lieu et une heure.' : 'The chat shows the time left to suggest a date, with a place and a time.', alt: fr ? 'Conversation : « Faltam 6 dias para marcar o encontro » et une proposition samedi 15 h' : 'Chat: “Faltam 6 dias para marcar o encontro” and a Saturday 3 pm proposal' },
-  { img: gRdv, t: fr ? 'Après' : 'Afterwards', d: fr ? 'L’app demande si le rendez-vous a eu lieu. La réponse nourrit l’indice de confiance.' : 'The app asks whether the date happened. The answer feeds the trust score.', alt: fr ? 'Écran « O encontro aconteceu? »' : '“O encontro aconteceu?” screen' },
-  { img: gAmis, t: fr ? 'Les amis' : 'Friends', d: fr ? 'Inviter des amis débloque plus de conversations, pas plus de swipes.' : 'Inviting friends unlocks more chats, not more swiping.', alt: fr ? 'Écran « Convide amigos, converse com mais gente »' : '“Convide amigos, converse com mais gente” screen' },
+  { img: gCriar, t: fr ? 'Créer son profil' : 'Create a profile', d: fr ? 'Cinq étapes courtes.' : 'Five short steps.', alt: fr ? 'Création du profil, étape 1 sur 5 : « Quem é você? »' : 'Profile creation, step 1 of 5: “Quem é você?”' },
+  { img: gCartes, t: fr ? 'Trois cartes' : 'Three cards', d: fr ? 'Les profils du jour, face cachée.' : 'Today’s profiles, face down.', alt: fr ? 'Trois cartes retournées et la question « Por que só 3? »' : 'Three face-down cards and the question “Por que só 3?”' },
+  { img: gJour, t: fr ? 'Un parcours' : 'A route', d: fr ? 'De Belo Horizonte à Paris, par exemple.' : 'From Belo Horizonte to Paris, for example.', alt: fr ? 'Profil de Beatriz, 32 ans, avec sa « Rota de vida » BH → Paris' : 'Beatriz, 32, with her “Rota de vida” BH → Paris' },
+  { img: gChat, t: fr ? 'Sept jours' : 'Seven days', d: fr ? 'Le temps qui reste pour proposer un rendez-vous.' : 'The time left to suggest a date.', alt: fr ? 'Conversation : « Faltam 6 dias para marcar o encontro » et une proposition samedi 15 h' : 'Chat: “Faltam 6 dias para marcar o encontro” and a Saturday 3 pm proposal' },
+  { img: gRdv, t: fr ? 'Après' : 'Afterwards', d: fr ? 'Le rendez-vous a-t-il eu lieu ?' : 'Did the date happen?', alt: fr ? 'Écran « O encontro aconteceu? »' : '“O encontro aconteceu?” screen' },
+  { img: gAmis, t: fr ? 'Les amis' : 'Friends', d: fr ? 'Plus de conversations, pas plus de swipes.' : 'More chats, not more swiping.', alt: fr ? 'Écran « Convide amigos, converse com mais gente »' : '“Convide amigos, converse com mais gente” screen' },
 ];
 ---
 <article class="gi">
@@ -74,7 +74,7 @@ const journey = [
   <section class="journey" aria-labelledby="gi-j">
     <div class="wrap j-head">
       <h2 id="gi-j" class="h2">{fr ? 'Le parcours, écran par écran' : 'The journey, screen by screen'}</h2>
-      <p class="body">{fr ? 'Le prototype se parcourt en entier, de la page d’accueil au rendez-vous. Captures faites avec le compte de démonstration.' : 'The prototype can be used end to end, from landing page to date. Captures made with the demo account.'}</p>
+      <p class="body">{fr ? 'De l’accueil au rendez-vous. Compte de démonstration.' : 'From landing page to date. Demo account.'}</p>
     </div>
     <ol class="j-strip wrap" aria-label={fr ? 'Écrans du parcours' : 'Journey screens'}>
       {journey.map((j, i) => (
@@ -98,7 +98,7 @@ const journey = [
     <div class="grad" aria-hidden="true"><span>#DA401D</span><span>#D7135E</span><span>#7D2ACA</span></div>
     <div class="type wrap">
       <p class="type-aa" aria-hidden="true">ginga</p>
-      <div><p class="type-n">Unbounded</p><p class="body">{fr ? 'Le logo est composé en Unbounded, en minuscules, et prend le dégradé de l’app.' : 'The logo is set in Unbounded, in lowercase, and takes the app’s gradient.'}</p></div>
+      <div><p class="type-n">Unbounded</p><p class="body">{fr ? 'En minuscules, avec le dégradé de l’app.' : 'Lowercase, in the app’s gradient.'}</p></div>
     </div>
   </section>
 

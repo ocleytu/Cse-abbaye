@@ -44,8 +44,8 @@ const steps = fr
   : [['Fill in the form', 'Two minutes, from your phone.'], ['Send the message on WhatsApp', 'It opens already written for the CSE treasurer.'], ['Attach your receipt', 'A photo of a paid invoice in your name.'], ['Hand in your bank details', 'To a CSE member, for the refund.']];
 
 const explain = [
-  { img: sBudget, t: fr ? 'Le budget, en clair' : 'The budget, plainly', d: fr ? 'Les deux budgets du CSE, ce que la loi impose, ce que le CSE demande, et une frise de ce qui a été fait.' : 'The CSE’s two budgets, what the law requires, what the CSE is asking for, and a timeline of what has been done.', alt: fr ? 'Page Budget : trois chiffres clés, les deux budgets et la frise « Où en est-on ? »' : 'Budget page: three key figures, the two budgets and the “Where do we stand?” timeline' },
-  { img: sAvantages, t: fr ? 'Les avantages' : 'Benefits', d: fr ? 'La carte du groupe et les avantages propres à l’abbaye, présentés comme des cartes à garder.' : 'The group card and the abbey’s own benefits, shown as cards to keep.', alt: fr ? 'Page Avantages : carte Accor ALL Heartists et cartes des avantages de l’abbaye' : 'Benefits page: Accor ALL Heartists card and the abbey’s benefit cards' },
+  { img: sBudget, t: fr ? 'Le budget, en clair' : 'The budget, plainly', d: fr ? 'Les deux budgets et ce qui a été fait.' : 'The two budgets and what has been done.', alt: fr ? 'Page Budget : trois chiffres clés, les deux budgets et la frise « Où en est-on ? »' : 'Budget page: three key figures, the two budgets and the “Where do we stand?” timeline' },
+  { img: sAvantages, t: fr ? 'Les avantages' : 'Benefits', d: fr ? 'Les avantages du groupe et de l’abbaye, en cartes.' : 'Group and abbey benefits, as cards.', alt: fr ? 'Page Avantages : carte Accor ALL Heartists et cartes des avantages de l’abbaye' : 'Benefits page: Accor ALL Heartists card and the abbey’s benefit cards' },
   { img: sSigles, t: fr ? 'Les sigles, décryptés' : 'Acronyms, decoded', d: fr ? 'BDESE, DUERP, NAO… Un champ filtre la liste pendant qu’on tape.' : 'BDESE, DUERP, NAO… A field filters the list as you type.', alt: fr ? 'Page Le CSE en clair : liste des sigles avec champ de recherche' : 'The CSE explained page: list of acronyms with a search field' },
   { img: sInfos, t: fr ? 'Infos pratiques' : 'Practical info', d: fr ? 'Temps de travail, compteurs d’heures, santé et sécurité, résultat du sondage du personnel.' : 'Working time, hour counters, health and safety, the staff survey result.', alt: fr ? 'Page Infos pratiques : temps de travail, santé et sécurité, sondage du personnel' : 'Practical info page: working time, health and safety, staff survey' },
 ];
@@ -56,9 +56,9 @@ const explain = [
       <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1206]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill" />
     </div>
     <div class="wrap hero-txt">
-      <p class="hero-k">{fr ? 'Le site et le journal du comité des salariés' : 'The staff council’s website and newspaper'}</p>
+      {!single && <p class="hero-k">{fr ? 'Le site et le journal du comité des salariés' : 'The staff council’s website and newspaper'}</p>}
       <h1 class="title">{fr ? 'CSE de l’Abbaye' : 'The Abbey staff council'}</h1>
-      <p class="hero-line">{fr ? 'Tout ce que fait le CSE, sur le téléphone de chaque salarié.' : 'Everything the staff council does, on every employee’s phone.'}</p>
+      {!single && <p class="hero-line">{fr ? 'Tout ce que fait le CSE, sur le téléphone de chaque salarié.' : 'Everything the staff council does, on every employee’s phone.'}</p>}
       <div class="hero-acts">
         <a class="act solid" href={p.url} rel="noopener">{fr ? 'Ouvrir le site' : 'Open the site'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <a class="act" href="#cse-gz">{fr ? 'Voir la Gazette' : 'See the Gazette'}</a>
@@ -71,10 +71,10 @@ const explain = [
 
   <section class="stats wrap" aria-label={fr ? 'Le site en quelques chiffres' : 'The site in a few numbers'}>
     <ul>
-      <li><b>2</b><span>{fr ? 'langues sur chaque page, français et anglais' : 'languages on every page, French and English'}</span></li>
-      <li><b>4</b><span>{fr ? 'étapes pour une demande de prise en charge' : 'steps for a reimbursement request'}</span></li>
-      <li><b>0</b><span>{fr ? 'donnée enregistrée par le site : la demande reste sur le téléphone' : 'data stored by the site: the request stays on the phone'}</span></li>
-      <li><b>{pages.length}</b><span>{fr ? 'rubriques, du budget à la boîte à idées' : 'sections, from the budget to the idea box'}</span></li>
+      <li><b>2</b><span>{fr ? 'langues, français et anglais' : 'languages, French and English'}</span></li>
+      <li><b>4</b><span>{fr ? 'étapes par demande' : 'steps per request'}</span></li>
+      <li><b>0</b><span>{fr ? 'donnée stockée par le site' : 'data stored by the site'}</span></li>
+      <li><b>{pages.length}</b><span>{fr ? 'rubriques' : 'sections'}</span></li>
     </ul>
   </section>
 
@@ -86,7 +86,7 @@ const explain = [
       <div class="site-txt">
       <p class="kick">{fr ? 'Le site' : 'The website'}</p>
       <h2 id="cse-site" class="h2 serif">{fr ? 'Un seul endroit pour tout ce que fait le CSE' : 'One place for everything the CSE does'}</h2>
-      <p class="body">{fr ? 'Avant, les informations du CSE passaient par l’affichage et le bouche-à-oreille. Le site réunit les demandes de prise en charge, la Gazette, le budget, l’agenda et la boîte à idées. Il se lit d’abord sur téléphone, en français ou en anglais, et se met sur l’écran d’accueil comme une app.' : 'Before, CSE news travelled by notice board and word of mouth. The site brings together reimbursement requests, the Gazette, the budget, the agenda and the idea box. It is read on a phone first, in French or English, and can sit on the home screen like an app.'}</p>
+      <p class="body">{fr ? 'Avant : l’affichage et le bouche-à-oreille. Maintenant : les demandes, la Gazette, le budget et l’agenda au même endroit, sur téléphone, comme une app.' : 'Before: notice boards and word of mouth. Now: requests, the Gazette, the budget and the agenda in one place, on the phone, like an app.'}</p>
       </div>
       <div class="st-phone" tabindex="0" role="img" aria-label={fr ? 'La page d’accueil entière sur téléphone ; faites défiler l’écran' : 'The whole home page on a phone; scroll the screen'}>
         <div class="ph-frame"><div class="ph-scr"><Picture src={mFull} formats={['webp']} widths={[390, 780]} sizes="260px" alt="" loading="lazy" /></div></div>
@@ -94,7 +94,7 @@ const explain = [
       </div>
     </div>
     <ul class="wrap pages" aria-label={fr ? 'Les pages du site' : 'The site’s pages'}>
-      {pages.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}
+      {pages.map(([n, d]) => <li><b>{n}</b>{!single && <span>{d}</span>}</li>)}
     </ul>
   </section>
 
@@ -103,8 +103,7 @@ const explain = [
     <div class="wrap two">
       <div class="txt">
         <h2 id="cse-home" class="h2 serif">{fr ? 'L’accueil dit ce qui a changé' : 'The home page says what has changed'}</h2>
-        <p class="body">{fr ? 'Les nouveautés en tête, en cartes de tailles différentes : la dernière Gazette, la demande de prise en charge, la boîte à idées, le budget, la prochaine réunion.' : 'What’s new comes first, as cards of different sizes: the latest Gazette, the reimbursement request, the idea box, the budget, the next meeting.'}</p>
-        <p class="body">{fr ? 'Puis le compte rendu de la dernière réunion, point par point, avec trois états : obtenu, demandé, à l’étude. Une demande n’est pas une décision, et le site le montre.' : 'Then the last meeting, point by point, with three states: obtained, requested, under review. A request is not a decision, and the site shows it.'}</p>
+        <p class="body">{fr ? 'Les nouveautés en tête, puis la dernière réunion point par point : obtenu, demandé, à l’étude.' : 'What’s new first, then the last meeting point by point: obtained, requested, under review.'}</p>
       </div>
       <Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} sizes="(min-width: 900px) 56vw, 94vw" />
     </div>
@@ -121,11 +120,11 @@ const explain = [
       <div class="req-txt">
         <p class="kick">{fr ? 'La fonction principale' : 'The main feature'}</p>
         <h2 id="cse-req" class="h2 serif">{fr ? 'Une demande de prise en charge, sans papier' : 'A reimbursement request, without paper'}</h2>
-        <p class="body">{fr ? 'Sport, culture, vacances, enfants : le salarié remplit un formulaire court. Le site prépare un message clair pour le trésorier, que le salarié envoie par WhatsApp.' : 'Sport, culture, holidays, children: the employee fills in a short form. The site prepares a clear message for the treasurer, which the employee sends on WhatsApp.'}</p>
+        <p class="body">{fr ? 'Un formulaire court. Le site rédige le message, le salarié l’envoie au trésorier par WhatsApp.' : 'A short form. The site writes the message, the employee sends it to the treasurer on WhatsApp.'}</p>
         <ol class="steps">
-          {steps.map(([t, d], i) => <li><span class="n">{i + 1}</span><div><b>{t}</b><span>{d}</span></div></li>)}
+          {steps.map(([t, d], i) => <li><span class="n">{i + 1}</span><div><b>{t}</b>{!single && <span>{d}</span>}</div></li>)}
         </ol>
-        <blockquote class="note-q">{fr ? '« Rien n’est enregistré sur ce site : votre demande reste sur votre téléphone jusqu’à son envoi au trésorier. »' : '“Nothing is stored on this site: your request stays on your phone until it is sent to the treasurer.”'}<cite>{fr ? 'Le site, sous le bouton d’envoi' : 'The site, under the send button'}</cite></blockquote>
+        {!single && <blockquote class="note-q">{fr ? '« Rien n’est enregistré sur ce site : votre demande reste sur votre téléphone jusqu’à son envoi au trésorier. »' : '“Nothing is stored on this site: your request stays on your phone until it is sent to the treasurer.”'}<cite>{fr ? 'Le site, sous le bouton d’envoi' : 'The site, under the send button'}</cite></blockquote>}
       </div>
       <div class="req-phones">
         <Shot kind="phone" src={mDemande} alt={fr ? 'Formulaire de demande sur téléphone' : 'Request form on a phone'} sizes="240px" class="rp1" />
@@ -143,7 +142,7 @@ const explain = [
   <section class="explain" aria-labelledby="cse-exp">
     <div class="wrap">
       <h2 id="cse-exp" class="h2 serif">{fr ? 'Tout expliquer, en phrases simples' : 'Explain everything, in plain sentences'}</h2>
-      <p class="body lead">{fr ? 'Le droit du travail est plein de sigles. Chaque page répond à une question qu’un collègue a posée : combien, quand, à qui demander.' : 'Labour law is full of acronyms. Each page answers a question a colleague asked: how much, when, who to ask.'}</p>
+      <p class="body lead">{fr ? 'Chaque page répond à une vraie question : combien, quand, à qui demander.' : 'Each page answers a real question: how much, when, who to ask.'}</p>
       <div class="ex-grid">
         {(single ? explain.slice(0, 2) : explain).map((e, i) => (
           <Shot src={e.img} alt={e.alt} title={e.t} caption={e.d} url={host} sizes="(min-width: 900px) 46vw, 94vw" ratio="16 / 12" class={`ex ex${i}`} />
@@ -152,7 +151,7 @@ const explain = [
       <div class="search-row">
         <div class="txt">
           <h3 class="h3 serif">{fr ? 'Une recherche qui répond' : 'A search that answers'}</h3>
-          <p class="body">{fr ? 'On tape un mot, le site trie les résultats par page et propose en tête un court résumé tiré des pages du site, signalé comme un extrait automatique à vérifier.' : 'Type a word: the site sorts results by page and puts a short summary drawn from the site’s pages on top, flagged as an automatic extract to check.'}</p>
+          <p class="body">{fr ? 'Un mot, et les résultats arrivent triés par page, avec un court résumé en tête.' : 'Type a word: results sorted by page, with a short summary on top.'}</p>
         </div>
         <Shot src={sSearch} alt={fr ? 'Recherche du mot « heures » : onglets par page, résumé « Réponse du CSE » et résultats' : 'Search for “heures”: tabs by page, a “Réponse du CSE” summary and results'} url={`${host}/#recherche`} sizes="(min-width: 900px) 56vw, 94vw" />
       </div>
@@ -198,7 +197,7 @@ const explain = [
   <section class="gz-intro wrap" aria-labelledby="cse-gz">
     <p class="kick">{fr ? 'Le journal' : 'The newspaper'}</p>
     <h2 id="cse-gz" class="h2 serif">{fr ? 'La Gazette du CSE' : 'La Gazette du CSE'}</h2>
-    <p class="body">{fr ? 'Le compte rendu des réunions, mis en page comme un journal. Elle est imprimée et affichée à l’abbaye, téléchargeable en PDF, et ses articles sont repris en texte sur le site pour se lire sur téléphone.' : 'The meeting minutes, laid out like a newspaper. It is printed and posted at the abbey, downloadable as a PDF, and its articles are on the site as text, to read on a phone.'}</p>
+    <p class="body">{fr ? 'Les réunions, mises en page comme un journal : affiché à l’abbaye, en PDF et sur le site.' : 'The meetings, laid out like a newspaper: posted at the abbey, as a PDF and on the site.'}</p>
   </section>
   <section class="une" aria-label={fr ? 'La une de la Gazette n° 2' : 'Front page of Gazette no. 2'}>
     <div class="une-pin">
@@ -210,12 +209,12 @@ const explain = [
     </div>
   </section>
   <section class="gz-site wrap" aria-label={fr ? 'La Gazette sur le site' : 'The Gazette on the site'}>
-    <Shot src={sGazette} alt={fr ? 'La Gazette sur le site : le bilan en un coup d’œil et les articles en texte' : 'The Gazette on the site: the summary at a glance and the articles as text'} url={`${host}/#gazette`} sizes="(min-width: 900px) 60vw, 94vw" ratio="2880 / 2600" title={fr ? 'La Gazette sur le site' : 'The Gazette on the site'} caption={fr ? 'Le bilan en un coup d’œil, puis chaque article en texte, avec un filtre par sujet.' : 'The summary at a glance, then each article as text, with a filter by topic.'} />
+    <Shot src={sGazette} alt={fr ? 'La Gazette sur le site : le bilan en un coup d’œil et les articles en texte' : 'The Gazette on the site: the summary at a glance and the articles as text'} url={`${host}/#gazette`} sizes="(min-width: 900px) 60vw, 94vw" ratio="2880 / 2600" title={fr ? 'La Gazette sur le site' : 'The Gazette on the site'} caption={fr ? 'Le bilan, puis chaque article, filtrable par sujet.' : 'The summary, then each article, filterable by topic.'} />
     <Shot kind="phone" src={mGazette} alt={fr ? 'La Gazette sur téléphone' : 'The Gazette on a phone'} sizes="240px" class="gz-ph" />
   </section>
   <section class="mot wrap" aria-labelledby="cse-toile">
     <h2 id="cse-toile" class="h2 serif">{fr ? 'Une toile de Jouy pour l’abbaye' : 'A toile de Jouy for the abbey'}</h2>
-    <p class="body">{fr ? 'Le motif montre l’abbaye, ses arches et ses jardins, dessinés en vert sur blanc. Il court en frise sous le titre de la Gazette.' : 'The pattern shows the abbey, its arches and gardens, drawn in green on white. It runs as a frieze under the Gazette’s masthead.'}</p>
+    <p class="body">{fr ? 'L’abbaye, ses arches et ses jardins, en vert sur blanc, en frise sous le titre.' : 'The abbey, its arches and gardens, green on white, as a frieze under the masthead.'}</p>
   </section>
   <div class="toile-band" aria-hidden="true"></div>
 
@@ -231,10 +230,10 @@ const explain = [
   </section>
 </>)}
 
-  <section class="mandat wrap" aria-label={fr ? 'Le mandat' : 'The mandate'}>
+  {!single && <section class="mandat wrap" aria-label={fr ? 'Le mandat' : 'The mandate'}>
     <p class="big">{fr ? 'Fait pendant mon mandat d’élu au CSE, pour les salariés de l’abbaye.' : 'Made during my elected term on the staff council, for the abbey’s staff.'}</p>
     <a class="act" href={p.url} rel="noopener">{fr ? `Ouvrir ${host}` : `Open ${host}`}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-  </section>
+  </section>}
 
   {!single && <Next slug={p.slug} lang={lang} />}
 </article>

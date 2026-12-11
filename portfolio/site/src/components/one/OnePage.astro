@@ -21,7 +21,7 @@ const list = projects;
     <h2 id="one-title" class="h1" set:html={hl(t.workTitle)} data-rv />
     <p class="lede" data-rv>{t.workIntro}</p>
     <ol class="one-list">
-      {list.map((p, i) => (<li><a href={`#${p.slug}`} style={p.pitch ? `--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl.at(-1)}` : ''}><span>{pad(i + 1)}</span> <b>{p.name}</b> <em>{p.pitch?.kick[lang] ?? p.place[lang]}</em><small>{p.line[lang]}</small></a></li>))}
+      {list.map((p, i) => (<li><a href={`#${p.slug}`} style={p.pitch ? `--h1:${p.pitch.hl[0]};--h2:${p.pitch.hl.at(-1)}` : ''}><span>{pad(i + 1)}</span> <b>{p.name}</b> <em>{p.pitch?.kick[lang] ?? p.place[lang]}</em></a></li>))}
     </ol>
   </section>
   {list.map((p, i) => (

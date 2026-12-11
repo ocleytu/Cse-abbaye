@@ -35,10 +35,10 @@ const p = bySlug('concept-chassis');
 const fr = lang === 'fr';
 const tx = {
   logoT: fr ? 'Le logo, redessiné en vectoriel' : 'The logo, redrawn as vector',
-  logoP: fr ? 'Redessiné en vectoriel, il s’utilise en couleur sur fond clair et en blanc sur le bleu marine.' : 'Redrawn as vector, it works in colour on light grounds and in white on navy.',
+  logoP: fr ? 'En couleur sur fond clair, en blanc sur le bleu marine.' : 'In colour on light grounds, in white on navy.',
   palT: fr ? 'Les couleurs du logo' : 'The logo’s colours',
   cfgT: fr ? 'Choisissez une couleur' : 'Pick a colour',
-  cfgP: fr ? 'Le configurateur du site : le client choisit matériau, couleur et vitrage, et son choix part avec la demande de devis.' : 'The site’s configurator: the customer picks material, colour and glazing, and the choice goes with the quote request.',
+  cfgP: fr ? 'Matériau, couleur et vitrage : le choix part avec le devis.' : 'Material, colour and glazing: the choice goes with the quote.',
   layT: fr ? 'Une fenêtre, en couches' : 'One window, in layers',
   layP: fr ? 'Faites défiler : l’ouvrant se détache du dormant pour montrer le vitrage.' : 'Scroll: the sash comes away from the frame to show the glazing.',
   catT: fr ? 'Le catalogue de 6 pages, à télécharger ou à imprimer.' : 'The 6-page catalogue, to download or print.',
@@ -74,7 +74,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
   <section class="site-sec wrap" aria-labelledby="cc-site">
     <div class="site-txt">
       <h2 id="cc-site" class="h2">{fr ? 'Le site' : 'The website'}</h2>
-      <p class="body">{fr ? 'Une page d’accueil qui commence par le configurateur : on choisit sa fenêtre avant de lire quoi que ce soit. Le site existe en français et en néerlandais, et se lit d’abord sur téléphone.' : 'A home page that opens on the configurator: you pick your window before reading anything. The site is in French and Dutch, and is read on a phone first.'}</p>
+      <p class="body">{fr ? 'On choisit sa fenêtre avant de lire quoi que ce soit. En français et en néerlandais, sur téléphone d’abord.' : 'You pick your window before reading anything. In French and Dutch, phone first.'}</p>
     </div>
     <div class="site-stage">
       <Shot src={sHero} alt={fr ? 'Accueil du site Concept Chassis : « Configurez votre châssis », avec choix du matériau, de la couleur et du vitrage' : 'Concept Chassis home page: “Configurez votre châssis”, with material, colour and glazing choices'} url="concept-chassis.netlify.app" class="cc-main" />
@@ -128,7 +128,7 @@ const poster = await getImage({ src: reelPoster, format: 'webp', width: 720 });
     <div class="wrap devis-grid">
       <div class="devis-txt">
         <h2 id="cc-devis" class="h2">{fr ? 'Du configurateur au devis' : 'From configurator to quote'}</h2>
-        <p class="body">{fr ? 'La fenêtre choisie plus haut est déjà dans le formulaire. Le client ajoute ses dimensions et quelques lignes sur son projet, sans tout réexpliquer au téléphone.' : 'The window picked above is already in the form. The customer adds sizes and a few lines about the project, without explaining it all again on the phone.'}</p>
+        <p class="body">{fr ? 'La fenêtre choisie est déjà dans le formulaire. Le client ajoute ses dimensions, et c’est parti.' : 'The chosen window is already in the form. The customer adds the sizes, and that’s it.'}</p>
       </div>
       <Shot src={sDevis} alt={fr ? 'Formulaire « Votre projet en quelques lignes », avec la configuration choisie reprise en haut' : '“Votre projet en quelques lignes” form, with the chosen configuration shown at the top'} url="concept-chassis.netlify.app/#devis" sizes="(min-width: 900px) 58vw, 94vw" />
     </div>
