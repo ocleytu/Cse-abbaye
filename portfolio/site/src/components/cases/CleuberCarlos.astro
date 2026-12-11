@@ -1,47 +1,34 @@
 ---
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/roboto';
-import { Picture } from 'astro:assets';
+import '@fontsource-variable/jost';
+import { Picture, Image } from 'astro:assets';
 import Facts from './Facts.astro';
 import Palette from './Palette.astro';
 import Next from './Next.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import logo from '../../assets/cleuber-carlos/logo.svg?raw';
-import ville from '../../assets/cleuber-carlos/ville.png';
-import cerrado from '../../assets/cleuber-carlos/cerrado.png';
-import pequi from '../../assets/cleuber-carlos/pequi.png';
+import rows from '../../assets/cleuber-carlos/site-rows.webp';
+import search from '../../assets/cleuber-carlos/site-search.webp';
+import article from '../../assets/cleuber-carlos/site-article.webp';
+import docs from '../../assets/cleuber-carlos/site-docs.webp';
+import who from '../../assets/cleuber-carlos/site-who.webp';
+import mFull from '../../assets/cleuber-carlos/site-m-full.webp';
+import mArticle from '../../assets/cleuber-carlos/site-m-article.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = bySlug('cleuber-carlos');
 const fr = lang === 'fr';
-const ills = [
-  { img: p.cover, t: 'Justiça', alt: p.coverAlt[lang], speed: 0.18 },
-  { img: ville, t: 'Brasil e mundo', alt: fr ? 'Illustration bleue d’une ville la nuit avec une tour d’horloge' : 'Blue illustration of a city at night with a clock tower', speed: 0.3 },
-  { img: cerrado, t: 'Goiás', alt: fr ? 'Illustration du cerrado au clair de lune : arbre, palmiers et oiseaux' : 'Illustration of the cerrado by moonlight: tree, palms and birds', speed: 0.12 },
-  { img: pequi, t: 'Opinião', alt: fr ? 'Illustration du pequi, fruit de Goiás, entier et coupé' : 'Illustration of the pequi, a fruit from Goiás, whole and cut', speed: 0.24 },
-];
 const logoWhite = logo.replace('fill="#0B1B3F"', 'fill="#FFFFFF"');
 const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="48" fill="#0B1410"/><g transform="translate(46.2 10.2) scale(0.92)"><path fill="#F4EFE3" d="M67.158203125 192.6953125C100.7373046875 192.6953125 124.5458984375 172.03125 125.33203125 143.056640625H87.9345703125C86.474609375 154.6240234375 79.3994140625 162.0361328125 67.9443359375 162.0361328125C53.5693359375 162.0361328125 45.0341796875 150.1318359375 45.0341796875 130.703125C45.0341796875 111.2744140625 53.45703125 99.3701171875 67.9443359375 99.3701171875C79.3994140625 99.3701171875 86.8115234375 106.669921875 88.046875 118.0126953125H125.33203125C123.6474609375 88.92578125 100.17578125 68.7109375 67.158203125 68.7109375C30.4345703125 68.7109375 5.83984375 93.8671875 5.83984375 130.703125C5.83984375 167.6513671875 30.4345703125 192.6953125 67.158203125 192.6953125Z"/><circle cx="156.7" cy="172" r="21" fill="#FFC51A"/></g></svg>';
-const slides = [
-  { tag: 'Justiça', t: 'Recurso de Jerônymo Siqueira contra cassação será julgado nesta terça, às 9h, no TJGO' },
-  { tag: 'Justiça', t: 'Ministério Público pede à Justiça que mantenha válida a cassação de Jerônymo Siqueira' },
-  { tag: 'Eleitoral', t: 'Caso Carol do Amilton Filho: defesa apresenta ata notarial que não comprova veracidade da filiação ao MDB' },
-  { tag: 'Justiça', t: 'Cassação de Jerônymo Siqueira: julgamento no TJGO coloca desembargadores sob os holofotes' },
-  { tag: 'Política', t: 'Assessora ligada a Wilder Morais participa de reunião sobre emendas e desperta questionamentos' },
-];
-const eds = ['Início', 'Política', 'Justiça', 'Goiás', 'Brasil e mundo', 'Bola', 'Opinião', 'Documentos', 'Podcast e vídeo'];
-const steps = [
-  { d: 'Origem', b: 'Cassação do mandato', t: 'O caso nasce na comarca de São Miguel do Araguaia e chega ao Tribunal de Justiça de Goiás por meio de recurso.' },
-  { d: 'Recurso', b: 'Agravo de instrumento', t: 'Processo nº 5973854-39.2026.8.09.0143, com relatoria do desembargador Rodrigo de Silveira.' },
-  { d: 'Parecer', b: 'Ministério Público se manifesta', t: 'O MP pede à Justiça que mantenha válida a cassação.' },
-  { d: '17/11 · 9h', b: 'Julgamento na 2ª Câmara Cível', t: 'A pauta do TJGO marca o julgamento do recurso para esta terça, às 9h, ou nas sessões seguintes.', now: true },
-];
-const rules = [
-  { h: 'Como apuramos', t: 'Toda informação aponta a fonte. Quando há documento, ele é publicado junto.' },
-  { h: 'Correções', t: 'Erros são corrigidos no texto, com data e hora e a indicação do que mudou.' },
-  { h: 'Publicidade', t: 'Anúncios são identificados como tal. Nenhum anunciante interfere na pauta.' },
+const shots = [
+  { img: rows, h: fr ? 'Ce qui se lit' : 'What people read', t: fr ? '« Em alta agora » pour les sujets du moment, puis le classement de la semaine, numéroté de 1 à 10.' : '“Em alta agora” for the stories of the moment, then the week’s top ten, numbered 1 to 10.', alt: fr ? 'Capture du portail : rangée « Em alta agora » et classement « Top 10 da semana »' : 'Portal capture: the “Em alta agora” row and the “Top 10 da semana” ranking' },
+  { img: search, h: fr ? 'La recherche' : 'Search', t: fr ? 'La touche / ouvre la recherche dans tous les articles, avec la rubrique et le sujet de chaque résultat.' : 'The / key opens search across every story, with each result’s section and topic.', alt: fr ? 'Capture du portail : la recherche ouverte sur le mot « cassação »' : 'Portal capture: search open on the word “cassação”' },
+  { img: article, h: fr ? 'L’article' : 'The story page', t: fr ? 'Titre, auteur, date et sujet, la photo de l’article, et à côté les autres sujets à suivre.' : 'Headline, author, date and topic, the story’s photo, and the other stories to follow beside it.', alt: fr ? 'Capture du portail : une page d’article sur le TJGO' : 'Portal capture: a story page about the TJGO' },
+  { img: docs, h: fr ? 'Les documents' : 'The documents', t: fr ? 'Les originaux derrière les articles, réunis à part pour qu’on les vérifie soi-même.' : 'The originals behind the stories, gathered on their own so readers can check them.', alt: fr ? 'Capture du portail : la section « Documentos » avec trois documents' : 'Portal capture: the “Documentos” section with three documents' },
+  { img: who, h: fr ? 'Qui signe, et l’affaire en clair' : 'Who signs, and the case explained', t: fr ? 'La présentation du journaliste, puis « Entenda o caso » : la chronologie d’une affaire, étape par étape.' : 'The journalist’s introduction, then “Entenda o caso”: a case’s timeline, step by step.', alt: fr ? 'Capture du portail : « Quem assina » avec le portrait de Cleuber Carlos, puis la chronologie d’une affaire' : 'Portal capture: “Quem assina” with Cleuber Carlos’s portrait, then a case timeline' },
 ];
 ---
 <article class="cl">
@@ -50,45 +37,51 @@ const rules = [
       <h1 class="logo"><span class="sr-only">Cleuber Carlos</span><span set:html={logo} aria-hidden="true"></span></h1>
       <p class="quote" lang="pt">« Quem apura, assina. »</p>
     </div>
-    <div class="cover-img" style={`view-transition-name:vt-${p.slug}`}>
-      <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="100vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" class="fill" />
+    <div class="wrap">
+      <figure class="browser cover-shot">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>cleuber-carlos.netlify.app</span></div>
+        <div class="screen" style={`view-transition-name:vt-${p.slug}`}>
+          <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[800, 1440, 2200]} sizes="(min-width: 1200px) 1100px, 94vw" alt={p.coverAlt[lang]} loading="eager" fetchpriority="high" />
+        </div>
+      </figure>
+      <p class="cover-line">{p.line[lang]}</p>
     </div>
-    <p class="wrap cover-line">{p.line[lang]}</p>
   </header>
 
   <Facts p={p} lang={lang} />
 
-  <section class="une" aria-labelledby="cl-une">
-    <div class="wrap une-head">
-      <h2 id="cl-une" class="h2">{fr ? 'La une' : 'The front page'}</h2>
-      <p class="body">{fr ? 'En haut du portail, cinq sujets tournent. Chacun a sa rubrique, son titre et deux boutons : lire l’article ou voir les documents.' : 'At the top of the portal, five stories rotate. Each has its section, its headline and two buttons: read the story or see the documents.'}</p>
+  <section class="phone-sec" aria-labelledby="cl-phone">
+    <div class="wrap phone-in">
+      <div class="phone-txt">
+        <h2 id="cl-phone" class="h2">{fr ? 'Pensé pour le téléphone' : 'Built for the phone'}</h2>
+        <p class="body">{fr ? 'Sur téléphone, la une passe en pleine largeur, les rangées d’articles défilent au doigt et le menu tient sous le pouce.' : 'On a phone, the front page goes full width, the story rows scroll with a finger and the menu stays under the thumb.'}</p>
+        <p class="small note">{fr ? 'La page d’accueil entière, capturée sur le site en ligne, défile dans le téléphone.' : 'The whole home page, captured from the live site, scrolls inside the phone.'}</p>
+      </div>
+      <div class="phones">
+        <div class="phone big" tabindex="0" aria-label={fr ? 'Page d’accueil du portail sur téléphone, capture entière' : 'Portal home page on a phone, full capture'} role="img">
+          <div class="ph-screen"><Image src={mFull} widths={[600]} sizes="300px" alt="" loading="lazy" class="ph-long" /></div>
+        </div>
+        <div class="phone small-ph" aria-hidden="true">
+          <div class="ph-screen"><Image src={mArticle} widths={[390, 780]} sizes="220px" alt="" loading="lazy" /></div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <section class="shots-sec" aria-labelledby="cl-shots">
     <div class="wrap">
-      <figure class="shot" lang="pt">
-        <div class="bar" aria-hidden="true">
-          <span class="bar-logo" set:html={logo}></span>
-          <ul class="bar-eds">{eds.map((e, i) => <li class={i === 0 ? 'on' : ''}>{e}</li>)}</ul>
-          <span class="bar-s">Pesquisar notícias <kbd>/</kbd></span>
-        </div>
-        <div class="hero">
-          <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640]} sizes="(min-width: 1100px) 1000px, 92vw" alt="" loading="lazy" class="hero-bg" />
-          <div class="hero-txt">
-            <div class="slides" aria-live="polite">
-              {slides.map((sl, i) => (
-                <div class="slide" data-i={i} hidden={i !== 0}>
-                  <span class="chip">{sl.tag}</span>
-                  <p class="hl">{sl.t}</p>
-                </div>
-              ))}
+      <h2 id="cl-shots" class="h2">{fr ? 'Ce qu’on y trouve' : 'What’s inside'}</h2>
+      <div class="shots">
+        {shots.map((s, i) => (
+          <figure class={`shot s${i}`}>
+            <div class="browser"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+              <Picture src={s.img} formats={['avif']} fallbackFormat="webp" widths={[700, 1400, 2000]} sizes={i === 0 ? '(min-width: 1200px) 1100px, 94vw' : '(min-width: 900px) 46vw, 94vw'} alt={s.alt} loading="lazy" />
             </div>
-            <div class="btns" aria-hidden="true"><span class="b1">Ler matéria</span><span class="b2">Mais informações</span></div>
-            <div class="pager" role="group" aria-label={fr ? 'Choisir un sujet de la une' : 'Pick a front-page story'}>
-              {slides.map((_, i) => <button type="button" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={(fr ? 'Sujet ' : 'Story ') + (i + 1)}>{String(i + 1).padStart(2, '0')}</button>)}
-            </div>
-          </div>
-        </div>
-      </figure>
-      <p class="small note">{fr ? 'Maquette recodée à partir du portail : cliquez sur 01 à 05. Les cinq titres sont de vrais articles ; sur le site, la une montre la photo de chaque article à la place de l’illustration.' : 'Mock-up recoded from the portal: click 01 to 05. All five headlines are real stories; on the site, the front page shows each story’s photo instead of the illustration.'}</p>
+            <figcaption><b>{s.h}</b><span>{s.t}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="small note">{fr ? 'Toutes les images de cette page sont des captures du site en ligne. Les photos des articles viennent des archives du blog.' : 'Every image on this page is a capture of the live site. Story photos come from the blog’s archive.'}</p>
     </div>
   </section>
 
@@ -100,15 +93,15 @@ const rules = [
     </div>
     <div class="wrap logo-txt">
       <h2 id="cl-logo" class="h2">{fr ? 'Un logo typographique' : 'A wordmark'}</h2>
-      <p class="body">{fr ? 'Le nom du journaliste, fermé par un point bleu. Bleu nuit sur le blanc du portail, blanc sur le bleu nuit. Pour l’onglet du navigateur, il se réduit au C et à un point.' : 'The journalist’s name, closed by a blue full stop. Night blue on the portal’s white, white on night blue. For the browser tab, it shrinks to the C and a dot.'}</p>
+      <p class="body">{fr ? 'Le nom du journaliste, fermé par un point bleu. Bleu nuit sur blanc, blanc sur bleu nuit. Pour l’onglet du navigateur, il se réduit au C et à un point.' : 'The journalist’s name, closed by a blue full stop. Night blue on white, white on night blue. For the browser tab, it shrinks to the C and a dot.'}</p>
     </div>
   </section>
 
-
   <section class="types" aria-labelledby="cl-type">
     <div class="wrap">
-      <h2 id="cl-type" class="h2">{fr ? 'Trois caractères' : 'Three typefaces'}</h2>
+      <h2 id="cl-type" class="h2">{fr ? 'Les caractères' : 'The typefaces'}</h2>
       <div class="spec" lang="pt">
+        <div><p class="lab">Jost · {fr ? 'la une' : 'front page'}</p><p class="s-jo">Recurso será julgado nesta terça, às 9h</p></div>
         <div><p class="lab">Fraunces · {fr ? 'titres' : 'headlines'}</p><p class="s-fr">Quem apura, assina.</p></div>
         <div><p class="lab">Roboto · {fr ? 'texte' : 'text'}</p><p class="s-ro">O Ministério Público de Goiás defende que a cassação seja mantida. O parecer é assinado pelo promotor de Justiça.</p></div>
         <div><p class="lab">IBM Plex Mono · {fr ? 'repères' : 'labels'}</p><p class="s-mo">ENTENDA O CASO · 17/11 · 9H</p></div>
@@ -116,64 +109,66 @@ const rules = [
     </div>
   </section>
 
-  <section aria-label={fr ? 'Palette' : 'Palette'}>
+  <section aria-label="Palette">
     <Palette colors={[
       { hex: '#0B1B3F', name: fr ? 'Bleu nuit' : 'Night blue' },
       { hex: '#2563EB', name: fr ? 'Bleu action' : 'Action blue' },
       { hex: '#3B82F6', name: fr ? 'Bleu du point' : 'Full-stop blue' },
+      { hex: '#D92D20', name: fr ? 'Rouge urgence' : 'Breaking red' },
       { hex: '#F2F6FF', name: fr ? 'Ciel' : 'Sky', ink: '#0B1B3F' },
       { hex: '#FFFFFF', name: fr ? 'Blanc' : 'White', ink: '#0B1B3F' },
     ]} />
-    <p class="wrap pal-note">{fr ? 'Le rouge n’apparaît que pour l’urgence.' : 'Red only appears for breaking news.'}</p>
-  </section>
-
-  <section class="ills" aria-labelledby="cl-ill">
-    <div class="wrap ill-head">
-      <h2 id="cl-ill" class="h2">{fr ? 'Une image par rubrique' : 'One picture per section'}</h2>
-      <p class="body">{fr ? 'Chaque rubrique a son illustration de Goiás : le tribunal pour Justiça, la ville pour Brasil e mundo, le cerrado pour Goiás, le pequi pour Opinião. Un article sans photo prend celle de sa rubrique.' : 'Each section has its own illustration of Goiás: the courthouse for Justiça, the city for Brasil e mundo, the cerrado for Goiás, the pequi for Opinião. A story without a photo takes its section’s picture.'}</p>
-    </div>
-    <div class="wrap ill-grid">
-      {ills.map((il, i) => (
-        <figure class={`ill i${i}`}>
-          <div class="frame"><div class="plx" data-speed={il.speed}><Picture src={il.img} formats={['avif']} fallbackFormat="webp" widths={[480, 640]} sizes="(min-width: 900px) 46vw, 92vw" alt={il.alt} loading="lazy" /></div></div>
-          <figcaption lang="pt">{il.t}</figcaption>
-        </figure>
-      ))}
-    </div>
-    <p class="wrap small ill-note">{fr ? 'Les illustrations sont montrées à leur taille d’origine (640 px).' : 'Illustrations are shown at their original size (640 px).'}</p>
-  </section>
-
-  <section class="caso" aria-labelledby="cl-caso">
-    <div class="wrap caso-in">
-      <div class="caso-txt">
-        <h2 id="cl-caso" class="h2">{fr ? 'Suivre une affaire' : 'Following a case'}</h2>
-        <p class="body">{fr ? 'Les affaires longues ont leur chronologie, « Entenda o caso » : chaque étape renvoie à l’article ou au document. Une date n’apparaît que si elle figure dans le document.' : 'Long-running cases get a timeline, “Entenda o caso”: each step links to the story or the document. A date only appears if the document gives it.'}</p>
-      </div>
-      <ol class="tl" lang="pt">
-        {steps.map((s) => <li class={s.now ? 'now' : ''}><span class="d">{s.d}</span><b>{s.b}</b><p>{s.t}</p></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="promise on-dark" aria-labelledby="cl-pr">
-    <div class="wrap">
-      <p class="lab">{fr ? 'Ce que le portail promet' : 'What the portal promises'}</p>
-      <h2 id="cl-pr" class="pr-h" lang="pt">Informação com fonte, data e documento.</h2>
-      <div class="rules" lang="pt">{rules.map((r) => <div><h3>{r.h}</h3><p>{r.t}</p></div>)}</div>
-    </div>
+    <p class="wrap pal-note">{fr ? 'Le rouge n’apparaît que sur l’étiquette « Urgente ».' : 'Red only appears on the “Urgente” label.'}</p>
   </section>
 
   <Next slug={p.slug} lang={lang} />
 </article>
 
 <style>
-  .cover { padding-top: 76px; }
+  .cover { padding-top: 76px; padding-bottom: clamp(40px, 6vw, 80px); }
   .mast { background: #fff; color: #0B1B3F; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: clamp(16px, 2.6vw, 36px); max-width: none; }
   .logo :global(svg) { width: clamp(220px, 46vw, 760px); height: auto; }
   .quote { font-style: italic; font-size: clamp(16px, 1.6vw, 22px); }
-  .cover-img { position: relative; width: min(100%, 1040px); aspect-ratio: 640 / 361; margin: clamp(24px, 4vw, 56px) auto 0; overflow: hidden; }
-  @media (max-width: 1040px) { .cover-img { margin-top: 3px; } }
-  .cover-line { padding-block: 24px 56px; text-align: center; margin-inline: auto !important; font-size: clamp(18px, 1.8vw, 24px); max-width: 40ch; margin: 0; }
+  .browser { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 90px -40px rgb(0 0 0 / .75), 0 0 0 1px rgb(255 255 255 / .08); }
+  .chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #E9EEF8; }
+  .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #C3CCDD; }
+  .chrome span { margin-left: 10px; font: 12px 'IBM Plex Mono', monospace; color: #4A5778; background: #fff; border-radius: 99px; padding: 3px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser :global(img) { display: block; width: 100%; height: auto; }
+  .cover-shot { max-width: 1100px; margin: clamp(28px, 4vw, 56px) auto 0; }
+  .screen { aspect-ratio: 16 / 10; overflow: hidden; }
+  .screen :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cover-line { padding-top: 28px; text-align: center; margin: 0 auto; font-size: clamp(18px, 1.8vw, 24px); max-width: 40ch; }
+
+  .phone-sec { padding-block: clamp(64px, 10vw, 150px); }
+  .phone-in { display: grid; gap: clamp(36px, 6vw, 80px); align-items: center; }
+  @media (min-width: 900px) { .phone-in { grid-template-columns: 1fr 1fr; } }
+  .phone-txt { display: grid; gap: 18px; }
+  .note { opacity: .85; max-width: 60ch; }
+  .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 520px; }
+  .phone { background: #05070D; border-radius: 38px; padding: 10px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8), inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+  .ph-screen { border-radius: 29px; overflow: hidden; background: #fff; aspect-ratio: 390 / 844; position: relative; }
+  .phone.big { width: min(72vw, 300px); position: relative; z-index: 2; }
+  .phone.small-ph { width: min(50vw, 220px); margin-left: -60px; margin-bottom: 40px; transform: rotate(6deg); opacity: .96; }
+  .ph-screen :global(img) { display: block; width: 100%; height: auto; }
+  .big .ph-screen { overflow-y: auto; scrollbar-width: none; }
+  .big .ph-screen::-webkit-scrollbar { display: none; }
+  .phone.big:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 520px) { .phone.small-ph { display: none; } .phones { min-height: 0; } }
+
+  .shots-sec { background: #F2F6FF; color: #0A1530; padding-block: clamp(64px, 10vw, 150px); }
+  .shots { display: grid; gap: clamp(40px, 6vw, 80px) clamp(24px, 3vw, 40px); margin-top: clamp(32px, 5vw, 64px); }
+  .shots .browser { box-shadow: 0 30px 60px -36px rgb(11 27 63 / .55), 0 0 0 1px #D5DEF0; }
+  .shot figcaption { display: grid; gap: 4px; margin-top: 16px; max-width: 56ch; }
+  .shot figcaption b { font-size: 18px; }
+  .shot figcaption span { color: #33415F; line-height: 1.5; }
+  @media (min-width: 900px) {
+    .shots { grid-template-columns: 1fr 1fr; }
+    .s0 { grid-column: 1 / -1; }
+    .shots { align-items: start; }
+    .s2, .s4 { margin-top: 8vw; }
+    .s3 { margin-top: -4vw; }
+  }
+  .shots-sec .note { margin-top: 48px; color: #33415F; }
 
   .logo-sec { background: #fff; color: #0B1B3F; }
   .logo-set { display: grid; grid-template-columns: 1fr; }
@@ -183,113 +178,33 @@ const rules = [
   .ls-b { background: #0B1B3F; }
   .ls-c { background: #F2F6FF; }
   .ls-c :global(svg) { width: clamp(96px, 12vw, 160px); height: auto; }
-  @media (min-width: 900px) {
-    .logo-set { grid-template-columns: 2fr 1fr; }
-    .ls-a { grid-column: 1 / -1; }
-  }
-  .logo-txt { padding-top: clamp(40px, 6vw, 80px); }
-  .logo-txt { display: grid; gap: 16px; padding-block: 0 clamp(56px, 8vw, 120px); }
+  @media (min-width: 900px) { .logo-set { grid-template-columns: 2fr 1fr; } .ls-a { grid-column: 1 / -1; } }
+  .logo-txt { display: grid; gap: 16px; padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 120px); }
   @media (min-width: 900px) { .logo-txt { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .pal-note { padding-block: 20px; font-weight: 600; }
-
-  .ills { padding-block: clamp(64px, 10vw, 160px); }
-  .ill-head { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 72px); }
-  @media (min-width: 900px) { .ill-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .ill-grid { display: grid; gap: clamp(24px, 4vw, 56px); }
-  .ill { max-width: 640px; }
-  .frame { aspect-ratio: 640 / 361; overflow: hidden; }
-  .plx { height: 118%; margin-top: -9%; }
-  .plx :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .ill figcaption { margin-top: 10px; font-weight: 700; }
-  @media (min-width: 900px) {
-    .ill-grid { grid-template-columns: 1fr 1fr; }
-    .i1, .i3 { margin-top: 14vw; justify-self: end; }
-  }
-  .ill-note { margin-top: 32px; opacity: .8; }
-
-  .une { padding-block: clamp(64px, 10vw, 160px) clamp(40px, 6vw, 80px); }
-  .une-head { display: grid; gap: 16px; margin-bottom: clamp(28px, 4vw, 56px); }
-  @media (min-width: 900px) { .une-head { grid-template-columns: 1fr 1fr; gap: 6vw; } }
-  .shot { max-width: 1100px; margin-inline: auto; background: #fff; color: #0A1530; font-family: 'Roboto Variable', system-ui, sans-serif; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .55); }
-  .bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(14px, 2vw, 24px); border-bottom: 1px solid #C7D5F5; }
-  .bar-logo :global(svg) { width: clamp(120px, 14vw, 170px); height: auto; display: block; }
-  .bar-eds { display: none; list-style: none; margin: 0; padding: 0; gap: 16px; font-size: 13px; font-weight: 500; color: #33415F; }
-  .bar-eds .on { color: #2563EB; }
-  .bar-s { margin-left: auto; font-size: 13px; color: #4A5778; border: 1px solid #C7D5F5; border-radius: 99px; padding: 7px 12px; white-space: nowrap; }
-  .bar-s kbd { font-family: 'IBM Plex Mono', monospace; font-size: 11px; border: 1px solid #C7D5F5; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
-  @media (min-width: 1100px) { .bar-eds { display: flex; } }
-  @media (max-width: 520px) { .bar-s { font-size: 0; padding: 8px; } .bar-s kbd { font-size: 11px; margin: 0; } }
-  .hero { position: relative; min-height: clamp(340px, 44vw, 520px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #060B14; }
-  .hero :global(.hero-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 11 20 / .92) 0%, rgb(6 11 20 / .6) 55%, rgb(6 11 20 / .1) 100%); }
-  .hero-txt { position: relative; z-index: 1; padding: clamp(20px, 4vw, 48px); max-width: 640px; display: grid; gap: 16px; justify-items: start; }
-  .chip { background: #2563EB; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
-  .hl { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(22px, 3.2vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 700; }
-  .b1 { background: #fff; color: #0A1530; padding: 10px 16px; border-radius: 8px; }
-  .b2 { background: rgb(255 255 255 / .18); padding: 10px 16px; border-radius: 8px; }
-  .slides { display: grid; }
-  .slide { grid-area: 1 / 1; display: grid; gap: 16px; justify-items: start; align-content: end; }
-  .slide[hidden] { display: none; }
-  .pager { display: flex; gap: 4px; }
-  .pager button { font: 12px 'IBM Plex Mono', monospace; color: #fff; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 8px; min-width: 44px; min-height: 44px; cursor: pointer; opacity: .75; }
-  .pager button[aria-pressed='true'] { opacity: 1; border-bottom-color: #3B82F6; }
-  .pager button:hover { opacity: 1; }
-  .pager button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .hero-txt { min-height: 0; }
-  .note { margin-top: 16px; max-width: 70ch; opacity: .85; }
 
   .types { background: #F2F6FF; color: #0A1530; padding-block: clamp(64px, 10vw, 140px); }
   .spec { display: grid; gap: clamp(28px, 4vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
   .spec > div { border-top: 1px solid #C7D5F5; padding-top: 14px; }
   .lab { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .06em; margin: 0 0 10px; }
-  .s-fr { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(44px, 8vw, 120px); line-height: 1; letter-spacing: -.02em; margin: 0; }
+  .s-jo { font-family: 'Jost Variable', system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 72px); line-height: 1.05; margin: 0; }
+  .s-fr { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(40px, 7vw, 104px); line-height: 1; letter-spacing: -.02em; margin: 0; }
   .s-ro { font-family: 'Roboto Variable', system-ui, sans-serif; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.55; max-width: 46ch; margin: 0; color: #33415F; }
   .s-mo { font-family: 'IBM Plex Mono', monospace; font-size: clamp(15px, 1.6vw, 20px); letter-spacing: .1em; color: #1D4ED8; margin: 0; }
-
-  .caso { background: #fff; color: #0A1530; padding-block: clamp(64px, 10vw, 140px); }
-  .caso-txt { display: grid; gap: 20px; }
-  .caso-in { display: grid; gap: clamp(28px, 5vw, 72px); }
-  @media (min-width: 900px) { .caso-in { grid-template-columns: 1fr 1fr; align-items: start; } }
-  .tl { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid #C7D5F5; font-family: 'Roboto Variable', system-ui, sans-serif; }
-  .tl li { position: relative; padding: 0 0 26px 22px; }
-  .tl li::before { content: ''; position: absolute; left: -30px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid #2563EB; }
-  .tl li.now::before { background: #2563EB; }
-  .tl .d { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .08em; color: #1D4ED8; }
-  .tl b { display: block; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: 20px; margin: 5px 0 3px; }
-  .tl p { margin: 0; color: #4A5778; line-height: 1.55; }
-
-  .promise { padding-block: clamp(64px, 10vw, 140px); }
-  .pr-h { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: clamp(34px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.02em; max-width: 16ch; margin: 0 0 clamp(32px, 5vw, 64px); text-wrap: balance; }
-  .rules { display: grid; gap: 28px; font-family: 'Roboto Variable', system-ui, sans-serif; }
-  @media (min-width: 800px) { .rules { grid-template-columns: repeat(3, 1fr); } }
-  .rules > div { border-top: 1px solid rgb(238 243 250 / .35); padding-top: 14px; }
-  .rules h3 { font-size: 18px; margin: 0 0 8px; }
-  .rules p { margin: 0; line-height: 1.55; opacity: .85; }
+  .pal-note { padding-block: 20px; font-weight: 600; }
 </style>
-
-<script>
-  // Front-page mock: the pager buttons switch between the five real headlines.
-  document.querySelectorAll<HTMLElement>('.shot').forEach((shot) => {
-    const slides = shot.querySelectorAll<HTMLElement>('.slide');
-    const btns = shot.querySelectorAll<HTMLButtonElement>('.pager button');
-    btns.forEach((b) => b.addEventListener('click', () => {
-      const n = Number(b.dataset.go);
-      slides.forEach((s, i) => (s.hidden = i !== n));
-      btns.forEach((x, i) => x.setAttribute('aria-pressed', String(i === n)));
-    }));
-  });
-</script>
 
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  // The one big motion: light parallax, each illustration drifts at its own pace inside its frame.
+  // The one big motion: the full home-page capture scrolls inside the phone as the page scrolls.
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    document.querySelectorAll<HTMLElement>('.plx').forEach((el) => {
-      const s = Number(el.dataset.speed || 0.2);
-      gsap.fromTo(el, { yPercent: -s * 25 }, { yPercent: s * 25, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const scr = document.querySelector<HTMLElement>('.phone.big .ph-screen');
+    if (!scr) return;
+    const st = ScrollTrigger.create({
+      trigger: '.phone-sec', start: 'top 70%', end: 'bottom 20%', scrub: 0.6,
+      onUpdate: (self) => { scr.scrollTop = self.progress * (scr.scrollHeight - scr.clientHeight); },
     });
+    return () => st.kill();
   });
 </script>

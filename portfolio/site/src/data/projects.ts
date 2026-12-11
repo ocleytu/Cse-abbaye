@@ -4,7 +4,7 @@ import type { Lang } from './i18n';
 import ccCover from '../assets/concept-chassis/amb-salle.webp';
 import mmCover from '../assets/maison-mariage/motif-vert.jpg';
 import giCover from '../assets/ginga/ginga-carte.webp';
-import clCover from '../assets/cleuber-carlos/tribunal.png';
+import clCover from '../assets/cleuber-carlos/site-hero.webp';
 import cseCover from '../assets/cse/cse-hero.webp';
 
 type T = Record<Lang, string>;
@@ -187,8 +187,8 @@ export const projects: Project[] = [
     url: 'https://cleuber-carlos.netlify.app',
     cover: clCover,
     coverAlt: {
-      fr: 'Illustration bleue d’un palais de justice la nuit, sous la lune.',
-      en: 'Blue illustration of a courthouse at night, under the moon.',
+      fr: 'Capture de la une du portail : un article sur le recours de Jerônymo Siqueira au TJGO.',
+      en: 'Capture of the portal’s front page: a story on Jerônymo Siqueira’s appeal at the TJGO.',
     },
     world: { bg: '#0B1B3F', ink: '#EEF3FA', accent: '#3B82F6' },
     description: {

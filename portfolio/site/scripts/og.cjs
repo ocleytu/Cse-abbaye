@@ -12,7 +12,7 @@ const cards = [
   { f: 'concept-chassis', bg: '#253262', ink: '#F4F2EC', title: 'Concept Chassis', sub: 'Identité, site et vidéo · Belgique', img: a('concept-chassis/amb-salle.webp') },
   { f: 'maison-mariage', bg: '#243B1F', ink: '#F3EBD8', title: 'Maison Mariage', sub: 'Marque de mariage · Paris', img: a('maison-mariage/motif-vert.jpg') },
   { f: 'ginga', bg: '#1C1F5E', ink: '#F7F1EA', title: 'Ginga', sub: 'App de rencontre · prototype', img: a('ginga/ginga-carte.webp'), contain: true },
-  { f: 'cleuber-carlos', bg: '#0B1B3F', ink: '#EEF3FA', title: 'Cleuber Carlos', sub: 'Portail d’actualités · Goiás', img: a('cleuber-carlos/tribunal.png') },
+  { f: 'cleuber-carlos', bg: '#0B1B3F', ink: '#EEF3FA', title: 'Cleuber Carlos', sub: 'Portail d’actualités · Goiás', img: a('cleuber-carlos/site-hero.webp') },
   { f: 'cse-abbaye', bg: '#F7F2E8', ink: '#143625', title: 'CSE de l’Abbaye', sub: 'Gazette et site · Cernay-la-Ville', img: a('cse/cse-hero.webp') },
 ];
 (async () => {
