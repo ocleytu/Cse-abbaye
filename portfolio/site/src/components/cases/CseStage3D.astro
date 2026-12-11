@@ -1,0 +1,134 @@
+---
+/**
+ * The CSE site, taken apart: real pieces of the site (captured from its own
+ * pages) floating in 3D around the home page, then settling as you scroll.
+ */
+import { Picture } from 'astro:assets';
+import hero from '../../assets/cse/3d/hero.png';
+import shortcuts from '../../assets/cse/3d/shortcuts.png';
+import budgetFig from '../../assets/cse/3d/budget-fig.png';
+import tDemande from '../../assets/cse/3d/t-demande.png';
+import tIdees from '../../assets/cse/3d/t-idees.png';
+import tBudget from '../../assets/cse/3d/t-budget.png';
+import tAvantages from '../../assets/cse/3d/t-avantages.png';
+import bsOk from '../../assets/cse/3d/bs-ok.png';
+import bsDm from '../../assets/cse/3d/bs-dm.png';
+import type { Lang } from '../../data/i18n';
+interface Props { lang: Lang }
+const fr = Astro.props.lang === 'fr';
+const host = 'hotelabbayecse.netlify.app';
+
+// x, y, w: percent of the stage; z: depth in px; m: also shown on phones
+const layers = [
+  { img: bsOk, cls: 'fade', x: 4, y: 0, w: 19, z: 230, m: true, alt: fr ? 'Bloc « Obtenu » : subventions, assistance juridique, local du CSE' : '“Obtenu” block: grants, legal support, CSE office' },
+  { img: budgetFig, cls: '', x: 46, y: 0, w: 31, z: 110, m: false, alt: fr ? 'Les chiffres du budget : 0,19 %, 0,1 %, environ 0,8 %' : 'Budget figures: 0.19%, 0.1%, about 0.8%' },
+  { img: tBudget, cls: '', x: 83, y: 6, w: 15, z: 180, m: true, alt: fr ? 'Carte « Le budget du CSE »' : '“Le budget du CSE” card' },
+  { img: tDemande, cls: '', x: 1, y: 34, w: 15, z: 150, m: true, alt: fr ? 'Carte « Demander une prise en charge »' : '“Demander une prise en charge” card' },
+  { img: bsDm, cls: 'fade', x: 79, y: 46, w: 20, z: 270, m: false, alt: fr ? 'Bloc « Demandé » : 13e mois, prime de partage de la valeur, 5e semaine de congés' : '“Demandé” block: 13th month, profit-sharing bonus, 5th week of leave' },
+  { img: shortcuts, cls: '', x: 19, y: 79, w: 62, z: 50, m: false, alt: fr ? 'La barre de raccourcis : Gazette, Agenda, Budget, Avantages…' : 'The shortcut bar: Gazette, Agenda, Budget, Benefits…' },
+  { img: tAvantages, cls: '', x: 24, y: 88, w: 34, z: 130, m: true, alt: fr ? 'Carte « Avantages : ce qui vous attend »' : '“Avantages: ce qui vous attend” card' },
+  { img: tIdees, cls: '', x: 64, y: 80, w: 13, z: 210, m: false, alt: fr ? 'Carte « Une idée ? Dites-la. »' : '“Une idée ? Dites-la.” card' },
+];
+---
+<section class="c3d" aria-labelledby="c3d-t">
+  <div class="wrap c3d-head">
+    <p class="c3d-k">{fr ? 'Le site, pièce par pièce' : 'The site, piece by piece'}</p>
+    <h2 id="c3d-t" class="c3d-title">{fr ? 'Chaque bloc a sa place.' : 'Every block has its place.'}</h2>
+    <p class="c3d-s">{fr ? 'Les vraies pièces du site, sorties de leurs pages : ce qui est obtenu, ce qui est demandé, le budget, les demandes.' : 'The site’s real pieces, lifted from their pages: what was won, what was asked, the budget, the requests.'}</p>
+  </div>
+  <div class="c3d-pin">
+    <div class="c3d-stage" data-c3d>
+      <div class="c3d-tilt" data-tilt>
+        <div class="c3d-world" data-world>
+          <figure class="lyr browser" data-z="0" style="--x:18%;--y:15%;--w:64%">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{host}</span></div>
+            <Picture src={hero} formats={['avif']} fallbackFormat="webp" widths={[700, 1100, 1600]} sizes="(min-width: 1000px) 62vw, 92vw" alt={fr ? 'Accueil du site du CSE : « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} loading="lazy" />
+          </figure>
+          {layers.map((l) => (
+            <figure class:list={['lyr', l.cls, { desk: !l.m }]} data-z={l.z} style={`--x:${l.x}%;--y:${l.y}%;--w:${l.w}%`}>
+              <Picture src={l.img} formats={['avif']} fallbackFormat="webp" widths={[320, 640, 1000].filter((w) => w <= l.img.width)} sizes={`(min-width: 1000px) ${Math.round(l.w * 0.95)}vw, ${Math.min(90, l.w * 2)}vw`} alt={l.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .c3d { position: relative; overflow: clip; background: radial-gradient(90% 60% at 50% 55%, #FFFFFF 0%, #F4EFE4 60%, #EAE2D0 100%); padding-top: clamp(72px, 10vw, 140px); }
+  .c3d-head { display: grid; gap: 14px; justify-items: center; text-align: center; position: relative; z-index: 2; }
+  .c3d-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3E553C; }
+  .c3d-title { font-family: var(--serif-news, serif); font-weight: 500; letter-spacing: -.03em; line-height: 1; font-size: clamp(40px, 6.4vw, 96px); color: #143625; text-wrap: balance; }
+  .c3d-s { max-width: 52ch; color: #4A5A4C; font-size: clamp(16px, 1.3vw, 19px); }
+  .c3d-pin { height: 100svh; min-height: 560px; display: grid; place-items: center; padding: 150px var(--g) 4vh; }
+  .c3d-stage { position: relative; width: min(1180px, 100%, calc((100svh - 300px) * 1.6)); aspect-ratio: 16 / 10; perspective: 1900px; perspective-origin: 50% 40%; }
+  .c3d-tilt, .c3d-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .c3d-world { transform: rotateX(12deg) rotateY(-12deg) rotateZ(2deg); }
+  @media (max-width: 760px) { .c3d-world { transform: rotateX(12deg) rotateY(-5deg) rotateZ(1deg); } }
+  .lyr {
+    position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0;
+    border-radius: clamp(8px, 1.2vw, 16px); overflow: hidden; background: #FCF9F6;
+    box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 40px 70px -28px rgb(20 54 37 / .55), 0 8px 18px -10px rgb(20 54 37 / .35);
+    backface-visibility: hidden; will-change: transform;
+  }
+  .lyr :global(picture), .lyr :global(img) { display: block; width: 100%; height: auto; }
+  .lyr.fade { padding: 12px 14px 0; }
+  .lyr.fade :global(img) { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .browser { background: #1A1C1A; border-radius: clamp(10px, 1.4vw, 18px); }
+  .bar { display: flex; align-items: center; gap: 6px; height: clamp(18px, 2.2vw, 30px); padding: 0 12px; background: #2A2D2A; }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: #5B5F5A; }
+  .bar span { margin-left: 10px; font: clamp(8px, .8vw, 12px)/1 var(--mono); color: #B9BDB6; }
+  @media (max-width: 760px) {
+    .c3d-pin { padding-top: 110px; }
+    .c3d-stage { aspect-ratio: 4 / 5; width: min(100%, calc((100svh - 170px) * .8)); }
+    .lyr.desk { display: none; }
+    .browser { --x: 4% !important; --y: 38% !important; --w: 92% !important; }
+    .lyr:nth-child(2) { --x: 9% !important; --y: 10% !important; --w: 46% !important; }
+    .lyr:nth-child(4) { --x: 60% !important; --y: 6% !important; --w: 36% !important; }
+    .lyr:nth-child(5) { --x: 6% !important; --y: 64% !important; --w: 34% !important; }
+    .lyr:nth-child(8) { --x: 40% !important; --y: 76% !important; --w: 56% !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .c3d-pin { height: auto; padding-block: 6vh; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const stage = document.querySelector<HTMLElement>('[data-c3d]');
+  if (stage) {
+    const world = stage.querySelector<HTMLElement>('[data-world]')!;
+    const tilt = stage.querySelector<HTMLElement>('[data-tilt]')!;
+    const lyrs = [...stage.querySelectorAll<HTMLElement>('.lyr')];
+    // Static depth for everyone; motion is layered on top when allowed.
+    lyrs.forEach((l) => gsap.set(l, { z: Number(l.dataset.z) }));
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const k = innerWidth < 760 ? 0.45 : 1;
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.c3d-pin', start: 'top top', end: '+=120%', pin: true, scrub: 0.7 } });
+      tl.fromTo(world, { rotateX: 34, rotateY: -30 * k, rotateZ: 8 * k, scale: 0.82, yPercent: 8 }, { rotateX: 12, rotateY: -12 * k, rotateZ: 2 * k, scale: 1, yPercent: 0, ease: 'power2.out', duration: 1 }, 0);
+      lyrs.forEach((l, i) => {
+        const z = Number(l.dataset.z);
+        if (!z) return;
+        tl.fromTo(l, { z: z * 3.2 + 300, opacity: 0, yPercent: -40 }, { z, opacity: 1, yPercent: 0, ease: 'power3.out', duration: 0.55 }, 0.06 * i);
+      });
+      // Pointer tilt: follows the cursor, eased every frame, never fights the scroll timeline.
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      const loop = () => {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        tilt.style.transform = `rotateY(${cx * 7}deg) rotateX(${-cy * 6}deg)`;
+        raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(loop) : 0;
+      };
+      const move = (e: PointerEvent) => {
+        const r = stage.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+        if (!raf) raf = requestAnimationFrame(loop);
+      };
+      const leave = () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); };
+      stage.addEventListener('pointermove', move);
+      stage.addEventListener('pointerleave', leave);
+      return () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); tilt.style.transform = ''; };
+    });
+  }
+</script>

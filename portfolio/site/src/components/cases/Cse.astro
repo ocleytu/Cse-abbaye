@@ -8,6 +8,7 @@ import Palette from './Palette.astro';
 import Next from './Next.astro';
 import Shot from './Shot.astro';
 import Stamp from '../Stamp.astro';
+import CseStage3D from './CseStage3D.astro';
 import { bySlug } from '../../data/projects';
 import type { Lang } from '../../data/i18n';
 import gazette from '../../assets/cse/gazette-p1.png';
@@ -66,7 +67,9 @@ const explain = [
       </div>
     </div>
     <div class="wrap hero-stage">
-      <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager={!single} />
+      {single
+        ? <Shot src={sNew} alt={fr ? 'Les nouveautés : cartes Gazette n° 2, demande de prise en charge, boîte à idées, budget, prochaine réunion, avantages' : 'What’s new: cards for Gazette no. 2, reimbursement request, idea box, budget, next meeting, benefits'} url={host} class="hero-shot" />
+        : <Shot src={sHero} alt={fr ? 'Accueil du site du CSE : photo aérienne de l’abbaye et titre « Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay »' : 'CSE site home: aerial photo of the abbey and the title “Bienvenue sur le site du CSE de l’Abbaye des Vaux-de-Cernay”'} url={host} class="hero-shot" eager />}
     </div>
   </header>
 
@@ -80,6 +83,8 @@ const explain = [
   </section>
 
   <Facts p={p} lang={lang} titleFont="var(--serif-news)" />
+
+  {single && <CseStage3D lang={lang} />}
 
   <!-- 1. The site -->
   <section class="site" aria-labelledby="cse-site">
