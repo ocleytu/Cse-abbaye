@@ -22,6 +22,15 @@ const ills = [
   { img: cerrado, t: 'Goiás', alt: fr ? 'Illustration du cerrado au clair de lune : arbre, palmiers et oiseaux' : 'Illustration of the cerrado by moonlight: tree, palms and birds', speed: 0.12 },
   { img: pequi, t: 'Opinião', alt: fr ? 'Illustration du pequi, fruit de Goiás, entier et coupé' : 'Illustration of the pequi, a fruit from Goiás, whole and cut', speed: 0.24 },
 ];
+const logoWhite = logo.replace('fill="#0B1B3F"', 'fill="#FFFFFF"');
+const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="48" fill="#0B1410"/><g transform="translate(46.2 10.2) scale(0.92)"><path fill="#F4EFE3" d="M67.158203125 192.6953125C100.7373046875 192.6953125 124.5458984375 172.03125 125.33203125 143.056640625H87.9345703125C86.474609375 154.6240234375 79.3994140625 162.0361328125 67.9443359375 162.0361328125C53.5693359375 162.0361328125 45.0341796875 150.1318359375 45.0341796875 130.703125C45.0341796875 111.2744140625 53.45703125 99.3701171875 67.9443359375 99.3701171875C79.3994140625 99.3701171875 86.8115234375 106.669921875 88.046875 118.0126953125H125.33203125C123.6474609375 88.92578125 100.17578125 68.7109375 67.158203125 68.7109375C30.4345703125 68.7109375 5.83984375 93.8671875 5.83984375 130.703125C5.83984375 167.6513671875 30.4345703125 192.6953125 67.158203125 192.6953125Z"/><circle cx="156.7" cy="172" r="21" fill="#FFC51A"/></g></svg>';
+const slides = [
+  { tag: 'Justiça', t: 'Recurso de Jerônymo Siqueira contra cassação será julgado nesta terça, às 9h, no TJGO' },
+  { tag: 'Justiça', t: 'Ministério Público pede à Justiça que mantenha válida a cassação de Jerônymo Siqueira' },
+  { tag: 'Eleitoral', t: 'Caso Carol do Amilton Filho: defesa apresenta ata notarial que não comprova veracidade da filiação ao MDB' },
+  { tag: 'Justiça', t: 'Cassação de Jerônymo Siqueira: julgamento no TJGO coloca desembargadores sob os holofotes' },
+  { tag: 'Política', t: 'Assessora ligada a Wilder Morais participa de reunião sobre emendas e desperta questionamentos' },
+];
 const eds = ['Início', 'Política', 'Justiça', 'Goiás', 'Brasil e mundo', 'Bola', 'Opinião', 'Documentos', 'Podcast e vídeo'];
 const steps = [
   { d: 'Origem', b: 'Cassação do mandato', t: 'O caso nasce na comarca de São Miguel do Araguaia e chega ao Tribunal de Justiça de Goiás por meio de recurso.' },
@@ -55,8 +64,8 @@ const rules = [
       <p class="body">{fr ? 'En haut du portail, cinq sujets tournent. Chacun a sa rubrique, son titre et deux boutons : lire l’article ou voir les documents.' : 'At the top of the portal, five stories rotate. Each has its section, its headline and two buttons: read the story or see the documents.'}</p>
     </div>
     <div class="wrap">
-      <div class="shot" lang="pt" aria-label={fr ? 'Maquette recodée de la une du portail' : 'Recoded mock-up of the portal front page'} role="img">
-        <div class="bar">
+      <figure class="shot" lang="pt">
+        <div class="bar" aria-hidden="true">
           <span class="bar-logo" set:html={logo}></span>
           <ul class="bar-eds">{eds.map((e, i) => <li class={i === 0 ? 'on' : ''}>{e}</li>)}</ul>
           <span class="bar-s">Pesquisar notícias <kbd>/</kbd></span>
@@ -64,22 +73,34 @@ const rules = [
         <div class="hero">
           <Picture src={p.cover} formats={['avif']} fallbackFormat="webp" widths={[640]} sizes="(min-width: 1100px) 1000px, 92vw" alt="" loading="lazy" class="hero-bg" />
           <div class="hero-txt">
-            <span class="chip">Justiça</span>
-            <p class="hl">Recurso de Jerônymo Siqueira contra cassação será julgado nesta terça, às 9h, no TJGO</p>
-            <div class="btns"><span class="b1">Ler matéria</span><span class="b2">Mais informações</span></div>
-            <div class="pager">{['01','02','03','04','05'].map((n, i) => <span class={i === 0 ? 'on' : ''}>{n}</span>)}</div>
+            <div class="slides" aria-live="polite">
+              {slides.map((sl, i) => (
+                <div class="slide" data-i={i} hidden={i !== 0}>
+                  <span class="chip">{sl.tag}</span>
+                  <p class="hl">{sl.t}</p>
+                </div>
+              ))}
+            </div>
+            <div class="btns" aria-hidden="true"><span class="b1">Ler matéria</span><span class="b2">Mais informações</span></div>
+            <div class="pager" role="group" aria-label={fr ? 'Choisir un sujet de la une' : 'Pick a front-page story'}>
+              {slides.map((_, i) => <button type="button" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={(fr ? 'Sujet ' : 'Story ') + (i + 1)}>{String(i + 1).padStart(2, '0')}</button>)}
+            </div>
           </div>
         </div>
-      </div>
-      <p class="small note">{fr ? 'Maquette recodée à partir du portail. Le titre est celui d’un vrai article ; sur le site, la une montre la photo de l’article à la place de l’illustration.' : 'Mock-up recoded from the portal. The headline is a real story’s; on the site, the front page shows the story’s photo instead of the illustration.'}</p>
+      </figure>
+      <p class="small note">{fr ? 'Maquette recodée à partir du portail : cliquez sur 01 à 05. Les cinq titres sont de vrais articles ; sur le site, la une montre la photo de chaque article à la place de l’illustration.' : 'Mock-up recoded from the portal: click 01 to 05. All five headlines are real stories; on the site, the front page shows each story’s photo instead of the illustration.'}</p>
     </div>
   </section>
 
   <section class="logo-sec" aria-labelledby="cl-logo">
-    <div class="logo-big" set:html={logo} aria-hidden="true"></div>
+    <div class="logo-set" aria-hidden="true">
+      <div class="ls-a" set:html={logo}></div>
+      <div class="ls-b" set:html={logoWhite}></div>
+      <div class="ls-c" set:html={icon}></div>
+    </div>
     <div class="wrap logo-txt">
       <h2 id="cl-logo" class="h2">{fr ? 'Un logo typographique' : 'A wordmark'}</h2>
-      <p class="body">{fr ? 'Le nom du journaliste, fermé par un point bleu. Il tient en bleu nuit sur le blanc du portail, à côté de la devise « Quem apura, assina » (qui enquête, signe).' : 'The journalist’s name, closed by a blue full stop. It sits in night blue on the portal’s white, next to the motto “Quem apura, assina” (who investigates, signs).'}</p>
+      <p class="body">{fr ? 'Le nom du journaliste, fermé par un point bleu. Bleu nuit sur le blanc du portail, blanc sur le bleu nuit. Pour l’onglet du navigateur, il se réduit au C et à un point.' : 'The journalist’s name, closed by a blue full stop. Night blue on the portal’s white, white on night blue. For the browser tab, it shrinks to the C and a dot.'}</p>
     </div>
   </section>
 
@@ -155,8 +176,18 @@ const rules = [
   .cover-line { padding-block: 24px 56px; text-align: center; margin-inline: auto !important; font-size: clamp(18px, 1.8vw, 24px); max-width: 40ch; margin: 0; }
 
   .logo-sec { background: #fff; color: #0B1B3F; }
-  .logo-big { padding: clamp(56px, 10vw, 160px) var(--g); display: grid; place-items: center; background-image: linear-gradient(rgb(11 27 63 / .06) 1px, transparent 1px); background-size: 100% 24px; }
-  .logo-big :global(svg) { width: min(100%, 1100px); height: auto; }
+  .logo-set { display: grid; grid-template-columns: 1fr; }
+  .logo-set > div { display: grid; place-items: center; padding: clamp(48px, 8vw, 120px) var(--g); }
+  .ls-a { background-image: linear-gradient(rgb(11 27 63 / .06) 1px, transparent 1px); background-size: 100% 24px; }
+  .ls-a :global(svg), .ls-b :global(svg) { width: min(100%, 720px); height: auto; }
+  .ls-b { background: #0B1B3F; }
+  .ls-c { background: #F2F6FF; }
+  .ls-c :global(svg) { width: clamp(96px, 12vw, 160px); height: auto; }
+  @media (min-width: 900px) {
+    .logo-set { grid-template-columns: 2fr 1fr; }
+    .ls-a { grid-column: 1 / -1; }
+  }
+  .logo-txt { padding-top: clamp(40px, 6vw, 80px); }
   .logo-txt { display: grid; gap: 16px; padding-block: 0 clamp(56px, 8vw, 120px); }
   @media (min-width: 900px) { .logo-txt { grid-template-columns: 1fr 1fr; gap: 6vw; } }
   .pal-note { padding-block: 20px; font-weight: 600; }
@@ -197,8 +228,15 @@ const rules = [
   .btns { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 700; }
   .b1 { background: #fff; color: #0A1530; padding: 10px 16px; border-radius: 8px; }
   .b2 { background: rgb(255 255 255 / .18); padding: 10px 16px; border-radius: 8px; }
-  .pager { display: flex; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; opacity: .75; }
-  .pager .on { opacity: 1; border-bottom: 2px solid #3B82F6; }
+  .slides { display: grid; }
+  .slide { grid-area: 1 / 1; display: grid; gap: 16px; justify-items: start; align-content: end; }
+  .slide[hidden] { display: none; }
+  .pager { display: flex; gap: 4px; }
+  .pager button { font: 12px 'IBM Plex Mono', monospace; color: #fff; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 8px; min-width: 44px; min-height: 44px; cursor: pointer; opacity: .75; }
+  .pager button[aria-pressed='true'] { opacity: 1; border-bottom-color: #3B82F6; }
+  .pager button:hover { opacity: 1; }
+  .pager button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hero-txt { min-height: 0; }
   .note { margin-top: 16px; max-width: 70ch; opacity: .85; }
 
   .types { background: #F2F6FF; color: #0A1530; padding-block: clamp(64px, 10vw, 140px); }
@@ -229,6 +267,19 @@ const rules = [
   .rules h3 { font-size: 18px; margin: 0 0 8px; }
   .rules p { margin: 0; line-height: 1.55; opacity: .85; }
 </style>
+
+<script>
+  // Front-page mock: the pager buttons switch between the five real headlines.
+  document.querySelectorAll<HTMLElement>('.shot').forEach((shot) => {
+    const slides = shot.querySelectorAll<HTMLElement>('.slide');
+    const btns = shot.querySelectorAll<HTMLButtonElement>('.pager button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const n = Number(b.dataset.go);
+      slides.forEach((s, i) => (s.hidden = i !== n));
+      btns.forEach((x, i) => x.setAttribute('aria-pressed', String(i === n)));
+    }));
+  });
+</script>
 
 <script>
   import { gsap } from 'gsap';
