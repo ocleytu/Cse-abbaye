@@ -398,3 +398,5 @@ a{color:inherit;text-decoration:none}
 .cover h1 span{font:italic 400 1.08em/.84 News;letter-spacing:-.03em}
 .a2-t h2 em{font:italic 400 1.08em/1 News;letter-spacing:-.02em}
 .cv-claim em,.cv-claim b{font-family:News;font-style:italic;font-weight:500;letter-spacing:-.02em}
+.billing{top:850px;left:120px;right:120px}.billing p{white-space:normal;line-height:1.05}.billing .b2{margin-top:30px}
+.billing p+p:not(.b2){margin-top:10px}
