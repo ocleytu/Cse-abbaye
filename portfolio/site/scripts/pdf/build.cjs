@@ -30,6 +30,7 @@ const browser = (k, url, cls = '') => `<div class="br ${cls}"><div class="br-bar
 const band = (words, cls, style) => `<div class="band ${cls}" style="${style}"><p>${Array(4).fill(words.map((w) => `<span>${w}</span><i>✦</i>`).join('')).join('')}</p></div>`;
 let sid = 0;
 const stamp = (top, bottom, color, style) => { sid++; return `<svg class="stamp" viewBox="0 0 200 200" style="color:${color};${style}"><defs><path id="st${sid}" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Inter" font-weight="700" font-size="17" letter-spacing="3" fill="currentColor"><textPath href="#st${sid}">${top} • ${bottom} •</textPath></text><path transform="translate(100 100)" fill="currentColor" d="M0 -22 6.5 -7 22.5 -6.8 9.8 3.2 14.3 19.5 0 10 -14.3 19.5 -9.8 3.2 -22.5 -6.8 -6.5 -7z"/></svg>`; };
+const GI = (cls = '') => `<svg class="gi-wm ${cls}" viewBox="0 0 330 110"><text x="0" y="82" font-family="Unb" font-weight="700" font-size="104" letter-spacing="-6">${[['g', '#DA401D'], ['i', '#D82A3D'], ['n', '#D7135E'], ['g', '#AA1F94'], ['a', '#7D2ACA']].map(([l, c]) => `<tspan fill="${c}">${l}</tspan>`).join('')}</text></svg>`;
 const panel = ({ tag, title, cls = '', text, chips, url, place, top = '' }) => `
   <div class="pn ${cls}">
     <p class="pill">${tag}</p>
@@ -81,7 +82,7 @@ pages.push(`<section class="pg about">
       <li><span>2022 – 2023</span><b>RMT Marketing Esportivo</b><em>Designer et vidéaste.</em></li>
     </ol>
   </div>
-  <div class="ab-ph"><i class="ab-blk"></i><div class="ab-img"><img src="${im('me')}"></div></div>
+  <div class="ab-ph"><i class="ab-blk"></i><div class="ab-img"><img src="${im('me-bw')}"></div></div>
   <div class="hello"><p>Olá, eu sou</p><b>Cleyton</b></div>
   <ul class="tiles">
     <li class="t1">${ic('id')}<b>Identité visuelle</b><span>Logo, couleurs, typographies, charte.</span></li>
@@ -98,11 +99,11 @@ pages.push(`<section class="pg idx">
   <p class="kick">Sommaire</p>
   <h2 class="idx-t">Cinq projets.<br><em>Cinq univers.</em></h2>
   <div class="bento">
-    <div class="bx bx-cse"><p class="bx-n">01</p><img src="${im('cse-q-green', 'png')}" class="bx-q"><b class="serif">CSE de l’Abbaye</b><span>Site web + journal</span><p class="bx-p">p. 04</p></div>
-    <div class="bx bx-gi"><p class="bx-n">02</p><b class="gi-wm">ginga</b><span>App · prototype</span><p class="bx-p">p. 06</p></div>
+    <div class="bx bx-cse"><p class="bx-n">01</p><img src="${im('cse-q-flat', 'png')}" class="bx-q"><b class="serif">CSE de l’Abbaye</b><span>Site web + journal</span><p class="bx-p">p. 04</p></div>
+    <div class="bx bx-gi"><p class="bx-n">02</p>${GI()}<span>App · prototype</span><p class="bx-p">p. 06</p></div>
     <div class="bx bx-nous"><p class="bx-n">03</p><img src="${im('nous-icon', 'png')}" class="bx-i"><b>Nous.</b><span>App · conçue et codée par moi</span><p class="bx-p">p. 08</p></div>
     <div class="bx bx-cc"><p class="bx-n">04</p><span class="cc-l">${ccLogo}</span><span>Identité + site</span><p class="bx-p">p. 10</p></div>
-    <div class="bx bx-mm"><p class="bx-n">05</p><img src="${im('mm-ecu', 'png')}" class="bx-e"><b class="co">Maison Mariage</b><span>Identité · ma marque</span><p class="bx-p">p. 12</p></div>
+    <div class="bx bx-mm"><p class="bx-n">05</p><img src="${im('mm-ecu-dk', 'png')}" class="bx-e"><b class="co">Maison Mariage</b><span>Identité · ma marque</span><p class="bx-p">p. 12</p></div>
   </div>
   ${foot()}
 </section>`);
@@ -136,7 +137,7 @@ pages.push(`<section class="pg pa gi-a">
   ${band(['3 profils par jour', '1 semaine pour se voir', 'Profils vérifiés'], 'b-gi', 'top:820px;transform:rotate(5deg)')}
   ${phone('g-land', 'g1', 230)}${phone('g-jour', 'g2', 260)}${phone('g-chat', 'g3', 230)}
   <span class="fl h1">${ic('heart')}</span><span class="fl h3">${ic('chat')}</span>
-  ${panel({ tag: 'App · prototype · EU · BR', cls: 'pn-gi', title: '<span class="gi-wm">ginga</span>', text: ['Mon app de rencontre pour les Brésiliens d’Europe. Prototype, pas encore lancée.', 'Trois profils par jour. Une semaine pour se voir en vrai.'], chips: ['Nom et logo', 'Univers de couleurs', 'Règles du produit', 'Prototype cliquable'], place: 'Europe · Brésil' })}
+  ${panel({ tag: 'App · prototype · EU · BR', cls: 'pn-gi', title: GI(), text: ['Mon app de rencontre pour les Brésiliens d’Europe. Prototype, pas encore lancée.', 'Trois profils par jour. Une semaine pour se voir en vrai.'], chips: ['Nom et logo', 'Univers de couleurs', 'Règles du produit', 'Prototype cliquable'], place: 'Europe · Brésil' })}
   ${foot()}
 </section>`);
 pages.push(`<section class="pg gi-b">
@@ -200,8 +201,8 @@ pages.push(`<section class="pg pa mm-a">
   ${band(['Monogramme', 'Écusson', 'Motif', 'Papeterie', 'Site PT · EN'], 'b-mm', 'top:880px;transform:rotate(-3deg)')}
   <div class="mm-card c1"><img src="${im('mm-conv')}"></div>
   <div class="mm-card c2"><img src="${im('mm-pap')}"></div>
-  <img src="${im('mm-sceau', 'png')}" class="mm-seal">
-  ${panel({ tag: 'Identité · ma marque · FR', cls: 'pn-mm', top: `<img src="${im('mm-ecu', 'png')}" class="pn-crest">`, title: 'Maison <em>Mariage</em>', text: ['Ma propre marque : des mariages à Paris pour couples brésiliens.', 'Les balcons de Paris et les feuillages du Brésil, dans un seul motif.'], chips: ['Nom et ton', 'Monogramme', 'Écusson · sceau', 'Motif', 'Papeterie', 'Site PT · EN'], place: 'Paris' })}
+  <img src="${im('mm-sceau-dk', 'png')}" class="mm-seal">
+  ${panel({ tag: 'Identité · ma marque · FR', cls: 'pn-mm', top: `<img src="${im('mm-ecu-lt', 'png')}" class="pn-crest">`, title: 'Maison <em>Mariage</em>', text: ['Ma propre marque : des mariages à Paris pour couples brésiliens.', 'Les balcons de Paris et les feuillages du Brésil, dans un seul motif.'], chips: ['Nom et ton', 'Monogramme', 'Écusson · sceau', 'Motif', 'Papeterie', 'Site PT · EN'], place: 'Paris' })}
   ${foot()}
 </section>`);
 pages.push(`<section class="pg mm-b">

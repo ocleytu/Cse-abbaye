@@ -34,6 +34,19 @@ for k, src in {'mm-sceau': 'maison-mariage/sceau.png', 'pass-png': 'profil/passa
 # CSE emblem in the site's green (CSS masks do not survive printing to PDF)
 m = Image.open(os.path.join(A, 'cse/logo-mask.png')).convert('LA').getchannel('A')
 g = Image.new('RGBA', m.size, (28, 66, 32, 255)); g.putalpha(m); g.save(os.path.join(out, 'cse-q-green.png'), optimize=True)
+# Black and white portrait, baked in: a CSS filter would turn it into a soft-masked layer in the PDF
+from PIL import ImageOps, ImageEnhance
+bw = ImageEnhance.Contrast(ImageOps.grayscale(Image.open(os.path.join(out, 'me.jpg')))).enhance(1.1)
+bw.save(os.path.join(out, 'me-bw.jpg'), quality=85, optimize=True)
+# Logos laid on the exact colour they sit on, so the PDF holds no see-through images
+def flat(k, bg, name):
+  src = Image.open(os.path.join(out, k + '.png')).convert('RGBA')
+  base = Image.new('RGBA', src.size, bg); base.alpha_composite(src)
+  base.convert('RGB').save(os.path.join(out, name + '.png'), optimize=True)
+flat('cse-q-green', (243, 237, 223), 'cse-q-flat')
+flat('mm-ecu', (28, 47, 24), 'mm-ecu-dk')
+flat('mm-ecu', (243, 235, 216), 'mm-ecu-lt')
+flat('mm-sceau', (28, 47, 24), 'mm-sceau-dk')
 # Paper grain for the boards (a small tile: an SVG noise filter would be rasterised on every page)
 import random
 random.seed(7)
