@@ -2,6 +2,7 @@
 # Everything is baked into opaque JPEGs: light, fades and grain live in the pixels, not in CSS layers.
 import os
 import numpy as np
+import obj3d
 from PIL import Image
 
 rng = np.random.default_rng(7)
@@ -112,7 +113,36 @@ def seams(out, order):
     if edge[i + 1] is not None:
       e = ease[::-1]
       a[-band:] = a[-band:] * (1 - e[:, None, None]) + edge[i + 1] * e[:, None, None]
+    imgs[i] = a
+  # 3D objects sitting across each join: the same sprite is cut in two, its lower half
+  # opens the next page at the same x, so the pages read as one continuous strip
+  k = W / 1440
+  for i, objs in enumerate(SEAM_OBJS):
+    for (shape, x, dy, size, col, ang) in objs:
+      spr = obj3d.render(shape, int(size * k), col, ang)
+      imgs[i] = obj3d.paste(imgs[i], spr, x * k, H + dy * k)
+      imgs[i + 1] = obj3d.paste(imgs[i + 1], spr, x * k, dy * k)
+  for i, a in enumerate(imgs):
     save(grain(a, 3), os.path.join(out, 'bg-%02d.jpg' % (i + 1)), 82)
+
+
+PINK, LILAC, GOLD, MINT, BLUE, PEARL = (242, 98, 139), (150, 120, 255), (255, 196, 80), (120, 220, 180), (80, 130, 255), (225, 222, 235)
+# per join (page n -> n+1): (shape, x on the page, offset from the join, size, colour, rotation)
+SEAM_OBJS = [
+  [('sphere', 1010, 0, 170, PINK, (0, 0, 0)), ('cube', 470, 30, 70, GOLD, (.6, .7, .1))],
+  [('torus', 1250, 0, 120, LILAC, (1.1, .3, .2))],
+  [('cube', 820, 0, 150, GOLD, (.6, .7, .1)), ('sphere', 1180, -20, 60, PINK, (0, 0, 0))],
+  [('pill', 1180, 0, 170, MINT, (.3, 0, .7))],
+  [('ring', 600, 0, 180, PEARL, (.5, .6, 0)), ('sphere', 900, 25, 56, MINT, (0, 0, 0))],
+  [('sphere', 1380, 45, 90, PINK, (0, 0, 0))],
+  [('cone', 640, 0, 140, PINK, (.4, 0, .3)), ('torus', 420, 20, 80, LILAC, (1.1, .3, .2))],
+  [('torus', 960, 0, 170, BLUE, (1.2, -.4, .1))],
+  [('cube', 820, 0, 160, GOLD, (.5, .9, .2))],
+  [('pill', 760, -75, 150, BLUE, (.3, 0, -.7)), ('sphere', 420, -35, 60, GOLD, (0, 0, 0))],
+  [('ring', 660, 0, 180, GOLD, (.5, -.6, 0))],
+  [('sphere', 1340, 50, 140, MINT, (0, 0, 0)), ('cube', 470, 25, 70, GOLD, (.6, .7, .1))],
+  [('torus', 580, 0, 190, PINK, (1.1, .3, .2))],
+]
 
 
 def run(out, assets):

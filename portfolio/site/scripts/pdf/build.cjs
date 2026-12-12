@@ -44,10 +44,11 @@ const panel = ({ tag, title, cls = '', text, chips, url, place, top = '' }) => `
 const big = (n) => `<p class="big">${n}</p>`;
 let n = 0;
 // x where the route crosses the bottom of page 1..13 (and enters the next page at the same x)
-const EDGE = [720, 300, 1110, 600, 210, 1290, 700, 250, 1180, 560, 1010, 380, 900];
+// chosen to slip behind panels and phones, and to stay clear of titles and footers
+const EDGE = [760, 380, 480, 900, 1000, 1260, 1180, 1150, 1180, 1250, 1100, 1230, 1230];
 const route = (k) => {
   const [x0, y0] = k === 1 ? [790, 640] : [EDGE[k - 2], 0];
-  const [x1, y1] = k === 14 ? [1050, 600] : [EDGE[k - 1], 1080];
+  const [x1, y1] = k === 14 ? [1050, 375] : [EDGE[k - 1], 1080];
   const m = (y1 - y0) * .45;
   const d = `M${x0} ${y0}C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`;
   const end = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#F2628B"/><circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#F2628B" stroke-width="2.5"/>`;
@@ -287,7 +288,8 @@ const css = fs.readFileSync(path.join(__dirname, 'boards.css'), 'utf8')
   pages.forEach((p, i) => {
     pages[i] = p.replace(/<section class="([^"]*)"( style="[^"]*")?>/, `<section class="$1" style="background-image:url(${im('bg-' + String(i + 1).padStart(2, '0'))})">`);
   });
-  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cleyton Silva — Portfolio 2026</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
+  const body = pages.join('\n').replace(/>([^<]*)</g, (m, t) => '>' + t.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') + '<');
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cleyton Silva — Portfolio 2026</title><style>${css}</style></head><body>${body}</body></html>`;
   const tmp = path.join(IMG, '..', 'portfolio.html');
   fs.writeFileSync(tmp, html);
   const b = await chromium.launch();
