@@ -377,3 +377,24 @@ a{color:inherit;text-decoration:none}
 .billing .b2{margin-top:22px;font-size:12px;letter-spacing:.24em;color:#7D7887}
 .ai2{font:500 11px/1 Inter;letter-spacing:.04em;text-transform:none;color:#7D7887}
 .ps-cta .ml{font-style:normal;display:block}
+
+/* cinematic pass on every board */
+.cine .pn{top:86px;bottom:84px}
+.cine .bt{top:88px}
+.cine .bt em{font:italic 400 1.1em/1 News;letter-spacing:-.02em}
+.cine .bt.mm{top:88px}
+.cine .bt.mm em{font:italic 600 1em/1 Co}
+.cine .big{top:40px}
+.cover .mosaic{top:76px}
+.about2 .a2-ph{top:86px;height:850px}
+.about2 .a2-t{top:86px}
+.about2 .hello{top:132px}
+.badge.b-cse{top:112px}
+.cine.cse-b{color:#F3EFE7;--acc:#9ED8B4}
+.cse-b .blk{background:#0B2216;box-shadow:0 0 0 1.5px #24583A inset}
+.cine.mm-b{color:#F3EBD8;--acc:#E7CF97}
+.mm-b .mm-side{top:56px;bottom:56px}
+.mm-b .mm-cap{box-shadow:12px 14px 0 #0F1C0C,0 0 0 1.5px #3A5A30 inset}
+.cover h1 span{font:italic 400 1.08em/.84 News;letter-spacing:-.03em}
+.a2-t h2 em{font:italic 400 1.08em/1 News;letter-spacing:-.02em}
+.cv-claim em,.cv-claim b{font-family:News;font-style:italic;font-weight:500;letter-spacing:-.02em}

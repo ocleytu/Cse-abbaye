@@ -68,15 +68,15 @@ def poster(src, path):
   save(grain(base, 6), path, 84)
 
 
-def backdrop(path):
-  # Dark stage with a cold spotlight from the top
-  W, H = 2880, 2160
+def backdrop(path, base_c=(9, 9, 12), key=(34, 30, 70), spill=(40, 10, 26), kx=1700):
+  # Dark stage: a key light from the top and a coloured spill low on the left
+  W, H = 1920, 1440
   yy, xx = np.mgrid[0:H, 0:W]
-  g = np.exp(-(((xx - 1700) / 1500) ** 2 + ((yy + 200) / 1100) ** 2))
-  g2 = np.exp(-(((xx - 200) / 900) ** 2 + ((yy - 2100) / 700) ** 2))
-  base = np.zeros((H, W, 3)) + np.array([9, 9, 12], dtype=float)
-  base = base + g[..., None] * np.array([34, 30, 70]) + g2[..., None] * np.array([40, 10, 26])
-  save(grain(base, 5), path, 84)
+  g = np.exp(-(((xx - kx * 2 / 3) / 1000) ** 2 + ((yy + 133) / 733) ** 2))
+  g2 = np.exp(-(((xx - 133) / 600) ** 2 + ((yy - 1400) / 467) ** 2))
+  base = np.zeros((H, W, 3)) + np.array(base_c, dtype=float)
+  base = base + g[..., None] * np.array(key) + g2[..., None] * np.array(spill)
+  save(grain(base, 4), path, 80)
 
 
 def run(out, assets):
@@ -87,3 +87,11 @@ def run(out, assets):
   still(j('gz1'), j('sc-print'), .12)
   poster(os.path.join(assets, 'profil/cleyton.webp'), j('poster'))
   backdrop(j('stage'))
+  # one stage per board family, in each project's colour
+  backdrop(j('stage-cover'), (10, 12, 38), (40, 52, 150), (90, 20, 60), 2100)
+  backdrop(j('stage-ink'), (10, 10, 13), (40, 34, 60), (70, 18, 40), 2200)
+  backdrop(j('stage-cse'), (12, 34, 22), (40, 80, 52), (30, 40, 20), 700)
+  backdrop(j('stage-gi'), (20, 22, 70), (60, 40, 120), (110, 20, 60), 700)
+  backdrop(j('stage-nous'), (5, 5, 8), (60, 24, 90), (10, 40, 90), 700)
+  backdrop(j('stage-cc'), (30, 40, 82), (50, 64, 130), (60, 56, 10), 700)
+  backdrop(j('stage-mm'), (22, 38, 19), (50, 66, 36), (70, 52, 18), 700)

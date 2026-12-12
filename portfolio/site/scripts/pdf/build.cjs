@@ -48,8 +48,8 @@ const foot = (dark = true) => { n++; return `<div class="ft ${dark ? 'ftd' : ''}
 const pages = [];
 
 // 1 — cover: who, what, and the work, at a glance
-pages.push(`<section class="pg cover">
-  <div class="cv-top"><p class="brand">${MARK} Cleyton Silva</p></div>
+pages.push(`<section class="pg cine cover" style="background-image:url(${im('stage-cover')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Acte I · Le générique</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="cv-t">
     <p class="cv-kick"><i></i>Designer et vidéaste freelance · Paris</p><p class="cv-meta">Portfolio 2026 <i>•</i> FR · PT · EN</p>
     <h1>Cleyton<br><span>Silva.</span></h1>
@@ -107,7 +107,8 @@ pages.push(`<section class="pg cine offer2" style="background-image:url(${im('st
 
 
 // 3 — about and contents
-pages.push(`<section class="pg about2">
+pages.push(`<section class="pg cine about2" style="background-image:url(${im('stage-ink')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Acte III · Le réalisateur</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="a2-ph"><img src="${im('me-bw')}"><p class="a2-cap"><b>Cleyton Silva</b>Né à Goiânia · vit près de Paris</p></div>
   <div class="hello"><p>Olá, eu sou</p><b>Cleyton</b></div>
   <div class="a2-t">
@@ -134,7 +135,8 @@ pages.push(`<section class="pg about2">
 
 
 // 4–5 — CSE
-pages.push(`<section class="pg pa cse-a">
+pages.push(`<section class="pg cine pa cse-a" style="background-image:url(${im('stage-cse')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 01 · CSE de l’Abbaye</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('01')}
   <div class="disc"></div>
   ${band(['Site bilingue', 'Demande par WhatsApp', 'La Gazette', 'Budget'], 'bd-cse', 'top:790px;transform:rotate(-6deg)')}
@@ -144,7 +146,8 @@ pages.push(`<section class="pg pa cse-a">
   ${panel({ tag: 'Site web + journal · FR', cls: 'pn-cse', top: `<div class="pn-img"><img src="${im('cse-hero')}"></div>`, title: 'CSE de <em>l’Abbaye</em>', text: ['Élu au CSE de l’Abbaye des Vaux de Cernay, j’ai créé son site et son journal pendant mon mandat.', 'Tout le CSE dans la poche de chaque salarié : demandes, Gazette, budget, boîte à idées.'], chips: ['Site bilingue', 'Demande par WhatsApp', 'Budget · avantages', 'La Gazette'], url: 'hotelabbayecse.netlify.app', place: 'Cernay-la-Ville' })}
   ${foot()}
 </section>`);
-pages.push(`<section class="pg cse-b">
+pages.push(`<section class="pg cine cse-b" style="background-image:url(${im('stage-cse')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 01 · Le site</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Le site, <em>dans votre main.</em></h3>
   <div class="blk">
     ${browser('cse-site', 'hotelabbayecse.netlify.app', 'cse-br')}
@@ -152,11 +155,12 @@ pages.push(`<section class="pg cse-b">
   ${phone('cse-home', 'c1', 210)}${phone('cse-gzm', 'c2', 230)}
   <div class="paper p2"><img src="${im('gz2')}"></div>
   <div class="nums"><div><b>2</b>langues</div><div><b>4</b>étapes par demande</div><div><b>0</b>donnée stockée</div><div><b>10</b>rubriques</div></div>
-  ${foot(false)}
+  ${foot()}
 </section>`);
 
 // 6–7 — Ginga
-pages.push(`<section class="pg pa gi-a">
+pages.push(`<section class="pg cine pa gi-a" style="background-image:url(${im('stage-gi')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 02 · Ginga</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('02')}
   <div class="disc"></div>
   ${band(['3 profils par jour', '1 semaine pour se voir', 'Profils vérifiés'], 'b-gi', 'top:820px;transform:rotate(5deg)')}
@@ -165,7 +169,8 @@ pages.push(`<section class="pg pa gi-a">
   ${panel({ tag: 'App · prototype · EU · BR', cls: 'pn-gi', title: GI(), text: ['Mon app de rencontre pour les Brésiliens d’Europe. Prototype, pas encore lancée.', 'Trois profils par jour. Une semaine pour se voir en vrai.'], chips: ['Nom et logo', 'Univers de couleurs', 'Règles du produit', 'Prototype cliquable'], place: 'Europe · Brésil' })}
   ${foot()}
 </section>`);
-pages.push(`<section class="pg gi-b">
+pages.push(`<section class="pg cine gi-b" style="background-image:url(${im('stage-gi')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 02 · Le parcours</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt c">De l’accueil <em>au rendez-vous.</em></h3>
   <div class="rail"></div>
   ${phone('g-cartes', 'r1', 225)}${phone('g-rdv', 'r2', 225)}${phone('g-amis', 'r3', 225)}${phone('g-criar', 'r4', 225)}
@@ -178,7 +183,8 @@ pages.push(`<section class="pg gi-b">
 </section>`);
 
 // 8–9 — Nous
-pages.push(`<section class="pg pa nous-a">
+pages.push(`<section class="pg cine pa nous-a" style="background-image:url(${im('stage-nous')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 03 · Nous</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('03')}
   <div class="disc"></div>
   ${band(['Missions', 'Budget partagé', 'Agenda', 'Notifications'], 'b-nous', 'top:840px;transform:rotate(-4deg)')}
@@ -187,7 +193,8 @@ pages.push(`<section class="pg pa nous-a">
   ${panel({ tag: 'App · conçue et codée par moi · FR', cls: 'pn-nous', title: 'Nous<span>.</span>', text: ['Une web app pour deux, conçue, dessinée et codée par moi. Elle s’installe sur le téléphone et envoie des notifications.', 'Pensée, dessinée et codée de A à Z.'], chips: ['Nom et icône', 'Interface sombre', 'Missions', 'Budget partagé', 'Agenda'], place: 'Paris' })}
   ${foot()}
 </section>`);
-pages.push(`<section class="pg nous-b">
+pages.push(`<section class="pg cine nous-b" style="background-image:url(${im('stage-nous')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 03 · Au quotidien</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Pour deux, <em>tous les jours.</em></h3>
   <div class="ring"></div>
   ${phone('n-bud', 'f1', 235)}${phone('n-age', 'f2', 255)}${phone('n-log', 'f3', 235)}
@@ -197,7 +204,8 @@ pages.push(`<section class="pg nous-b">
 </section>`);
 
 // 10–11 — Concept Chassis
-pages.push(`<section class="pg pa cc-a">
+pages.push(`<section class="pg cine pa cc-a" style="background-image:url(${im('stage-cc')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 04 · Concept Chassis</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('04')}
   <div class="disc"></div>
   ${band(['Site FR · NL', 'Configurateur', 'Catalogue', 'Reel 21 s'], 'b-cc', 'top:850px;transform:rotate(4deg)')}
@@ -205,7 +213,8 @@ pages.push(`<section class="pg pa cc-a">
   ${panel({ tag: 'Identité + site · BE', cls: 'pn-cc', title: `<span class="cc-l">${ccLogo}</span>`, text: ['Fenêtres, portes et volets sur mesure à Asse, en Belgique. Objectif : des demandes de devis.', 'Identité, site, configurateur, catalogue et vidéo : du logo à la mise en ligne.'], chips: ['Logo vectoriel', 'Site FR · NL', '26 pages ville et produit', 'Configurateur', 'Catalogue', 'Reel 21 s'], url: 'concept-chassis.netlify.app', place: 'Asse · Belgique' })}
   ${foot()}
 </section>`);
-pages.push(`<section class="pg cc-b">
+pages.push(`<section class="pg cine cc-b">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 04 · Le devis</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Choisir, voir, <em>demander un devis.</em></h3>
   <div class="win w1"><img src="${im('cc-7016')}"><p>Anthracite · RAL 7016</p></div>
   <div class="win w2"><img src="${im('cc-9016')}"><p>Blanc · RAL 9016</p></div>
@@ -220,7 +229,8 @@ pages.push(`<section class="pg cc-b">
 </section>`);
 
 // 12–13 — Maison Mariage
-pages.push(`<section class="pg pa mm-a">
+pages.push(`<section class="pg cine pa mm-a" style="background-image:url(${im('stage-mm')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 05 · Maison Mariage</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('05')}
   <div class="disc" style="background-image:url(${im('mm-motif')})"></div>
   ${band(['Monogramme', 'Écusson', 'Motif', 'Papeterie', 'Site PT · EN'], 'b-mm', 'top:880px;transform:rotate(-3deg)')}
@@ -230,7 +240,8 @@ pages.push(`<section class="pg pa mm-a">
   ${panel({ tag: 'Identité · ma marque · FR', cls: 'pn-mm', top: `<img src="${im('mm-ecu-lt', 'png')}" class="pn-crest">`, title: 'Maison <em>Mariage</em>', text: ['Ma propre marque : des mariages à Paris pour couples brésiliens.', 'Les balcons de Paris et les feuillages du Brésil, dans un seul motif.'], chips: ['Nom et ton', 'Monogramme', 'Écusson · sceau', 'Motif', 'Papeterie', 'Site PT · EN'], place: 'Paris' })}
   ${foot()}
 </section>`);
-pages.push(`<section class="pg mm-b">
+pages.push(`<section class="pg cine mm-b" style="background-image:url(${im('stage-mm')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scène 05 · Du papier au site</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="mm-side" style="background-image:url(${im('mm-ivoire')})"></div>
   <h3 class="bt mm">Du papier <em>au site.</em></h3>
   <div class="pol q1"><img src="${im('mm-caixa')}"><p>Coffret de bienvenue</p></div>
@@ -238,7 +249,7 @@ pages.push(`<section class="pg mm-b">
   <div class="pol q3"><img src="${im('mm-selo')}"><p>Sceau</p></div>
   ${browser('mm-colec', '', 'mm-br')}${phone('mm-simu', 'mm-ph', 235)}
   <div class="mm-cap"><p><b>Simulateur de budget</b>Sur le site, en portugais et en anglais.</p><p class="mm-n">Certaines mises en situation ont été générées par IA.</p></div>
-  ${foot(false)}
+  ${foot()}
 </section>`);
 
 // 14 — the closing poster
