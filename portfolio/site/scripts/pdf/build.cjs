@@ -22,6 +22,7 @@ const ICON = {
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" stroke="none"/>',
   chat: '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 8.5 18z" />',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 };
 const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24">${ICON[k]}</svg>`;
 const phone = (k, cls = '', w = 220) => `<div class="ph ${cls}" style="--w:${w}px"><div class="ph-s"><img src="${im(k)}"></div><i class="isl"></i></div>`;
@@ -46,67 +47,85 @@ const foot = (dark = true) => { n++; return `<div class="ft ${dark ? 'ftd' : ''}
 
 const pages = [];
 
-// 1 — cover
+// 1 — cover: who, what, and the work, at a glance
 pages.push(`<section class="pg cover">
-  <p class="brand">${MARK} Cleyton.</p>
-  <p class="cv-pill">Portfolio 2026</p>
+  <div class="cv-top"><p class="brand">${MARK} Cleyton Silva</p></div>
   <div class="cv-t">
-    <h1>Cleyton<br><span class="out">Silva</span><b>.</b></h1>
-    <p class="cv-s">Designer et vidéaste près de Paris</p>
-    <p class="cv-l">Logo, site, vidéo, imprimé. Une seule personne, du premier croquis à la mise en ligne.</p>
+    <p class="cv-kick"><i></i>Designer et vidéaste freelance · Paris</p><p class="cv-meta">Portfolio 2026 <i>•</i> FR · PT · EN</p>
+    <h1>Cleyton<br><span>Silva.</span></h1>
+    <p class="cv-claim">Logo, site, vidéo, imprimé. <em>Une seule personne.</em> <b>Une seule image.</b></p>
+    <p class="cv-sub">Pour petites entreprises et marques. Vous testez tout avant de valider.</p>
+    <div class="cv-cta"><a class="b1" href="mailto:cleytonpaim@gmail.com">cleytonpaim@gmail.com ${ic('arrow')}</a><a class="b2" href="https://instagram.com/ocleytu">@ocleytu</a></div>
   </div>
-  <div class="cv-disc"></div>
-  <div class="pass-cv"><img src="${im('pass')}"></div>
-  <div class="bp">
-    <p class="bp-k">Carte d’embarquement</p>
-    <div class="bp-r"><div><span>De</span><b>GYN</b><em>Goiânia</em></div>${ic('arrow')}<div><span>À</span><b>PAR</b><em>Près de Paris</em></div></div>
-    <div class="bp-g"><div><span>Passager</span><b>Cleyton Silva</b></div><div><span>Classe</span><b>Design · Vidéo</b></div><div><span>Escales</span><b>5 projets</b></div></div>
+  <div class="mosaic">
+    <div class="mc">
+      <figure class="tl" style="height:230px"><img src="${im('cse-hero')}"><figcaption>01 · CSE de l’Abbaye</figcaption></figure>
+      <figure class="tl" style="height:250px"><img src="${im('cc-site')}" style="object-position:top"><figcaption>04 · Concept Chassis</figcaption></figure>
+      <figure class="tl" style="height:240px"><img src="${im('mm-conv')}"><figcaption>05 · Maison Mariage</figcaption></figure>
+    </div>
+    <div class="mc mc2">
+      <figure class="tl" style="height:440px"><img src="${im('g-jour')}" style="object-position:top"><figcaption>02 · Ginga</figcaption></figure>
+      <figure class="tl" style="height:440px"><img src="${im('n-acc')}" style="object-position:top"><figcaption>03 · Nous</figcaption></figure>
+    </div>
   </div>
-  ${stamp('CSE', 'CERNAY', '#FFFFFF', 'width:140px;left:1250px;top:110px;transform:rotate(-14deg)')}
-  ${stamp('GINGA', 'EUROPE', '#F3E255', 'width:120px;left:700px;top:120px;transform:rotate(12deg)')}
-  ${stamp('MAISON MARIAGE', 'PARIS', '#8A6A2E', 'width:140px;left:1250px;top:640px;transform:rotate(-20deg)')}
-  ${band(['Identité visuelle', 'Site web', 'Vidéo et réseaux', 'Imprimé'], 'b-cover', 'top:900px;transform:rotate(-3deg)')}
+  <ul class="proof">
+    <li><b>5</b><span>projets présentés,<br>du logo au site</span></li>
+    <li><b>2</b><span>sites en ligne<br>à visiter</span></li>
+    <li><b>3</b><span>langues de travail :<br>FR · PT · EN</span></li>
+    <li><b>1</b><span>seul interlocuteur,<br>de A à Z</span></li>
+  </ul>
   ${foot()}
 </section>`);
 
-// 2 — about
-pages.push(`<section class="pg about">
-  <div class="ab-t">
+// 2 — the offer and the method
+const svc = [
+  ['id', 'Identité visuelle', 'On vous reconnaît au premier regard.', 'Logo, couleurs, typographies, charte.', ['Concept Chassis', 'Maison Mariage', 'Ginga']],
+  ['web', 'Site web', 'Vos clients vous trouvent, comprennent et vous écrivent.', 'Mobile d’abord, multilingue, avec devis ou simulateur.', ['CSE', 'Concept Chassis', 'Maison Mariage']],
+  ['vid', 'Vidéo et réseaux', 'Des vidéos montées pour être regardées jusqu’au bout.', 'Reels, modèles de posts, Meta et Google Ads.', ['Concept Chassis']],
+  ['print', 'Imprimé', 'Des supports qu’on a envie de garder.', 'Catalogue, cartes, affiches, journal.', ['La Gazette', 'Catalogue', 'Papeterie']],
+];
+pages.push(`<section class="pg offer">
+  <p class="kick">Ce que je fais pour vous</p>
+  <h2 class="of-t">Tout ce qu’il faut<br>pour <em>être remarqué.</em></h2>
+  <p class="of-s">Quatre métiers, une seule personne : votre image reste la même partout, du logo à la vidéo.</p>
+  <ul class="svc">${svc.map(([i, t, p, d, seen], k) => `<li class="s${k + 1}"><p class="sv-n">0${k + 1}</p>${ic(i)}<h3>${t}</h3><p class="sv-p">${p}</p><p class="sv-d">${d}</p><p class="sv-seen"><span>Vu dans</span>${seen.map((s) => `<b>${s}</b>`).join('')}</p></li>`).join('')}</ul>
+  <div class="steps">
+    <h3>Trois étapes.<br><em>Aucune surprise.</em></h3>
+    <ol>
+      <li><b>1</b><div><h4>On en parle</h4><p>Votre activité et ce qui vous manque.</p></div></li>
+      <li><b>2</b><div><h4>Vous testez un prototype</h4><p>Sur votre téléphone, et on ajuste.</p></div></li>
+      <li><b>3</b><div><h4>On met en ligne</h4><p>Le site publié et vos fichiers sources.</p></div></li>
+    </ol>
+  </div>
+  ${foot(false)}
+</section>`);
+
+// 3 — about and contents
+pages.push(`<section class="pg about2">
+  <div class="a2-ph"><img src="${im('me-bw')}"><p class="a2-cap"><b>Cleyton Silva</b>Né à Goiânia · vit près de Paris</p></div>
+  <div class="hello"><p>Olá, eu sou</p><b>Cleyton</b></div>
+  <div class="a2-t">
     <p class="kick">À propos</p>
-    <h2>Salut, moi c’est <em>Cleyton.</em></h2>
-    <p class="lede">Designer freelance près de Paris. Logo, site, vidéo et imprimé : une seule personne, du premier croquis à la mise en ligne.</p>
-    <p class="body">Né à Goiânia. Design et vidéo au Brésil, production entre Paris et la Belgique, puis l’hôtellerie de luxe : le sens du détail.</p>
-    <ol class="tl">
+    <h2>Une seule personne, du premier croquis <em>à la mise en ligne.</em></h2>
+    <p class="a2-b">Design et vidéo au Brésil, production entre Paris et la Belgique, puis l’hôtellerie de luxe : le sens du détail.</p>
+    <ol class="a2-tl">
       <li><span>Depuis 2024</span><b>Hôtellerie de luxe</b><em>Abbaye des Vaux de Cernay. Élu et trésorier du CSE en 2026.</em></li>
       <li><span>2023 – 2024</span><b>Olha o Clic</b><em>Cogérant : marketing et vidéo.</em></li>
       <li><span>2022 – 2023</span><b>RMT Marketing Esportivo</b><em>Designer et vidéaste.</em></li>
     </ol>
-  </div>
-  <div class="ab-ph"><i class="ab-blk"></i><div class="ab-img"><img src="${im('me-bw')}"></div></div>
-  <div class="hello"><p>Olá, eu sou</p><b>Cleyton</b></div>
-  <ul class="tiles">
-    <li class="t1">${ic('id')}<b>Identité visuelle</b><span>Logo, couleurs, typographies, charte.</span></li>
-    <li class="t2">${ic('web')}<b>Site web</b><span>Mobile d’abord, multilingue, avec devis ou simulateur.</span></li>
-    <li class="t3">${ic('vid')}<b>Vidéo et réseaux</b><span>Reels, modèles de posts, Meta et Google Ads.</span></li>
-    <li class="t4">${ic('print')}<b>Imprimé</b><span>Catalogue, cartes, affiches, journal.</span></li>
-    <li class="t5"><b>Contact</b><span class="ct">cleytonpaim@gmail.com<br>@ocleytu<br>FR · PT · EN</span></li>
-  </ul>
-  ${foot(false)}
-</section>`);
-
-// 3 — index
-pages.push(`<section class="pg idx">
-  <p class="kick">Sommaire</p>
-  <h2 class="idx-t">Cinq projets.<br><em>Cinq univers.</em></h2>
-  <div class="bento">
-    <div class="bx bx-cse"><p class="bx-n">01</p><img src="${im('cse-q-flat', 'png')}" class="bx-q"><b class="serif">CSE de l’Abbaye</b><span>Site web + journal</span><p class="bx-p">p. 04</p></div>
-    <div class="bx bx-gi"><p class="bx-n">02</p>${GI()}<span>App · prototype</span><p class="bx-p">p. 06</p></div>
-    <div class="bx bx-nous"><p class="bx-n">03</p><img src="${im('nous-icon', 'png')}" class="bx-i"><b>Nous.</b><span>App · conçue et codée par moi</span><p class="bx-p">p. 08</p></div>
-    <div class="bx bx-cc"><p class="bx-n">04</p><span class="cc-l">${ccLogo}</span><span>Identité + site</span><p class="bx-p">p. 10</p></div>
-    <div class="bx bx-mm"><p class="bx-n">05</p><img src="${im('mm-ecu-dk', 'png')}" class="bx-e"><b class="co">Maison Mariage</b><span>Identité · ma marque</span><p class="bx-p">p. 12</p></div>
+    <p class="a2-tools"><span>Outils</span>Photoshop · montage vidéo · Meta Ads · Google Ads · IA pour prototyper vite</p>
+    <p class="a2-k">Au sommaire</p>
+    <div class="toc2">
+      <div class="tc tc-cse"><p>01</p><img src="${im('cse-q-flat', 'png')}"><b>CSE</b><span>p. 04</span></div>
+      <div class="tc tc-gi"><p>02</p>${GI()}<b>Ginga</b><span>p. 06</span></div>
+      <div class="tc tc-nous"><p>03</p><img src="${im('nous-icon', 'png')}" class="ni"><b>Nous</b><span>p. 08</span></div>
+      <div class="tc tc-cc"><p>04</p><span class="cc-l">${ccLogo}</span><b>Concept Chassis</b><span>p. 10</span></div>
+      <div class="tc tc-mm"><p>05</p><img src="${im('mm-ecu-dk', 'png')}"><b>Maison Mariage</b><span>p. 12</span></div>
+    </div>
   </div>
   ${foot()}
 </section>`);
+
 
 // 4–5 — CSE
 pages.push(`<section class="pg pa cse-a">
@@ -216,25 +235,39 @@ pages.push(`<section class="pg mm-b">
   ${foot(false)}
 </section>`);
 
-// 14 — thank you
-pages.push(`<section class="pg merci">
-  <div class="letters">
-    <span class="l l1">M</span><span class="l l2">e</span><span class="l l3">r</span><span class="l l4">c</span><span class="l l5">i</span><span class="l l6">!</span>
-  </div>
-  <div class="card">
-    <p class="kick">Un projet ?</p>
-    <h3>On lance <em>le vôtre ?</em></h3>
+// 14 — the call to action
+pages.push(`<section class="pg close">
+  <p class="cl-pill">Prochaine escale</p>
+  <h2 class="cl-t">On lance<br><em>le vôtre ?</em></h2>
+  <p class="cl-s">Deux lignes suffisent. En français, portugais ou anglais.</p>
+  <div class="cl-get">
+    <p class="cl-k">Ce que vous recevez</p>
     <ul>
-      <li><span>E-mail</span><a href="mailto:cleytonpaim@gmail.com">cleytonpaim@gmail.com</a></li>
-      <li><span>Instagram</span><a href="https://instagram.com/ocleytu">@ocleytu</a></li>
-      <li><span>Langues</span>FR · PT · EN</li>
+      <li>${ic('check')}<span><b>Un échange sur votre activité</b>et ce qui vous manque.</span></li>
+      <li>${ic('check')}<span><b>Un prototype à tester</b>sur votre téléphone, avant de valider.</span></li>
+      <li>${ic('check')}<span><b>Le site publié</b>et tous vos fichiers sources.</span></li>
     </ul>
-    <p class="pl-s">Deux lignes suffisent.</p>
   </div>
-  ${band(['Identité visuelle', 'Site web', 'Vidéo et réseaux', 'Imprimé'], 'b-merci', 'top:930px;transform:rotate(-2deg)')}
+  <div class="ticket">
+    <div class="tk-h"><span>Carte d’embarquement</span><span>${MARK} Cleyton Silva</span></div>
+    <div class="tk-r"><div><span>Départ</span><b>Près de Paris</b></div>${ic('arrow')}<div><span>Destination</span><b>Votre projet</b></div></div>
+    <div class="tk-g">
+      <div><span>Passager</span><b>Votre marque</b></div>
+      <div><span>Embarquement</span><b>Dès votre message</b></div>
+      <div><span>Langues</span><b>FR · PT · EN</b></div>
+      <div><span>Services</span><b>Logo · Site · Vidéo · Imprimé</b></div>
+    </div>
+    <div class="tk-c">
+      <a href="mailto:cleytonpaim@gmail.com"><span>E-mail</span>cleytonpaim@gmail.com</a>
+      <a href="https://instagram.com/ocleytu"><span>Instagram</span>@ocleytu</a>
+    </div>
+    ${stamp('MERCI', 'À BIENTÔT', '#F2628B', 'width:150px;right:-40px;bottom:-50px;transform:rotate(-14deg)')}
+  </div>
   <p class="ai">Certaines images d’ambiance et mises en situation de ce document ont été générées par IA.</p>
+  ${band(['Identité visuelle', 'Site web', 'Vidéo et réseaux', 'Imprimé'], 'b-merci', 'top:930px;transform:rotate(-2deg)')}
   ${foot()}
 </section>`);
+
 
 const css = fs.readFileSync(path.join(__dirname, 'boards.css'), 'utf8')
   .replace(/\$INTER/g, fv('inter', 'inter-latin-wght-normal.woff2'))
