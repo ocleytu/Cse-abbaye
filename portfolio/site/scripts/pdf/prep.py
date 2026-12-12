@@ -46,7 +46,6 @@ def flat(k, bg, name):
 flat('cse-q-green', (243, 237, 223), 'cse-q-flat')
 flat('mm-ecu', (28, 47, 24), 'mm-ecu-dk')
 flat('mm-ecu', (243, 235, 216), 'mm-ecu-lt')
-flat('mm-sceau', (28, 47, 24), 'mm-sceau-dk')
 # Paper grain for the boards (a small tile: an SVG noise filter would be rasterised on every page)
 import random
 random.seed(7)

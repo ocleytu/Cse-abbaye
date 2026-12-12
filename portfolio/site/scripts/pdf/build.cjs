@@ -234,7 +234,6 @@ pages.push(`<section class="pg cine pa mm-a" style="background-image:url(${im('s
   ${band(['Monogramme', 'Écusson', 'Motif', 'Papeterie', 'Site PT · EN'], 'b-mm', 'top:880px;transform:rotate(-3deg)')}
   <div class="mm-card c1"><img src="${im('mm-conv')}"></div>
   <div class="mm-card c2"><img src="${im('mm-pap')}"></div>
-  <img src="${im('mm-sceau-dk', 'png')}" class="mm-seal">
   ${panel({ tag: 'Identité · ma marque · FR', cls: 'pn-mm', top: `<img src="${im('mm-ecu-lt', 'png')}" class="pn-crest">`, title: 'Maison <em>Mariage</em>', text: ['Ma propre marque : des mariages à Paris pour couples brésiliens.', 'Les balcons de Paris et les feuillages du Brésil, dans un seul motif.'], chips: ['Nom et ton', 'Monogramme', 'Écusson · sceau', 'Motif', 'Papeterie', 'Site PT · EN'], place: 'Paris' })}
   ${foot()}
 </section>`);

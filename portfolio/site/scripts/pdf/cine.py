@@ -119,7 +119,12 @@ def seams(out, order):
   k = W / 1440
   for i, objs in enumerate(SEAM_OBJS):
     for (shape, x, dy, size, col, ang) in objs:
-      spr = obj3d.render(shape, int(size * k), col, ang)
+      if shape == 'image':  # a real object photographed with its alpha, tilted (ang in degrees)
+        im = Image.open(os.path.join(out, col)).convert('RGBA').rotate(ang, Image.BICUBIC, expand=True)
+        im = im.resize((int(size * k), int(size * k * im.height / im.width)), Image.LANCZOS)
+        spr = np.asarray(im, dtype=float); spr[..., 3] /= 255
+      else:
+        spr = obj3d.render(shape, int(size * k), col, ang)
       imgs[i] = obj3d.paste(imgs[i], spr, x * k, H + dy * k)
       imgs[i + 1] = obj3d.paste(imgs[i + 1], spr, x * k, dy * k)
   for i, a in enumerate(imgs):
@@ -139,7 +144,7 @@ SEAM_OBJS = [
   [],
   [('window', 820, 0, 190, [(112, 118, 132), (150, 200, 245)], (.2, -.6, .05))],        # -> Concept Chassis
   [],
-  [('wedding', 660, 0, 250, [(232, 184, 90), (235, 245, 255)], (.2, -.7, .1))],      # -> Maison Mariage
+  [('image', 660, 0, 230, 'mm-sceau.png', -12)],                                  # -> Maison Mariage: its wax seal
   [], [],
 ]
 
