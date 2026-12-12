@@ -77,28 +77,34 @@ pages.push(`<section class="pg cover">
   ${foot()}
 </section>`);
 
-// 2 — the offer and the method
+// 2 — the offer, shot like a film: four scenes and a three-step timeline
 const svc = [
-  ['id', 'Identité visuelle', 'On vous reconnaît au premier regard.', 'Logo, couleurs, typographies, charte.', ['Concept Chassis', 'Maison Mariage', 'Ginga']],
-  ['web', 'Site web', 'Vos clients vous trouvent, comprennent et vous écrivent.', 'Mobile d’abord, multilingue, avec devis ou simulateur.', ['CSE', 'Concept Chassis', 'Maison Mariage']],
-  ['vid', 'Vidéo et réseaux', 'Des vidéos montées pour être regardées jusqu’au bout.', 'Reels, modèles de posts, Meta et Google Ads.', ['Concept Chassis']],
-  ['print', 'Imprimé', 'Des supports qu’on a envie de garder.', 'Catalogue, cartes, affiches, journal.', ['La Gazette', 'Catalogue', 'Papeterie']],
+  ['sc-id', 'Identité', 'Identité visuelle', 'On vous reconnaît au premier regard.', 'Logo, couleurs, typographies, charte.', ['Concept Chassis', 'Maison Mariage', 'Ginga']],
+  ['sc-web', 'Site', 'Site web', 'Vos clients vous trouvent, comprennent et vous écrivent.', 'Mobile d’abord, multilingue, avec devis ou simulateur.', ['CSE', 'Concept Chassis', 'Maison Mariage']],
+  ['sc-vid', 'Vidéo', 'Vidéo et réseaux', 'Des vidéos montées pour être regardées jusqu’au bout.', 'Reels, modèles de posts, Meta et Google Ads.', ['Concept Chassis']],
+  ['sc-print', 'Imprimé', 'Imprimé', 'Des supports qu’on a envie de garder.', 'Catalogue, cartes, affiches, journal.', ['La Gazette', 'Catalogue', 'Papeterie']],
 ];
-pages.push(`<section class="pg offer">
-  <p class="kick">Ce que je fais pour vous</p>
-  <h2 class="of-t">Tout ce qu’il faut<br>pour <em>être remarqué.</em></h2>
-  <p class="of-s">Quatre métiers, une seule personne : votre image reste la même partout, du logo à la vidéo.</p>
-  <ul class="svc">${svc.map(([i, t, p, d, seen], k) => `<li class="s${k + 1}"><p class="sv-n">0${k + 1}</p>${ic(i)}<h3>${t}</h3><p class="sv-p">${p}</p><p class="sv-d">${d}</p><p class="sv-seen"><span>Vu dans</span>${seen.map((s) => `<b>${s}</b>`).join('')}</p></li>`).join('')}</ul>
-  <div class="steps">
+pages.push(`<section class="pg cine offer2" style="background-image:url(${im('stage')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Acte II · L’offre</span><span>Portfolio 2026</span></div>
+  <p class="c-kick">Ce que je fais pour vous</p>
+  <h2 class="o2-t">Tout ce qu’il faut<br>pour <em>être remarqué.</em></h2>
+  <p class="o2-s">Quatre métiers, une seule personne. Votre image reste la même partout, du logo à la vidéo.</p>
+  <ul class="frames">${svc.map(([k, tag, t, p, d, seen], i) => `<li>
+    <div class="fr-img"><img src="${im(k)}"><span class="fr-sc">Sc. 0${i + 1}</span><span class="fr-tag">${tag}</span></div>
+    <div class="fr-b"><h3>${t}</h3><p class="fr-p">${p}</p><p class="fr-d">${d}</p><p class="fr-seen"><span>Vu dans</span>${seen.join(' · ')}</p></div>
+  </li>`).join('')}</ul>
+  <div class="tline">
     <h3>Trois étapes.<br><em>Aucune surprise.</em></h3>
     <ol>
-      <li><b>1</b><div><h4>On en parle</h4><p>Votre activité et ce qui vous manque.</p></div></li>
-      <li><b>2</b><div><h4>Vous testez un prototype</h4><p>Sur votre téléphone, et on ajuste.</p></div></li>
-      <li><b>3</b><div><h4>On met en ligne</h4><p>Le site publié et vos fichiers sources.</p></div></li>
+      <li><b>01</b><h4>On en parle</h4><p>Votre activité et ce qui vous manque.</p></li>
+      <li><b>02</b><h4>Vous testez un prototype</h4><p>Sur votre téléphone, et on ajuste.</p></li>
+      <li><b>03</b><h4>On met en ligne</h4><p>Le site publié et vos fichiers sources.</p></li>
     </ol>
   </div>
-  ${foot(false)}
+  <div class="lb lb-b"></div>
+  ${foot()}
 </section>`);
+
 
 // 3 — about and contents
 pages.push(`<section class="pg about2">
@@ -235,36 +241,26 @@ pages.push(`<section class="pg mm-b">
   ${foot(false)}
 </section>`);
 
-// 14 — the call to action
-pages.push(`<section class="pg close">
-  <p class="cl-pill">Prochaine escale</p>
-  <h2 class="cl-t">On lance<br><em>le vôtre ?</em></h2>
-  <p class="cl-s">Deux lignes suffisent. En français, portugais ou anglais.</p>
-  <div class="cl-get">
-    <p class="cl-k">Ce que vous recevez</p>
-    <ul>
-      <li>${ic('check')}<span><b>Un échange sur votre activité</b>et ce qui vous manque.</span></li>
-      <li>${ic('check')}<span><b>Un prototype à tester</b>sur votre téléphone, avant de valider.</span></li>
-      <li>${ic('check')}<span><b>Le site publié</b>et tous vos fichiers sources.</span></li>
-    </ul>
+// 14 — the closing poster
+pages.push(`<section class="pg cine poster" style="background-image:url(${im('poster')})">
+  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Acte final</span><span>Portfolio 2026</span></div>
+  <p class="c-kick">Prochainement · Votre projet</p>
+  <h2 class="ps-t">On lance<br><em>le vôtre ?</em></h2>
+  <p class="ps-s">Deux lignes suffisent. En français, portugais ou anglais.</p>
+  <div class="ps-cta">
+    <a class="m" href="mailto:cleytonpaim@gmail.com"><span>Écrivez-moi</span><em class="ml">cleytonpaim@gmail.com ${ic('arrow')}</em></a>
+    <a class="i" href="https://instagram.com/ocleytu"><span>Instagram</span>@ocleytu</a>
   </div>
-  <div class="ticket">
-    <div class="tk-h"><span>Carte d’embarquement</span><span>${MARK} Cleyton Silva</span></div>
-    <div class="tk-r"><div><span>Départ</span><b>Près de Paris</b></div>${ic('arrow')}<div><span>Destination</span><b>Votre projet</b></div></div>
-    <div class="tk-g">
-      <div><span>Passager</span><b>Votre marque</b></div>
-      <div><span>Embarquement</span><b>Dès votre message</b></div>
-      <div><span>Langues</span><b>FR · PT · EN</b></div>
-      <div><span>Services</span><b>Logo · Site · Vidéo · Imprimé</b></div>
-    </div>
-    <div class="tk-c">
-      <a href="mailto:cleytonpaim@gmail.com"><span>E-mail</span>cleytonpaim@gmail.com</a>
-      <a href="https://instagram.com/ocleytu"><span>Instagram</span>@ocleytu</a>
-    </div>
-    ${stamp('MERCI', 'À BIENTÔT', '#F2628B', 'width:150px;right:-40px;bottom:-50px;transform:rotate(-14deg)')}
+  <ol class="ps-prog">
+    <li><b>01</b>Un échange sur votre activité</li>
+    <li><b>02</b>Un prototype à tester sur votre téléphone</li>
+    <li><b>03</b>Le site publié et vos fichiers sources</li>
+  </ol>
+  <div class="billing">
+    <p>Une production <b>Cleyton Silva</b> · Identité visuelle <b>Cleyton Silva</b> · Site web <b>Cleyton Silva</b> · Vidéo et réseaux <b>Cleyton Silva</b> · Imprimé <b>Cleyton Silva</b></p>
+    <p class="b2">Tourné près de Paris · En français, portugais et anglais · Merci d’avoir regardé</p>
   </div>
-  <p class="ai">Certaines images d’ambiance et mises en situation de ce document ont été générées par IA.</p>
-  ${band(['Identité visuelle', 'Site web', 'Vidéo et réseaux', 'Imprimé'], 'b-merci', 'top:930px;transform:rotate(-2deg)')}
+  <div class="lb lb-b"><span class="ai2">Certaines images d’ambiance et mises en situation de ce document ont été générées par IA.</span></div>
   ${foot()}
 </section>`);
 

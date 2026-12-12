@@ -53,4 +53,9 @@ random.seed(7)
 gr = Image.new('LA', (256, 256))
 gr.putdata([(0, random.randint(0, 140)) if random.random() < .5 else (255, random.randint(0, 90)) for _ in range(256 * 256)])
 gr.save(os.path.join(out, 'grain.png'), optimize=True)
+# Graded film stills, poster and backdrop
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cine
+cine.run(out, A)
 print('ok', len(jobs))
