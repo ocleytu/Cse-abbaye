@@ -257,6 +257,7 @@ pages.push(`<section class="pg cine poster" style="background-image:url(${im('po
   <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Final act</span><span>Portfolio 2026</span></div>
   <p class="c-kick">Coming soon · votre projet</p>
   <h2 class="ps-t">On lance<br><em>le vôtre ?</em></h2>
+  <div class="nx"><span>Scene 06</span><b>Votre projet</b><em>ici, bientôt.</em></div>
   <p class="ps-s">Deux lignes suffisent. En français, portugais ou anglais.</p>
   <div class="ps-cta">
     <a class="m" href="mailto:cleytonpaim@gmail.com"><span>Let’s talk</span><em class="ml">cleytonpaim@gmail.com ${ic('arrow')}</em></a>

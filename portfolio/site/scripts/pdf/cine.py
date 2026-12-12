@@ -39,35 +39,6 @@ def still(src, path, fy=.5, bg=(18, 18, 23)):
   save(grain(out, 5), path)
 
 
-def poster(src, path):
-  # The portrait as a duotone key light on the right, fading to black on the left and bottom
-  W, H = 2880, 2160
-  base = np.zeros((H, W, 3)) + np.array([7, 7, 10], dtype=float)
-  p = Image.open(src).convert('L')
-  s = H * 1.02 / p.height
-  p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
-  L = np.asarray(p, dtype=float) / 255
-  L = np.clip((L ** .72 - .5) * 1.35 + .55, 0, 1)
-  stops = np.array([[7, 7, 10], [40, 22, 70], [205, 70, 130], [255, 236, 240]], dtype=float)
-  pos = np.array([0, .3, .62, .92])
-  col = np.stack([np.interp(L, pos, stops[:, c]) for c in range(3)], axis=-1)
-  ph, pw = L.shape
-  x0 = W - pw + 140
-  y0 = 0
-  yy, xx = np.mgrid[0:ph, 0:pw]
-  fade = np.clip(xx / 700, 0, 1) ** 1.3 * np.clip((ph - yy) / 520, 0, 1) ** 1.1
-  xs, xe = max(x0, 0), min(x0 + pw, W)
-  region = base[y0:y0 + min(ph, H), xs:xe]
-  c = col[:min(ph, H), xs - x0:xe - x0]
-  f = fade[:min(ph, H), xs - x0:xe - x0][..., None]
-  base[y0:y0 + min(ph, H), xs:xe] = region * (1 - f) + c * f
-  # a soft pink spill low on the left, like light from the screen
-  yy, xx = np.mgrid[0:H, 0:W]
-  g = np.exp(-(((xx - 500) / 1300) ** 2 + ((yy - 2300) / 900) ** 2))
-  base = base + g[..., None] * np.array([34, 8, 22])
-  save(grain(base, 6), path, 84)
-
-
 def backdrop(path, base_c=(9, 9, 12), key=(34, 30, 70), spill=(40, 10, 26), kx=1700):
   # Dark stage: a key light from the top and a coloured spill low on the left
   W, H = 1920, 1440
@@ -79,13 +50,50 @@ def backdrop(path, base_c=(9, 9, 12), key=(34, 30, 70), spill=(40, 10, 26), kx=1
   save(grain(base, 4), path, 80)
 
 
+def filmstrip(out, path):
+  # Closing poster backdrop: a strip of graded project frames, with an empty frame for the next project
+  W, H = 2880, 2160
+  base = np.zeros((H, W, 3)) + np.array([8, 7, 11], dtype=float)
+  yy, xx = np.mgrid[0:H, 0:W]
+  g = np.exp(-(((xx - 2200) / 1100) ** 2 + ((yy - 700) / 1000) ** 2))
+  base = base + g[..., None] * np.array([46, 22, 60])
+  x0, sw = 1640, 920
+  base[:, x0:x0 + sw] = np.array([4, 4, 6])
+  for y in range(-40, H, 120):  # sprocket holes
+    for x in (x0 + 26, x0 + sw - 70):
+      base[max(y, 0):max(y + 60, 0), x:x + 44] = np.array([30, 28, 36])
+  stops = np.array([[8, 7, 11], [44, 22, 76], [210, 72, 134], [255, 236, 242]], dtype=float)
+  pos = np.array([0, .32, .68, 1])
+  fw, fh = 740, 450
+  fx = x0 + (sw - fw) // 2
+  frames = ['cse-hero', 'mm-pap', None, 'cc-amb', 'mm-conv']
+  for i, k in enumerate(frames):
+    fy = -250 + i * 500
+    ys, ye = max(fy, 0), min(fy + fh, H)
+    if ye <= ys:
+      continue
+    if k is None:
+      base[ys:ye, fx:fx + fw] = np.array([18, 16, 24])
+      base[ys:ys + 4, fx:fx + fw] = base[ye - 4:ye, fx:fx + fw] = np.array([242, 98, 139])
+      base[ys:ye, fx:fx + 4] = base[ys:ye, fx + fw - 4:fx + fw] = np.array([242, 98, 139])
+      continue
+    im = cover(Image.open(os.path.join(out, k + '.jpg')).convert('L'), fw, fh)
+    L = np.clip((np.asarray(im, dtype=float) / 255 - .5) * 1.25 + .5, 0, 1)
+    col = np.stack([np.interp(L, pos, stops[:, c]) for c in range(3)], axis=-1)
+    base[ys:ye, fx:fx + fw] = col[ys - fy:ye - fy]
+  # fade the strip into the dark at the bottom, where the credits sit
+  f = np.clip((yy - 1300) / 350, 0, 1)[..., None]
+  base = base * (1 - f) + np.array([8, 7, 11]) * f
+  save(grain(base, 5), path, 84)
+
+
 def run(out, assets):
   j = lambda k: os.path.join(out, k + '.jpg')
   still(j('mm-pap'), j('sc-id'), .5)
   still(j('cse-site'), j('sc-web'), .15)
   still(os.path.join(assets, 'concept-chassis/reel.webp'), j('sc-vid'), .42)
   still(j('gz1'), j('sc-print'), .12)
-  poster(os.path.join(assets, 'profil/cleyton.webp'), j('poster'))
+  filmstrip(out, j('poster'))
   backdrop(j('stage'))
   # one stage per board family, in each project's colour
   backdrop(j('stage-cover'), (10, 12, 38), (40, 52, 150), (90, 20, 60), 2100)

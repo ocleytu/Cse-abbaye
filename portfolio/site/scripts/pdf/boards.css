@@ -400,3 +400,7 @@ a{color:inherit;text-decoration:none}
 .cv-claim em,.cv-claim b{font-family:News;font-style:italic;font-weight:500;letter-spacing:-.02em}
 .billing{top:850px;left:120px;right:120px}.billing p{white-space:normal;line-height:1.05}.billing .b2{margin-top:30px}
 .billing p+p:not(.b2){margin-top:10px}
+.nx{position:absolute;left:865px;top:375px;width:370px;height:225px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;z-index:5}
+.nx span{font:600 11px/1 Inter;letter-spacing:.28em;text-transform:uppercase;color:#F2628B}
+.nx b{font:800 38px/1 Inter;letter-spacing:-.04em;color:#F3EFE7}
+.nx em{font:italic 400 26px/1 News;color:#F3E255}
