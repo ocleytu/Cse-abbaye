@@ -127,21 +127,20 @@ def seams(out, order):
 
 
 PINK, LILAC, GOLD, MINT, BLUE, PEARL = (242, 98, 139), (150, 120, 255), (255, 196, 80), (120, 220, 180), (80, 130, 255), (225, 222, 235)
-# per join (page n -> n+1): (shape, x on the page, offset from the join, size, colour, rotation)
+# 5 joins out of 13 carry an object, each announcing the project on the page it opens:
+# (shape, x on the page, offset from the join, size, colour(s), rotation)
 SEAM_OBJS = [
-  [('sphere', 1010, 0, 170, PINK, (0, 0, 0)), ('cube', 470, 30, 70, GOLD, (.6, .7, .1))],
-  [('torus', 1250, 0, 120, LILAC, (1.1, .3, .2))],
-  [('cube', 820, 0, 150, GOLD, (.6, .7, .1)), ('sphere', 1180, -20, 60, PINK, (0, 0, 0))],
-  [('pill', 1180, 0, 170, MINT, (.3, 0, .7))],
-  [('ring', 600, 0, 180, PEARL, (.5, .6, 0)), ('sphere', 900, 25, 56, MINT, (0, 0, 0))],
-  [('sphere', 1380, 45, 90, PINK, (0, 0, 0))],
-  [('cone', 640, 0, 140, PINK, (.4, 0, .3)), ('torus', 420, 20, 80, LILAC, (1.1, .3, .2))],
-  [('torus', 960, 0, 170, BLUE, (1.2, -.4, .1))],
-  [('cube', 820, 0, 160, GOLD, (.5, .9, .2))],
-  [('pill', 760, -75, 150, BLUE, (.3, 0, -.7)), ('sphere', 420, -35, 60, GOLD, (0, 0, 0))],
-  [('ring', 660, 0, 180, GOLD, (.5, -.6, 0))],
-  [('sphere', 1340, 50, 140, MINT, (0, 0, 0)), ('cube', 470, 25, 70, GOLD, (.6, .7, .1))],
-  [('torus', 580, 0, 190, PINK, (1.1, .3, .2))],
+  [], [],
+  [('bubble', 820, 0, 170, [(37, 211, 102), (255, 255, 255)], (.2, -.5, 0))],          # -> CSE: demande par WhatsApp
+  [], 
+  [('heart', 600, 0, 180, (242, 60, 110), (.15, -.6, .12))],                          # -> Ginga
+  [],
+  [('rings', 640, 15, 170, [(242, 98, 139), (80, 130, 255)], (.25, -.35, .15))],     # -> Nous: two linked rings
+  [],
+  [('window', 820, 0, 190, [(112, 118, 132), (150, 200, 245)], (.2, -.6, .05))],        # -> Concept Chassis
+  [],
+  [('wedding', 660, 0, 250, [(232, 184, 90), (235, 245, 255)], (.2, -.7, .1))],      # -> Maison Mariage
+  [], [],
 ]
 
 
