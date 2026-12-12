@@ -1,0 +1,11 @@
+---
+/** Cleyton's monogram: an open C followed by the period of "Cleyton.". */
+interface Props { class?: string; size?: number | string; title?: string }
+const { class: cls = '', size = '1em', title } = Astro.props;
+---
+<svg class={`mark ${cls}`} viewBox="-50 -50 100 100" width={size} height={size} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <g transform="translate(-6 -4)">
+    <path d="M25 -21A32.5 32.5 0 1 0 25 21" fill="none" stroke="currentColor" stroke-width="15" />
+    <circle cx="40" cy="31" r="9.5" fill="currentColor" />
+  </g>
+</svg>

@@ -6,7 +6,7 @@ const os = require('os');
 const root = path.resolve(__dirname, '..');
 const a = (p) => 'file://' + path.join(root, 'src/assets', p);
 const font = 'file://' + path.join(root, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
-const star = '<svg viewBox="-24 -24 48 48" width="56" height="56"><g fill="currentColor"><rect x="-3" y="-22" width="6" height="44"/><rect x="-3" y="-22" width="6" height="44" transform="rotate(45)"/><rect x="-3" y="-22" width="6" height="44" transform="rotate(90)"/><rect x="-3" y="-22" width="6" height="44" transform="rotate(135)"/></g></svg>';
+const star = '<svg viewBox="-50 -50 100 100" width="56" height="56"><g transform="translate(-6 -4)"><path d="M25 -21A32.5 32.5 0 1 0 25 21" fill="none" stroke="currentColor" stroke-width="15"/><circle cx="40" cy="31" r="9.5" fill="currentColor"/></g></svg>';
 const cards = [
   { f: 'home', bg: '#141DBE', ink: '#EDEDEF', title: 'Cleyton.', sub: 'Designer et vidéaste · Paris', img: a('profil/cleyton.webp') },
   { f: 'concept-chassis', bg: '#253262', ink: '#F4F2EC', title: 'Concept Chassis', sub: 'Identité, site et vidéo · Belgique', img: a('concept-chassis/amb-salle.webp') },

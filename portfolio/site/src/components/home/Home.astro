@@ -3,7 +3,6 @@ import Passport from './Passport.astro';
 import Visas from './Visas.astro';
 import Services from './Services.astro';
 import Stamp from '../Stamp.astro';
-import Asterisk from '../Asterisk.astro';
 import { getImage } from 'astro:assets';
 import portrait from '../../assets/profil/cleyton.webp';
 import cseCover from '../../assets/cse/cse-hero.webp';
@@ -149,7 +148,7 @@ const face = await getImage({ src: portrait, format: 'webp', width: 112 });
   .cc-acts .act.solid { color: #fff; }
   .cc-chips { list-style: none; padding: 16px 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; border-top: 1px solid rgb(16 19 31 / .1); }
   .cc-chips li { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #55555C; }
-  .cc-chips li::before { content: '✶ '; color: #141DBE; }
+  .cc-chips li::before { content: '● '; font-size: .7em; vertical-align: .12em; color: #141DBE; }
   .cc-sheen { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; mix-blend-mode: soft-light;
     background: radial-gradient(60% 80% at var(--mx, 30%) var(--my, 0%), rgb(255 255 255 / .9), transparent 60%); }
   @media (max-width: 520px) { .cc-top { grid-template-columns: auto 1fr; } .cc-lang { grid-column: 1 / -1; justify-self: start; } }

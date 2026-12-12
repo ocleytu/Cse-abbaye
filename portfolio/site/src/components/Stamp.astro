@@ -12,9 +12,9 @@ const id = `arc-${Math.random().toString(36).slice(2, 8)}`;
     <defs><path id={id} d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
     <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5" />
     <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2.5" />
-    <text font-family="var(--mono)" font-size="15" letter-spacing="2.4" fill="currentColor"><textPath href={`#${id}`} startOffset="2%">{place} ✶ {place} ✶</textPath></text>
+    <text font-family="var(--mono)" font-size="15" letter-spacing="2.4" fill="currentColor"><textPath href={`#${id}`} startOffset="2%">{place} • {place} •</textPath></text>
     <g transform="translate(100 100)" fill="currentColor">
-      <rect x="-3" y="-22" width="6" height="44" /><rect x="-3" y="-22" width="6" height="44" transform="rotate(45)" /><rect x="-3" y="-22" width="6" height="44" transform="rotate(90)" /><rect x="-3" y="-22" width="6" height="44" transform="rotate(135)" />
+      <path d="M0 -22 6.5 -7 22.5 -6.8 9.8 3.2 14.3 19.5 0 10 -14.3 19.5 -9.8 3.2 -22.5 -6.8 -6.5 -7z" />
     </g>
   </svg>
 ) : (

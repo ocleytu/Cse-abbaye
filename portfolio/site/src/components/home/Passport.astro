@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import Asterisk from '../Asterisk.astro';
+import Mark from '../Mark.astro';
 import Stamp from '../Stamp.astro';
 import { projects } from '../../data/projects';
 import portrait from '../../assets/profil/cleyton.webp';
@@ -22,7 +22,7 @@ const L = lang === 'fr' ? { pass: 'Passeport', type: 'Type', code: 'Code', no: '
       <div class="page id-page">
         <div class="dp-head">
           <p class="dp-title"><b>Passaporte</b><span>{L.pass}</span></p>
-          <p class="dp-brand" aria-hidden="true"><Asterisk /> Cleyton.</p>
+          <p class="dp-brand" aria-hidden="true"><Mark /> Cleyton.</p>
         </div>
         <dl class="dp-codes">
           <div><dt>Tipo / {L.type}</dt><dd>P</dd></div>
@@ -41,7 +41,7 @@ const L = lang === 'fr' ? { pass: 'Passeport', type: 'Type', code: 'Code', no: '
           {more.map(([pt, loc, v]) => (<div><dt>{pt} / {loc}</dt><dd>{v}</dd></div>))}
         </dl>
         <div class="dp-sig">
-          <div class="sig"><span class="sig-k">Assinatura / {L.sig}</span><span class="sig-v"><Asterisk /> Cleyton.</span></div>
+          <div class="sig"><span class="sig-k">Assinatura / {L.sig}</span><span class="sig-v"><Mark /> Cleyton.</span></div>
           <div class="ghost" aria-hidden="true"><Picture src={portrait} formats={['avif']} fallbackFormat="webp" widths={[120]} sizes="60px" alt="" loading="lazy" /></div>
         </div>
         <Stamp place="Paris · France" name="Paris" color="#141DBE" rotate={-14} class="id-stamp" />
