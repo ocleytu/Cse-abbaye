@@ -87,6 +87,34 @@ def filmstrip(out, path):
   save(grain(base, 5), path, 84)
 
 
+def gridstage(path):
+  # Concept Chassis blueprint: the navy stage with a 40 px grid baked in
+  W, H = 1920, 1440
+  a = np.asarray(Image.open(path.replace('stage-ccgrid', 'stage-cc')).resize((W, H)), dtype=float)
+  step = round(40 * W / 1440)
+  a[::step, :] = a[::step, :] * .7 + np.array([44, 58, 112]) * .3 + 6
+  a[:, ::step] = a[:, ::step] * .7 + np.array([44, 58, 112]) * .3 + 6
+  save(a, path, 82)
+
+
+def seams(out, order):
+  # Page i ends in the colour page i+1 starts with: flat seam colour, eased in over the top and bottom bands
+  W, H = 1920, 1440
+  imgs = [np.asarray(Image.open(os.path.join(out, k + '.jpg')).convert('RGB').resize((W, H), Image.LANCZOS), dtype=float) for k in order]
+  edge = [None] + [((imgs[i][-40:].mean(axis=(0, 1)) + imgs[i + 1][:40].mean(axis=(0, 1))) / 2) * .85 for i in range(len(imgs) - 1)] + [None]
+  band = 380
+  t = np.linspace(0, 1, band)
+  ease = (1 - t) ** 2 * (1 + 2 * t)  # 1 at the edge, 0 inside
+  for i, a in enumerate(imgs):
+    a = a.copy()
+    if edge[i] is not None:
+      a[:band] = a[:band] * (1 - ease[:, None, None]) + edge[i] * ease[:, None, None]
+    if edge[i + 1] is not None:
+      e = ease[::-1]
+      a[-band:] = a[-band:] * (1 - e[:, None, None]) + edge[i + 1] * e[:, None, None]
+    save(grain(a, 3), os.path.join(out, 'bg-%02d.jpg' % (i + 1)), 82)
+
+
 def run(out, assets):
   j = lambda k: os.path.join(out, k + '.jpg')
   still(j('mm-pap'), j('sc-id'), .5)
@@ -103,3 +131,6 @@ def run(out, assets):
   backdrop(j('stage-nous'), (5, 5, 8), (60, 24, 90), (10, 40, 90), 700)
   backdrop(j('stage-cc'), (30, 40, 82), (50, 64, 130), (60, 56, 10), 700)
   backdrop(j('stage-mm'), (22, 38, 19), (50, 66, 36), (70, 52, 18), 700)
+  gridstage(j('stage-ccgrid'))
+  seams(out, ['stage-cover', 'stage', 'stage-ink', 'stage-cse', 'stage-cse', 'stage-gi', 'stage-gi', 'stage-nous', 'stage-nous',
+              'stage-cc', 'stage-ccgrid', 'stage-mm', 'stage-mm', 'poster'])

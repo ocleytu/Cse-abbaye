@@ -43,13 +43,22 @@ const panel = ({ tag, title, cls = '', text, chips, url, place, top = '' }) => `
   </div>`;
 const big = (n) => `<p class="big">${n}</p>`;
 let n = 0;
-const foot = (dark = true) => { n++; return `<div class="ft ${dark ? 'ftd' : ''}"><span>${MARK} Cleyton Silva · Portfolio 2026</span><span>${String(n).padStart(2, '0')} / 14</span></div>`; };
+// x where the route crosses the bottom of page 1..13 (and enters the next page at the same x)
+const EDGE = [720, 300, 1110, 600, 210, 1290, 700, 250, 1180, 560, 1010, 380, 900];
+const route = (k) => {
+  const [x0, y0] = k === 1 ? [790, 640] : [EDGE[k - 2], 0];
+  const [x1, y1] = k === 14 ? [1050, 600] : [EDGE[k - 1], 1080];
+  const m = (y1 - y0) * .45;
+  const d = `M${x0} ${y0}C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`;
+  const end = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#F2628B"/><circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#F2628B" stroke-width="2.5"/>`;
+  return `<svg class="route" viewBox="0 0 1440 1080"><path d="${d}" fill="none" stroke="#F2628B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 16"/>${k === 1 ? end(x0, y0) : ''}${k === 14 ? end(x1, y1) : ''}</svg>`;
+};
+const foot = (dark = true) => { n++; return `${route(n)}<div class="ft ${dark ? 'ftd' : ''}"><span>${MARK} Cleyton Silva · Portfolio 2026</span><span>${String(n).padStart(2, '0')} / 14</span></div>`; };
 
 const pages = [];
 
 // 1 — cover: who, what, and the work, at a glance
 pages.push(`<section class="pg cine cover" style="background-image:url(${im('stage-cover')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Act I · Le générique</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="cv-t">
     <p class="cv-kick"><i></i>Designer & video maker · Paris</p><p class="cv-meta">Portfolio 2026 <i>•</i> FR · PT · EN</p>
     <h1>Cleyton<br><span>Silva.</span></h1>
@@ -85,7 +94,6 @@ const svc = [
   ['sc-print', 'Print', 'Imprimé', 'Des supports qu’on a envie de garder.', 'Catalogue, cartes, affiches, journal.', ['La Gazette', 'Catalogue', 'Papeterie']],
 ];
 pages.push(`<section class="pg cine offer2" style="background-image:url(${im('stage')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Act II · L’offre</span><span>Portfolio 2026</span></div>
   <p class="c-kick">What I do · pour vous</p>
   <h2 class="o2-t">Tout ce qu’il faut<br>pour <em>être remarqué.</em></h2>
   <p class="o2-s">Quatre métiers, une seule personne. Votre image reste la même partout, du logo à la vidéo.</p>
@@ -101,14 +109,12 @@ pages.push(`<section class="pg cine offer2" style="background-image:url(${im('st
       <li><b>03</b><h4>On met en ligne</h4><p>Le site publié et vos fichiers sources.</p></li>
     </ol>
   </div>
-  <div class="lb lb-b"></div>
   ${foot()}
 </section>`);
 
 
 // 3 — about and contents
 pages.push(`<section class="pg cine about2" style="background-image:url(${im('stage-ink')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Act III · Behind the camera</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="a2-ph"><img src="${im('me-bw')}"><p class="a2-cap"><b>Cleyton Silva</b>Né à Goiânia · vit près de Paris</p></div>
   <div class="hello"><p>Olá, eu sou</p><b>Cleyton</b></div>
   <div class="a2-t">
@@ -136,7 +142,6 @@ pages.push(`<section class="pg cine about2" style="background-image:url(${im('st
 
 // 4–5 — CSE
 pages.push(`<section class="pg cine pa cse-a" style="background-image:url(${im('stage-cse')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 01 · CSE de l’Abbaye</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('01')}
   <div class="disc"></div>
   ${band(['Site bilingue', 'Demande par WhatsApp', 'La Gazette', 'Budget'], 'bd-cse', 'top:790px;transform:rotate(-6deg)')}
@@ -147,7 +152,6 @@ pages.push(`<section class="pg cine pa cse-a" style="background-image:url(${im('
   ${foot()}
 </section>`);
 pages.push(`<section class="pg cine cse-b" style="background-image:url(${im('stage-cse')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 01 · Le site</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Le site, <em>dans votre main.</em></h3>
   <div class="blk">
     ${browser('cse-site', 'hotelabbayecse.netlify.app', 'cse-br')}
@@ -160,7 +164,6 @@ pages.push(`<section class="pg cine cse-b" style="background-image:url(${im('sta
 
 // 6–7 — Ginga
 pages.push(`<section class="pg cine pa gi-a" style="background-image:url(${im('stage-gi')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 02 · Ginga</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('02')}
   <div class="disc"></div>
   ${band(['3 profils par jour', '1 semaine pour se voir', 'Profils vérifiés'], 'b-gi', 'top:820px;transform:rotate(5deg)')}
@@ -170,7 +173,6 @@ pages.push(`<section class="pg cine pa gi-a" style="background-image:url(${im('s
   ${foot()}
 </section>`);
 pages.push(`<section class="pg cine gi-b" style="background-image:url(${im('stage-gi')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 02 · Le parcours</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt c">De l’accueil <em>au rendez-vous.</em></h3>
   <div class="rail"></div>
   ${phone('g-cartes', 'r1', 225)}${phone('g-rdv', 'r2', 225)}${phone('g-amis', 'r3', 225)}${phone('g-criar', 'r4', 225)}
@@ -184,7 +186,6 @@ pages.push(`<section class="pg cine gi-b" style="background-image:url(${im('stag
 
 // 8–9 — Nous
 pages.push(`<section class="pg cine pa nous-a" style="background-image:url(${im('stage-nous')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 03 · Nous</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('03')}
   <div class="disc"></div>
   ${band(['Missions', 'Budget partagé', 'Agenda', 'Notifications'], 'b-nous', 'top:840px;transform:rotate(-4deg)')}
@@ -194,7 +195,6 @@ pages.push(`<section class="pg cine pa nous-a" style="background-image:url(${im(
   ${foot()}
 </section>`);
 pages.push(`<section class="pg cine nous-b" style="background-image:url(${im('stage-nous')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 03 · Au quotidien</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Pour deux, <em>tous les jours.</em></h3>
   <div class="ring"></div>
   ${phone('n-bud', 'f1', 235)}${phone('n-age', 'f2', 255)}${phone('n-log', 'f3', 235)}
@@ -205,7 +205,6 @@ pages.push(`<section class="pg cine nous-b" style="background-image:url(${im('st
 
 // 10–11 — Concept Chassis
 pages.push(`<section class="pg cine pa cc-a" style="background-image:url(${im('stage-cc')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 04 · Concept Chassis</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('04')}
   <div class="disc"></div>
   ${band(['Site FR · NL', 'Configurateur', 'Catalogue', 'Reel 21 s'], 'b-cc', 'top:850px;transform:rotate(4deg)')}
@@ -214,7 +213,6 @@ pages.push(`<section class="pg cine pa cc-a" style="background-image:url(${im('s
   ${foot()}
 </section>`);
 pages.push(`<section class="pg cine cc-b">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 04 · Le devis</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <h3 class="bt">Choisir, voir, <em>demander un devis.</em></h3>
   <div class="win w1"><img src="${im('cc-7016')}"><p>Anthracite · RAL 7016</p></div>
   <div class="win w2"><img src="${im('cc-9016')}"><p>Blanc · RAL 9016</p></div>
@@ -230,7 +228,6 @@ pages.push(`<section class="pg cine cc-b">
 
 // 12–13 — Maison Mariage
 pages.push(`<section class="pg cine pa mm-a" style="background-image:url(${im('stage-mm')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 05 · Maison Mariage</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   ${big('05')}
   <div class="disc" style="background-image:url(${im('mm-motif')})"></div>
   ${band(['Monogramme', 'Écusson', 'Motif', 'Papeterie', 'Site PT · EN'], 'b-mm', 'top:880px;transform:rotate(-3deg)')}
@@ -241,7 +238,6 @@ pages.push(`<section class="pg cine pa mm-a" style="background-image:url(${im('s
   ${foot()}
 </section>`);
 pages.push(`<section class="pg cine mm-b" style="background-image:url(${im('stage-mm')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Scene 05 · Du papier au site</span><span>Portfolio 2026</span></div><div class="lb lb-b"></div>
   <div class="mm-side" style="background-image:url(${im('mm-ivoire')})"></div>
   <h3 class="bt mm">Du papier <em>au site.</em></h3>
   <div class="pol q1"><img src="${im('mm-caixa')}"><p>Coffret de bienvenue</p></div>
@@ -254,7 +250,6 @@ pages.push(`<section class="pg cine mm-b" style="background-image:url(${im('stag
 
 // 14 — the closing poster
 pages.push(`<section class="pg cine poster" style="background-image:url(${im('poster')})">
-  <div class="lb lb-t"><span>Cleyton Silva présente</span><span>Final act</span><span>Portfolio 2026</span></div>
   <p class="c-kick">Coming soon · votre projet</p>
   <h2 class="ps-t">On lance<br><em>le vôtre ?</em></h2>
   <div class="nx"><span>Scene 06</span><b>Votre projet</b><em>ici, bientôt.</em></div>
@@ -273,7 +268,7 @@ pages.push(`<section class="pg cine poster" style="background-image:url(${im('po
     <p>Identité visuelle <b>Cleyton&nbsp;Silva</b> · Site web <b>Cleyton&nbsp;Silva</b> · Vidéo et réseaux <b>Cleyton&nbsp;Silva</b> · Imprimé <b>Cleyton&nbsp;Silva</b></p>
     <p class="b2">Tourné près de Paris · En français, portugais et anglais · Thanks for watching</p>
   </div>
-  <div class="lb lb-b"><span class="ai2">Certaines images d’ambiance et mises en situation de ce document ont été générées par IA.</span></div>
+  <p class="ai3">Certaines images d’ambiance et mises en situation de ce document ont été générées par IA.</p>
   ${foot()}
 </section>`);
 
@@ -289,6 +284,9 @@ const css = fs.readFileSync(path.join(__dirname, 'boards.css'), 'utf8')
   .replace(/\$MARKER/g, fl('permanent-marker-latin-400-normal.woff2'));
 
 (async () => {
+  pages.forEach((p, i) => {
+    pages[i] = p.replace(/<section class="([^"]*)"( style="[^"]*")?>/, `<section class="$1" style="background-image:url(${im('bg-' + String(i + 1).padStart(2, '0'))})">`);
+  });
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cleyton Silva — Portfolio 2026</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
   const tmp = path.join(IMG, '..', 'portfolio.html');
   fs.writeFileSync(tmp, html);
