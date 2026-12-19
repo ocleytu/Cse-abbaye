@@ -585,6 +585,59 @@ html body.gsfix .view.on .gs .gres{padding-bottom:calc(env(safe-area-inset-botto
 
 
 
+
+/* v17 — stories : identité de la marque */
+html body .stv-card{background:#1C4220}
+html body .sts{position:relative;overflow:hidden}
+html body .sts .sts-in{position:relative;z-index:2}
+html body .sts-pg.stb-g,html body .sts-pg.stb-t{background:radial-gradient(120% 80% at 85% 0%,#2E5E35 0%,#1C4220 55%,#143018 100%)}
+html body .sts-pg.stb-t{background-image:linear-gradient(180deg,rgba(20,48,24,.86),rgba(28,66,32,.94)),var(--st-toile,none);background-size:cover;background-position:center}
+html body .sts-pg.stb-t .sts-in{background:none;padding:0}
+html body .sts-pg.stb-c{background:linear-gradient(180deg,#FCF9F5 0%,#F3EDE2 100%)}
+html body .sts-fr{position:absolute;z-index:1;left:14px;right:14px;top:64px;bottom:88px;border:1px solid rgba(217,194,122,.55);pointer-events:none}
+html body .sts-fr::before,html body .sts-fr::after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-5px;background:#D9C27A;transform:rotate(45deg)}
+html body .sts-fr::before{top:-5px}html body .sts-fr::after{bottom:-5px}
+html body .stb-c .sts-fr,html body .sts-cov .sts-fr{border-color:rgba(154,123,46,.5)}
+html body .stb-c .sts-fr::before,html body .stb-c .sts-fr::after,html body .sts-cov .sts-fr::before,html body .sts-cov .sts-fr::after{background:#9A7B2E}
+html body .sts-qw{position:absolute;z-index:0;right:-70px;bottom:60px;width:260px;height:260px;background:#D9C27A;opacity:.07;-webkit-mask:var(--q) center/contain no-repeat;mask:var(--q) center/contain no-repeat;pointer-events:none}
+html body .stb-c .sts-qw,html body .sts-cov .sts-qw{background:#1C4220;opacity:.05}
+/* couverture */
+html body .sts.sts-cov{background:#FCF9F5;color:#1C4220;text-align:center;align-items:center}
+html body .sts.sts-cov::before{content:"";position:absolute;inset:0;background-image:var(--st-toile,none);background-size:cover;background-position:center;opacity:.07;pointer-events:none}
+html body .sts-cov .sts-in{background:none!important;padding:0!important;display:flex;flex-direction:column;align-items:center;max-width:360px;margin:0 auto}
+html body .sts-cov .sts-g{display:block;width:min(240px,62cqw);height:auto;max-height:28vh;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 22px}
+html body .sts-cov .sts-e{color:#9A7B2E!important;opacity:1}
+html body .sts-cov .sts-e::after{content:"";display:block;width:38px;height:1px;background:#9A7B2E;margin:14px auto 0}
+html body .sts-cov .sts-n{color:#1C4220!important;font-size:clamp(64px,22cqw,108px)}
+html body .sts-cov .sts-n.sts-nm{font-size:clamp(52px,17cqw,84px)}
+html body .sts-cov .sts-n.sts-nl{font-size:clamp(38px,11cqw,60px)}
+html body .sts-cov .sts-tx,html body .sts-cov .sts-q{color:#1C4220;margin-left:auto;margin-right:auto}
+html body .sts-cov .sts-l li{border-color:rgba(28,66,32,.16)!important}
+/* textes */
+html body .sts-e{position:relative}
+html body .sts-pg .sts-e::after{content:"";display:block;width:32px;height:1px;background:currentColor;opacity:.7;margin:12px 0 0}
+html body .sts-pg.stb-g .sts-n,html body .sts-pg.stb-t .sts-n{background:linear-gradient(180deg,#EAD9A0 0%,#D9C27A 55%,#B8984A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .sts-l li{position:relative;padding-left:22px!important}
+html body .sts-l li::before{content:"";position:absolute;left:2px;top:50%;width:7px;height:7px;margin-top:-4px;background:#D9C27A;transform:rotate(45deg)}
+html body .stb-c .sts-l li::before,html body .sts-cov .sts-l li::before{background:#9A7B2E}
+/* en-tête, barres, bouton */
+html body .stv-bars b{background:linear-gradient(90deg,#D9C27A,#F0E2B0)!important}
+html body .on-c .stv-bars b{background:#1C4220!important}
+html body .stv-av{box-shadow:0 0 0 1.5px #D9C27A}
+html body .stv-cta{background:#FCF9F5;color:#1C4220;border:1px solid #D9C27A;letter-spacing:.18em}
+html body .on-c .stv-cta{background:#1C4220;color:#FCF9F5;border-color:#1C4220}
+/* entrée en cascade */
+@media(prefers-reduced-motion:no-preference){
+ html body .sts-in{animation:none!important}
+ html body .sts-in>*,html body .sts-l li{animation:stUp .6s cubic-bezier(.22,1,.36,1) var(--d,0ms) both}
+ html body .sts-cov .sts-g{animation:stInk 1.1s cubic-bezier(.45,.05,.25,1) both}
+ html body .sts-fr{animation:stFr .9s ease both}
+}
+@keyframes stUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes stInk{from{opacity:.2;-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0)}to{opacity:1;-webkit-clip-path:inset(0);clip-path:inset(0)}}
+@keyframes stFr{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+/* anneau doré des stories non vues */
+html body .shortcuts .sc.st-new .sc-i{box-shadow:0 0 0 2.5px #fff,0 0 0 4px #D9C27A}
 /* v15 — calendrier des réunions 2027 */
 html body .view .agc-l{text-align:center;max-width:560px;margin:-6px auto 26px}
 html body .view ol.agc{list-style:none;margin:0 auto;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(2,1fr);gap:0}
@@ -770,7 +823,7 @@ var TRACK=[
  ["en","À l’étude","Pourboires","La Direction s’est engagée à les verser entre le 10 et le 15 de chaque mois."],
  ["ok","Obtenu","Égalité salariale","Aucune anomalie constatée, chez les employés comme chez les agents de maîtrise."],
  ["en","À l’étude","Carte Accor All Heartists","Diffusion par courriel pas encore faite : contactez le service RH."],
- ["ok","Obtenu","Augmentation générale de 2,5 %","Accord NAO 2026 : sur tous les salaires, à compter du 1er janvier 2027."],
+ ["ok","Obtenu","Augmentation générale de 2,5&nbsp;%","Accord NAO 2026 : sur tous les salaires, à compter du 1er janvier 2027."],
  ["ok","Obtenu","Participation carburant","Accord NAO 2026 : 50 € par mois."],
  ["ok","Obtenu","Prime de partage de la valeur","Accord NAO 2026 : 500 € par bénéficiaire, selon le temps de présence en 2026, sur la paie de décembre 2026."],
  ["ok","Obtenu","Paniers de Noël","La Direction verse 4 862,18 € pour les paniers organisés par le CSE. 2e distribution le mercredi 23 décembre, de 14 h à 18 h, au salon de l’Orangerie."],
@@ -819,7 +872,7 @@ var TRACK_EN=[
  ["en","Under review","Tips","Management has committed to pay them between the 10th and 15th of each month."],
  ["ok","Obtained","Pay equality","No anomaly found, for employees and for supervisors."],
  ["en","Under review","Accor All Heartists card","E-mail not sent yet: contact HR."],
- ["ok","Obtained","General 2.5 % pay rise","NAO 2026 agreement: on all salaries, from 1 January 2027."],
+ ["ok","Obtained","General 2.5&nbsp;% pay rise","NAO 2026 agreement: on all salaries, from 1 January 2027."],
  ["ok","Obtained","Fuel allowance","NAO 2026 agreement: €50 a month."],
  ["ok","Obtained","Value-sharing bonus","NAO 2026 agreement: €500 per eligible employee, based on time present in 2026, paid with the December 2026 payslip."],
  ["ok","Obtained","Christmas hampers","Management pays €4,862.18 towards the hampers organised by the CSE. 2nd hand-out on Wednesday 23 December, 2 to 6 pm, in the Orangerie lounge."],
@@ -976,7 +1029,7 @@ function agView(en){var M=en?MS_EN:MS_FR,now=new Date(),td=new Date(now.getFullY
   tips:"Tips payment",tipsP:"Management has committed to pay them between the 10th and 15th of each month. Follow-up will continue over time.",tipsE:"days of the month",tipsD:"10th to 15th",tipsM:"every month",
   ot:"2026 overtime",otP:"To be recovered through HR. If not recovered by then, the matter is handled with Management.",otQ:["Jan","Feb","Mar"],otD:"Q1",otM:"2027",
   tbd:[["!","Asbestos survey","The 43-page survey is sent to the CSE before the next meeting, then added to the BDESE database."]],tbdPill:"Date to be announced",
-  raT:"General 2.5 % pay rise",raP:"NAO 2026 agreement, on all salaries.",raM:"Jan",ppT:"Value-sharing bonus: €500",ppP:"Per eligible employee, based on time present in 2026, with the December 2026 payslip.",ppM:"Dec",naoT:"NAO 2026: agreement reached",naoP:"Between Management and the CGT: pay rise, fuel allowance, value-sharing bonus and Christmas hampers.",
+  raT:"General 2.5&nbsp;% pay rise",raP:"NAO 2026 agreement, on all salaries.",raM:"Jan",ppT:"Value-sharing bonus: €500",ppP:"Per eligible employee, based on time present in 2026, with the December 2026 payslip.",ppM:"Dec",naoT:"NAO 2026: agreement reached",naoP:"Between Management and the CGT: pay rise, fuel allowance, value-sharing bonus and Christmas hampers.",
   calT:"CSE meetings in 2027",calL:"Six meetings over the year, set around the schedules of the elected members and Management.",calN:"Calendar proposed by Management on 10 December 2026. A date may still move: the agenda will be updated.",calK:"Next",mtT:"CSE meeting",mtP:"The elected members and Management meet. You can pass your questions to an elected member before the meeting.",wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],cm:["January","February","March","April","May","June","July","August","September","October","November","December"],tbc:"Day to be confirmed",hol:"Chosen around the bank holidays",
   dbT:"Christmas hampers: 2nd hand-out",dbP:"Wednesday 23 December, 2 pm to 6 pm, in the Orangerie lounge. Come and collect your gift! A 3rd date can be added if needed.",dbM:"Dec",
   xmT:"Children’s Christmas party",xmP:"For the children of staff. Wednesday 16 December, from 3 pm to 6 pm.",xmM:"Dec",
@@ -989,7 +1042,7 @@ function agView(en){var M=en?MS_EN:MS_FR,now=new Date(),td=new Date(now.getFullY
   tips:"Versement des pourboires",tipsP:"La Direction s’est engagée à les verser entre le 10 et le 15 de chaque mois. L’application sera suivie dans la durée.",tipsE:"jours du mois",tipsD:"10 au 15",tipsM:"chaque mois",
   ot:"Heures supplémentaires 2026",otP:"À récupérer via les RH. Si elles ne sont pas récupérées à cette échéance, le dossier est à traiter avec la Direction.",otQ:["Janv.","Févr.","Mars"],otD:"T1",otM:"2027",
   tbd:[["!","Diagnostic amiante","Le diagnostic de 43 pages est transmis au CSE avant la prochaine réunion, puis versé à la BDESE."]],tbdPill:"Date à annoncer",
-  raT:"Augmentation générale de 2,5 %",raP:"Accord NAO 2026, sur tous les salaires.",raM:"Janv.",ppT:"Prime de partage de la valeur : 500 €",ppP:"Par bénéficiaire, selon le temps de présence en 2026, sur la paie de décembre 2026.",ppM:"Déc.",naoT:"NAO 2026 : accord conclu",naoP:"Entre la Direction et la CGT : augmentation, carburant, prime de partage de la valeur et paniers de Noël.",
+  raT:"Augmentation générale de 2,5&nbsp;%",raP:"Accord NAO 2026, sur tous les salaires.",raM:"Janv.",ppT:"Prime de partage de la valeur : 500 €",ppP:"Par bénéficiaire, selon le temps de présence en 2026, sur la paie de décembre 2026.",ppM:"Déc.",naoT:"NAO 2026 : accord conclu",naoP:"Entre la Direction et la CGT : augmentation, carburant, prime de partage de la valeur et paniers de Noël.",
   calT:"Les réunions du CSE en 2027",calL:"Six réunions dans l’année, calées sur les plannings des élus et de la Direction.",calN:"Calendrier proposé par la Direction le 10 décembre 2026. Une date peut encore bouger : l’agenda sera mis à jour.",calK:"Prochaine",mtT:"Réunion du CSE",mtP:"Les élus et la Direction se réunissent. Vos questions peuvent être transmises à un élu avant la réunion.",wd:["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],cm:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],tbc:"Jour à confirmer",hol:"Choisie en tenant compte des jours fériés",
   dbT:"Paniers de Noël : 2e distribution",dbP:"Mercredi 23 décembre, de 14 h à 18 h, au salon de l’Orangerie. Venez récupérer votre cadeau ! Une 3e date pourra être organisée au besoin.",dbM:"Déc.",
   xmT:"Arbre de Noël des enfants",xmP:"Pour les enfants du personnel. Mercredi 16 décembre, de 15 h à 18 h.",xmM:"Déc.",
@@ -1434,7 +1487,7 @@ var STO=(function(){
  var fr=[
  {k:"gazette",lab:"Gazette",r:"gazette",re:"en-gazette",cta:"Lire la Gazette",sl:[
   {b:"t",e:"La Gazette du CSE · n° 2",n:"10 nov.",t:"La réunion du CSE : ce qui est obtenu, demandé et à l’étude."},
-  {b:"g",e:"Obtenu",n:cnt(TRACK,"ok"),l:tit(TRACK,"ok")},
+  {b:"g",e:"Obtenu",n:cnt(TRACK,"ok"),l:more(tit(TRACK,"ok"),5,"Et # autres avancées")},
   {b:"c",e:"Demandé",n:cnt(TRACK,"dm"),l:more(tit(TRACK,"dm"),4,"Et # autres demandes"),note:"Une demande n’est pas une décision."},
   {b:"g",e:"À l’étude",n:cnt(TRACK,"en"),l:["Heures supplémentaires 2026 : récupération au 1er trimestre 2027","Pourboires : entre le 10 et le 15 de chaque mois","Pointeuse : inscrite au budget 2027"]}]},
  {k:"agenda",lab:"Agenda",r:"agenda",re:"en-agenda",cta:"Voir l’agenda",sl:[
@@ -1480,7 +1533,7 @@ var STO=(function(){
  var en=[
  {k:"gazette",lab:"Gazette",cta:"Read the Gazette",sl:[
   {b:"t",e:"The CSE Gazette · no. 2",n:"10 Nov",t:"The CSE meeting: what was obtained, requested and is under review."},
-  {b:"g",e:"Obtained",n:cnt(TRACK_EN,"ok"),l:tit(TRACK_EN,"ok")},
+  {b:"g",e:"Obtained",n:cnt(TRACK_EN,"ok"),l:more(tit(TRACK_EN,"ok"),5,"And # more wins")},
   {b:"c",e:"Requested",n:cnt(TRACK_EN,"dm"),l:more(tit(TRACK_EN,"dm"),4,"And # more requests"),note:"A request is not a decision."},
   {b:"g",e:"Under review",n:cnt(TRACK_EN,"en"),l:["2026 overtime: to be recovered in Q1 2027","Tips: between the 10th and 15th of each month","Time clock: in the 2027 budget"]}]},
  {k:"agenda",lab:"Agenda",cta:"See the agenda",sl:[
@@ -1576,7 +1629,11 @@ function stGo(si,pi){var s=ST.L[si],sl=s.sl[pi];ST.si=si;ST.pi=pi;
  ST.bars.innerHTML=s.sl.map(function(x,j){return'<i class="'+(j<pi?'done':'')+'"><b></b></i>'}).join("");
  ST.bar=ST.bars.children[pi].firstChild;
  ST.stage.innerHTML=stSlide(sl);
- ST.card.className="stv-card on-"+sl.b+((ST.up||ST.hp)?" paused":"");
+ var SG={gazette:"refectoire",agenda:"abbaye",budget:"ferme",avantages:"james",infos:"pavillon",maison:"haras",idees:"betty",membres:"chasses",cse:"trattoria"},cov=pi===0,gk=SG[s.k];
+ var sx=ST.stage.firstChild;if(sx){sx.classList.add(cov?"sts-cov":"sts-pg");sx.insertAdjacentHTML("afterbegin",'<span class="sts-fr" aria-hidden="true"></span><span class="sts-qw" aria-hidden="true"></span>');
+  if(cov&&gk&&typeof MZG!=="undefined"&&MZG[gk]){var inn=sx.querySelector(".sts-in");if(inn)inn.insertAdjacentHTML("afterbegin",'<img class="sts-g" alt="" src="'+MZG[gk]+'">')}
+  var kids=sx.querySelectorAll(".sts-in>*,.sts-l li");for(var q=0;q<kids.length;q++)kids[q].style.setProperty("--d",(q*70)+"ms")}
+ ST.card.className="stv-card on-"+(cov?"c":sl.b)+((ST.up||ST.hp)?" paused":"");
  ST.lab.textContent=s.lab;
  ST.el.setAttribute("aria-label",(ST.en?"Story: ":"Story : ")+s.lab+" ("+(pi+1)+"/"+s.sl.length+")");
  if(s.href){ST.cta.href=s.href;ST.cta.target="_blank";ST.cta.rel="noopener noreferrer";ST.cta.removeAttribute("data-st-r")}else{var r=ST.en?s.re:s.r;ST.cta.href="#"+r;ST.cta.removeAttribute("target");ST.cta.removeAttribute("rel");ST.cta.setAttribute("data-st-r",r)}
