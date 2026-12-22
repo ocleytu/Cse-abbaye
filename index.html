@@ -2645,7 +2645,7 @@ PF.film=function(o){
  function wake(){if(vis&&!raf&&ready){last=0;raf=requestAnimationFrame(frame)}}
  cv.addEventListener("webglcontextlost",function(e){e.preventDefault();cv.classList.remove("on");g=null;ready=false});
  cv.addEventListener("webglcontextrestored",function(){W=H=0;init()});
- function see(on){vis=on&&!document.hidden;if(vis){if(!g){clearTimeout(it);it=setTimeout(function(){if(vis&&!g)init()},performance.now()<2500?0:320)}wake()}}
+ function see(on){vis=on&&!document.hidden;if(vis){if(!g){clearTimeout(it);it=setTimeout(function(){if(vis&&!g)init()},PF._f?320:(PF._f=1,0))}wake()}}
  var on=false,io=new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;see(on)},{rootMargin:"60px"}),eo=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting&&!g){clearTimeout(eo.t);eo.t=setTimeout(function(){if(!g&&cv.offsetParent!==null){eo.disconnect();init()}},700)}},{rootMargin:"1600px"});io.observe(cv);if(o.early)eo.observe(cv);
  document.addEventListener("visibilitychange",function(){see(on)})};
 
