@@ -2452,7 +2452,7 @@ function dash(en){
   [new Date(2027,0,1),R("Augmentation générale de 2,5&nbsp;%","General 2.5&nbsp;% pay rise"),R("Accord NAO 2026, sur tous les salaires.","NAO 2026 agreement, on all salaries."),IMG_CHEF,"50% 40%"]
  ].concat([[0,11],[2,17],[4,20],[6,19],[8,20],[10,17]].map(function(m){return[new Date(2027,m[0],m[1]),MEET,MEETP,IMG_AGD,"40% 50%"]})).filter(function(e){return e[0]>=td});
  var hi=en?(h<12?"Good morning":h<18?"Good afternoon":"Good evening"):(h<18?"Bonjour":"Bonsoir"),today=WD[n.getDay()]+" "+n.getDate()+" "+MO[n.getMonth()];
- var rq=R("demande","en-apply"),rg=R("gazette","en-gazette"),ra=R("agenda","en-agenda"),rb=R("avantages","en-benefits"),rm=R("membres","en-team"),rs=R("recherche","en-search"),rh=R("maison","en-house");
+ var rq=R("demande","en-apply"),rg=R("gazette","en-gazette"),ra=R("agenda","en-agenda"),rb=R("avantages","en-benefits"),rm=R("membres","en-team"),rh=R("maison","en-house");
  var ARW='<svg class="db-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
  var o='<section class="db cx">';
  /* 1. bonjour */
@@ -2466,7 +2466,7 @@ function dash(en){
  if(gi)o+='<section class="cx-gift"><div class="cx-gs'+(gf?'':' cx-date')+'"><div class="cx-gz"><img alt="" decoding="async" data-x="'+gi[1]+'" data-y="'+gi[2]+'" style="object-position:'+gi[1]*100+'% '+gi[2]*100+'%" src="'+gi[0]+'"></div><i class="cx-gd" aria-hidden="true"></i><div class="cx-t">'+gi[3]+'</div></div></section>';
  o+='<div class="cx-w">';
  o+='<section class="cx-p cx-next"><h2>'+(gf?R("Les prochaines dates","The next dates"):R("Et ensuite","And then"))+'</h2><ul class="cx-li">'+L.map(function(e){return'<li><a href="#'+ra+'" data-r="'+ra+'"><b>'+day(e[0])+'</b><span>'+e[1]+(e[2]?'<small>'+e[2]+'</small>':'')+'</span></a></li>'}).join("")+'</ul>'
-  +'<a class="cx-q" href="#'+rs+'" data-r="'+rs+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span>'+R("Posez votre question","Ask your question")+'</span></a></section></div>';
+  +'</section></div>';
  /* 3. le salaire */
  o+='<section class="cx-p cx-nao db-nao" id="'+R("nao","en-nao")+'"><h2>'+R("Votre salaire augmente de 2,5&nbsp;%","Your pay goes up by 2.5%")+'</h2><p class="cx-lead">'+R("C’est l’accord NAO 2026, pour tous, au 1er&nbsp;janvier.","That is the NAO 2026 agreement, for everyone, from 1 January.")+'</p><p class="db-src">'+R("Source&nbsp;: annonce commune de la CGT et de la Direction. La prime de 500 € dépend du temps de présence en 2026.","Source: joint announcement by the CGT and Management. The €500 bonus depends on time present in 2026.")+'</p>'
   +'<ul class="cx-fig"><li><b>'+R("50&nbsp;€","€50")+'</b><span>'+R("par mois pour le carburant","a month towards fuel")+'</span></li><li><b>'+R("500&nbsp;€","€500")+'</b><span>'+R("de prime, sur la paie de décembre","bonus, with the December payslip")+'</span></li></ul></section>';
@@ -3103,7 +3103,7 @@ function g3Hero(v,en){var h=v.querySelector(".db-hi"),im=h&&h.querySelector("img
  /* la suite du voyage : le salon derrière la fenêtre, puis la galerie où les dates viennent vers nous */
  var gf=G3.calm?null:v.querySelector(".cx-gift"),gs=gf&&gf.querySelector(".cx-gs"),ri=gs&&gs.querySelector("img"),nx=gs&&v.querySelector(".cx-next"),mid=null,cor=null,IT=[],sk=null;
  if(gs){tr.classList.add("fly");st.appendChild(gs);gf.style.display="none";gs.style.visibility="hidden";mid=document.createElement("p");mid.className="w3-m";mid.style.opacity=0;mid.textContent=en?"Come in, make yourself at home.":"Entrez, vous êtes chez vous.";st.appendChild(mid);
-  cor=document.createElement("div");cor.className="w3-c";var h2=nx.querySelector("h2"),ul=nx.querySelector("ul");cor.appendChild(h2.cloneNode(true));[].forEach.call(ul.querySelectorAll("a"),function(a){cor.appendChild(a.cloneNode(true))});h2.hidden=ul.hidden=true;st.appendChild(cor);
+  cor=document.createElement("div");cor.className="w3-c";var h2=nx.querySelector("h2"),ul=nx.querySelector("ul");cor.appendChild(h2.cloneNode(true));[].forEach.call(ul.querySelectorAll("a"),function(a){cor.appendChild(a.cloneNode(true))});h2.hidden=ul.hidden=true;nx.parentNode.style.setProperty("display","none","important");st.appendChild(cor);
   IT=[].map.call(cor.children,function(e,i){e.style.visibility="hidden";return{e:e,Z:(i?.62+i*.84:.50)+.90}});
   sk=document.createElement("button");sk.type="button";sk.className="w3-k";sk.textContent=en?"Skip":"Passer";sk.style.opacity=0;st.appendChild(sk);sk.addEventListener("click",function(){window.scrollTo({top:tr.getBoundingClientRect().bottom+window.pageYOffset,behavior:"auto"})})}
  var t=h.querySelector(".db-hi-t"),lp=-1,cp=0,tl=G3.tilt(st,1),op=G3.calm?1:0,D=1,fl=0,fv=0,go=function(){tr.classList.remove("cx-wait")};setTimeout(go,G3.calm?0:3200);
@@ -3117,7 +3117,7 @@ function g3Hero(v,en){var h=v.querySelector(".db-hi"),im=h&&h.querySelector("img
   if(S.K===5){var f=L?1.02:1.10,V=L?[f,f/a]:[f*a,f];if(L&&V[1]>1.17)V=[1.17*a,1.17];return{e:0,V:V,F:[S.pp[0]+hx+M[0]*.03,(L?.67:.665)+(S.pp[1]-.665)*ez(zG*.5)*.6+hy-M[1]*.02],C:[M[0]*.05+hx*7,hy*7+Math.sin(zG*7.5)*.004-M[1]*.03,zG]}}
   var f=L?S.L:S.P,m=1-D,w=ez(m*1.25),V=f[2]+((L?.86:1.02)-f[2])*ez(m*1.5),X=(QX-S.pp[0])/WW*m,Y=(QY-S.pp[1])/WW*m,dip=Math.sin(Math.PI*Math.min(1,m*1.02))*.05;
   return{e:0,V:L?[V,V/a]:[V*a,V],F:[f[0]+(QX-f[0])*w+hx*D+M[0]*.03*m*D,f[1]+(QY-f[1])*w+hy*D-M[1]*.02*m*D],C:[X+S.c[0]*D+(M[0]*.022+hx*4)*D-dip*.6,Y+S.c[1]*D+(hy*4-M[1]*.016)*D+dip,m/WW]}}
- var back=function(){im.classList.remove("w3-im");t.style.cssText="";tr.parentNode.insertBefore(h,tr);if(gs){gs.style.cssText="";gf.appendChild(gs);gf.style.display="";nx.querySelector("h2").hidden=nx.querySelector("ul").hidden=false;orGift(gf)}tr.remove()};
+ var back=function(){im.classList.remove("w3-im");t.style.cssText="";tr.parentNode.insertBefore(h,tr);if(gs){gs.style.cssText="";gf.appendChild(gs);gf.style.display="";nx.querySelector("h2").hidden=nx.querySelector("ul").hidden=false;nx.parentNode.style.display="";orGift(gf)}tr.remove()};
  PF.film({canvas:cv,def:gs?[S,ST,SG]:[S],X:[[0,0,0,.5,.5],[5,2.4,.8,.5,.5]],shots:gs?["s3","s8","s6"]:["s3"],ls:1,hr:N.hr,cam:gs?cam:null,gate:gs?function(){return[D,DR,DE]}:null,xt:gs?{tR:ri.getAttribute("src"),tS:FILM.stone}:null,rp:OP,sno:N.snow&&z>.5,fail:back,step:function(T,dt,W,H,on){var p=G3.calm?0:G3.prog(tr);cp+=(p-cp)*(1-Math.exp(-dt*7));if(Math.abs(p-cp)<.0002)cp=p;
   /* ouverture : une seule fois, à la première image */
   if(op<1&&on){op=Math.min(1,op+dt/1.9);if(p>.02)op=1;if(op>.42)go()}
