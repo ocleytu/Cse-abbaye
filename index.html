@@ -3585,7 +3585,7 @@ function g3Walk(v,en,h){var ol=h?document.querySelector((en?"#v-en-house":"#v-ma
  var cur=-2,cp=0,tl=G3.tilt(st,1),ez=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  /* où en est le défilement, compté en dates */
  function at(){return h?Math.max(-IN,Math.min(X,-tr.getBoundingClientRect().top/(SV*Math.max(1,st.offsetHeight))-IN)):G3.prog(tr)*X}
- var cp2=document.createElement("p");cp2.className="c3-c";cp2.textContent=en?"Photos of the estate today, relit":"Photos actuelles du domaine, mises en lumière";st.appendChild(cp2);
+ var cp2=document.createElement("p");
  if(!h){var sk=document.createElement("button");sk.type="button";sk.className="c3-k";sk.textContent=en?"Skip":"Passer";st.appendChild(sk);sk.addEventListener("click",function(){var n=tr.nextElementSibling;if(n)window.scrollTo({top:n.getBoundingClientRect().top+window.pageYOffset-80,behavior:"auto"})})}
  /* tant que le plan n'est pas prêt, sa photo est déjà là : jamais d'écran vide */
  var po=PF.still();st.appendChild(po.e);
