@@ -28,7 +28,7 @@ with sync_playwright() as p:
         pg.evaluate("r=>{location.hash=r}",r); pg.wait_for_timeout(600)
         on=pg.evaluate("(document.querySelector('.view.on')||{}).id")
         h=pg.evaluate("(document.querySelector('.view.on')||{}).innerText||''")
-        if on!="v-"+{"membres":"cse","budget":"cse","en-team":"en-about","en-budget":"en-about"}.get(r,r) or len(h.strip())<40: bad.append(r)
+        if on!="v-"+{"idees":"demande","en-ideas":"en-apply","membres":"cse","budget":"cse","en-team":"en-about","en-budget":"en-about"}.get(r,r) or len(h.strip())<40: bad.append(r)
         if SH and not r.startswith("m-") and not r.startswith("en-m-"):
             pg.wait_for_timeout(250)
             pg.screenshot(path=os.path.join(SH,r+".png"),full_page=True,animations="disabled")
@@ -58,15 +58,11 @@ with sync_playwright() as p:
     check("bouton partager",pg.evaluate("!!document.querySelector('#v-cse [data-share]')"))
     # formulaire de demande (parcours complet)
     pg.evaluate("location.hash='demande'"); pg.wait_for_timeout(800)
-    def info(): return pg.evaluate("[document.querySelector('.wz-meta span').textContent,document.querySelector('.wz-step.on .wz-q').textContent]")
     try:
-        pg.fill('#nom','Test');pg.keyboard.press('Enter');pg.wait_for_timeout(300)
-        pg.fill('#prenom','A');pg.keyboard.press('Enter');pg.wait_for_timeout(300)
-        pg.fill('#tel','0600000000');pg.keyboard.press('Enter');pg.wait_for_timeout(300)
-        for i in range(2): pg.click('.wz-step.on .wz-sk');pg.wait_for_timeout(250)
-        pg.click('.wz-step.on input[name="nature"]',force=True);pg.click('.wz-step.on .wz-nx');pg.wait_for_timeout(300)
-        pg.click('.wz-step.on input[name="benef"]',force=True);pg.click('.wz-step.on .wz-nx');pg.wait_for_timeout(300)
-        check("formulaire avance jusqu'à l'activité","activité" in info()[1],info())
+        for k,t in(('pre','Test'),('nom','A'),('mt','45,50'),('desc','piscine'),('tel','0600000000')): pg.fill('#le-f-'+k,t)
+        pg.select_option('#le-f-nat','0');pg.select_option('#le-f-ben','0');pg.click('#v-demande .lt-k input');pg.click('#v-demande .lt-go');pg.wait_for_selector('#v-demande .ls-g',timeout=9000)
+        u=pg.evaluate("decodeURIComponent(document.querySelector('#v-demande .ls-g').href)");pg.click('#v-demande .ls-l')
+        check("lettre scellée et message complet",u.startswith("https://wa.me/") and "45,50" in u and "piscine" in u,u[:80])
     except Exception as e:
         check("formulaire",False,e)
     check("aucune erreur JavaScript",not errs,errs[:3])
