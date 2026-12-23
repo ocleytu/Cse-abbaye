@@ -2390,6 +2390,22 @@ html body .view:not(#a):not(#b):not(#c):not(#d)#v-maison .mz-g,html body .view:n
 html body .view:not(#a):not(#b):not(#c):not(#d)#v-maison .mz-g>.mz,html body .view:not(#a):not(#b):not(#c):not(#d)#v-en-house .mz-g>.mz{flex:0 0 min(60vw,240px)!important;scroll-snap-align:center!important;margin:0!important}
 html body .view:not(#a):not(#b):not(#c):not(#d)#v-maison .mz-sal img,html body .view:not(#a):not(#b):not(#c):not(#d)#v-en-house .mz-sal img{height:min(70vw,380px)!important;object-fit:cover!important}
 
+html body #v-cse .view,html body #v-en-about .view{display:block!important;animation:none!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n{position:sticky!important;top:0!important;z-index:30!important;background:#FAF8F2!important;border-bottom:1px solid var(--v2-line)!important;transition:top .28s!important}
+html.cx-hid body .view .one-n{top:0!important}
+html:not(.cx-hid):not(.cx-top) body .view .one-n{top:63px!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n>div{display:flex!important;justify-content:space-between!important;gap:10px!important;max-width:1040px!important;margin:0 auto!important;padding:0 var(--cx-g)!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n a{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:1!important;min-height:58px!important;font:500 clamp(19px,5.4vw,23px)/1.1 var(--display)!important;color:var(--v2-mut)!important;text-decoration:none!important;border:0!important;white-space:nowrap!important;-webkit-tap-highlight-color:transparent!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n a[aria-current]{color:var(--v2-g)!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n a::after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;height:3px!important;background:#B08A3C!important;transform:scaleX(0)!important;transition:transform .3s!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-n a[aria-current]::after{transform:none!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-h{max-width:1040px!important;margin:0 auto!important;padding:clamp(70px,18vw,110px) var(--cx-g) 0!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-h h2{margin:0!important;font:300 clamp(50px,14vw,92px)/.96 var(--display)!important;letter-spacing:-.02em!important;color:var(--v2-g)!important;text-transform:none!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-h p{margin:14px 0 0!important;font:400 21px/1.36 var(--display)!important;color:var(--v2-mut)!important;max-width:26em!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .one-h p{text-align:left!important;margin-left:0!important;margin-right:0!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .tb-o{text-align:left!important}
+html body .view:not(#a):not(#b):not(#c):not(#d) .phero .a-bar{position:relative!important;z-index:5!important}
+
 </style>
 
 <a class="skip" href="#app">Aller au contenu</a>
@@ -2974,9 +2990,9 @@ function cxOrd(en){var R=function(f,e){return en?e:f},rg=R("gazette","en-gazette
  return'<section class="cx-key" id="'+R("avance","en-new")+'"><div class="cx-p"><h2>'+R("Tout est à sa place","Everything is in its place")+'</h2><p class="cx-lead">'+R(k.ok+" avancées obtenues, chacune à son crochet.",k.ok+" wins, each one on its hook.")+'</p><ul>'+K.map(function(x){return'<li><span class="cx-kt" aria-hidden="true"><i></i><img class="s" alt="" src="'+CXK[1]+'"><img class="t" alt="" src="'+CXK[0]+'"></span><b>'+R(x[0],x[1])+'</b><small>'+R(x[2],x[3])+'</small></li>'}).join("")+'</ul><p class="cx-kn">'+R("Encore "+k.en+" sujets à l’étude et "+k.dm+" demandés.",k.en+" more topics under review, "+k.dm+" requested.")+'</p>'+cxA(rg,R("Lire la Gazette n° 2","Read Gazette no. 2"),"cx-l cx-lw")+'</div></section>'}
 
 /* ===== les pages qui vont ensemble : un onglet en haut suffit pour passer de l'une à l'autre ===== */
-var GRP=[["demande",["demande","Avec mon nom"],["idees","Sans mon nom"]],["infos",["infos","L’essentiel"],["faq","Questions"]],["gazette",["gazette","Le journal"],["docs","Documents"]],["cse",["cse","Le CSE"],["membres","Les élus"],["budget","Budget"]],
- ["en-apply",["en-apply","With my name"],["en-ideas","Anonymously"]],["en-info",["en-info","Essentials"],["en-faq","Questions"]],["en-gazette",["en-gazette","The journal"],["en-docs","Documents"]],["en-about",["en-about","The CSE"],["en-team","Members"],["en-budget","Budget"]]];
-var GEX={gazette1:"gazette",outils:"cse",maison:"cse","en-gazette1":"en-gazette","en-tools":"en-about","en-house":"en-about"};
+var GRP=[["demande",["demande","Avec mon nom"],["idees","Sans mon nom"]],["infos",["infos","L’essentiel"],["faq","Questions"]],["gazette",["gazette","Le journal"],["docs","Documents"]],
+ ["en-apply",["en-apply","With my name"],["en-ideas","Anonymously"]],["en-info",["en-info","Essentials"],["en-faq","Questions"]],["en-gazette",["en-gazette","The journal"],["en-docs","Documents"]]];
+var GEX={membres:"cse",budget:"cse","en-team":"en-about","en-budget":"en-about",gazette1:"gazette",outils:"cse",maison:"cse","en-gazette1":"en-gazette","en-tools":"en-about","en-house":"en-about"};
 function grpOf(r){if(/^(en-)?m-/.test(r))return/^en/.test(r)?"en-about":"cse";if(GEX[r])return GEX[r];var o=r;GRP.forEach(function(g){g.slice(1).forEach(function(x){if(x[0]===r)o=g[0]})});return o}
 function navMark(r){var k=grpOf(r||"accueil");$$(".menu [data-nav]").forEach(function(a){var on=a.dataset.r===k;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current",a.dataset.r===r?"page":"true");else a.removeAttribute("aria-current")})}
 function v2Tabs(){var D=document;
@@ -2991,7 +3007,23 @@ GRP.forEach(function(g){g.slice(1).forEach(function(t){var v=D.getElementById("v
   var h=v.querySelector('[id^="acc"] .bn-head p');if(h)h.innerHTML=en?"For every employee of the group, once the trial period is over. Show it in the <b>ALL Heartists program</b> app or on <b>allheartists.com</b>.":"Pour tous les salariés du groupe, une fois la période d’essai passée. À présenter dans l’application <b>ALL Heartists program</b> ou sur <b>allheartists.com</b>.";
   h=v.querySelector('[id^="aby"] .bn-head p');if(h)h.textContent=en?"Offered by the employer. Conditions to be confirmed with HR.":"Offerts par l’employeur. Conditions à confirmer auprès des RH.";
   [].forEach.call(v.querySelectorAll('.bn-body .bn-idea,.bn-pa,.bn-pb'),function(x){x.remove()})});
- var s0=show0;show0=function(r){s0(r);navMark(CURR||r)};navMark(typeof CURR==="string"?CURR:"accueil")}
+ v2One();var s0=show0;show0=function(r){s0(r);navMark(CURR||r);oneJump(r)};navMark(typeof CURR==="string"?CURR:"accueil")}
+
+/* ===== le CSE, les élus et le budget : une seule page, trois parties ===== */
+var ONE={cse:["cse","membres","budget"],"en-about":["en-about","en-team","en-budget"]},OAL={membres:"cse",budget:"cse","en-team":"en-about","en-budget":"en-about"},OTG=null;
+function oneTo(k,soft){var e=document.getElementById("v-"+k);if(!e)return;if(OAL[k]===undefined)e=e.querySelector(".body");var b=document.querySelector(".view.on .one-n"),y=e.getBoundingClientRect().top+scrollY-(b?b.offsetHeight:0)-(soft?6:6);window.scrollTo({top:Math.max(0,y),behavior:soft&&!G3.calm?"smooth":"instant"})}
+function oneJump(r){var t=OTG;if(!t||OAL[t]!==r)return;OTG=null;oneTo(t);requestAnimationFrame(function(){oneTo(t)});setTimeout(function(){oneTo(t)},120)}
+function v2One(){var D=document;Object.keys(ONE).forEach(function(m){try{var en=m!=="cse",v=D.getElementById("v-"+m),K=ONE[m],L=en?["The CSE","Members","Budget"]:["Le CSE","Les élus","Budget"],re=null,to=v.querySelector(".tb-o"),hd=v.querySelector("header");
+  v.classList.add("one");[].forEach.call(v.querySelectorAll("aside.re"),function(x){x.remove()});hd.querySelector("h1").textContent=en?"The CSE":"Le CSE";
+  hd.querySelector(".wrap>p").textContent=en?"Who we are, who represents you, and where the money goes.":"Qui nous sommes, qui vous représente, et où va l’argent.";
+  K.slice(1).forEach(function(k){var w=D.getElementById("v-"+k),h=w.querySelector("header"),c=D.createElement("div"),r=w.querySelector("aside.re"),t=w.querySelector(".tb-o"),p=h.querySelector(".wrap>p"),h1=h.querySelector("h1");c.className="one-h";c.innerHTML="<h2>"+h1.innerHTML+"</h2>"+(p?"<p>"+p.innerHTML+"</p>":"");h.replaceWith(c);if(t)t.remove();if(r){if(!re)re=r;r.remove()}w.removeAttribute("aria-label");v.appendChild(w)});
+  if(to)v.appendChild(to);if(re){[].forEach.call(re.querySelectorAll('a'),function(a){if(K.indexOf(a.dataset.r)>=0)(a.closest('li')||a).remove()});v.appendChild(re)}
+  var n=D.createElement("nav");n.className="one-n";n.setAttribute("aria-label",en?"On this page":"Sur cette page");n.innerHTML="<div>"+K.map(function(k,i){return'<a href="#'+k+'" data-one="'+k+'"'+(i?"":' aria-current="true"')+">"+L[i]+"</a>"}).join("")+"</div>";hd.after(n);
+  n.addEventListener("click",function(e){var a=e.target.closest("[data-one]");if(!a)return;e.preventDefault();e.stopPropagation();try{history.replaceState(null,"","#"+a.dataset.one)}catch(x){}oneTo(a.dataset.one,true)});
+  var A=n.querySelectorAll("a"),rf=0;function mark(){rf=0;if(CURR!==m)return;var y=innerHeight*.42,c=0;K.forEach(function(k,i){if(i&&D.getElementById("v-"+k).getBoundingClientRect().top<y)c=i});[].forEach.call(A,function(a,i){if(i===c)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+  addEventListener("scroll",function(){if(!rf)rf=requestAnimationFrame(mark)},{passive:true})}catch(e){console.error(e)}});
+ var o=show;show=window.show=function(r){var m=OAL[r];if(!m)return o(r);if(CURR===m){oneTo(r,true);return}OTG=r;o(m)};
+ if(typeof CURR==="string"&&OAL[CURR])setTimeout(function(){var k=CURR;show(k)},0)}
 /* ===== V2 — mise en scène : plans plein cadre, en-tête effacé, pages allégées ===== */
 function v2Cine(){
  var EN2={"en-benefits":"avantages","en-gazette":"gazette","en-gazette1":"gazette1","en-agenda":"agenda","en-info":"infos","en-budget":"budget","en-docs":"docs","en-faq":"faq","en-about":"cse","en-team":"membres","en-ideas":"idees","en-apply":"demande","en-tools":"outils","en-house":"maison"};var D=document,H=D.documentElement,calm=G3.calm;
