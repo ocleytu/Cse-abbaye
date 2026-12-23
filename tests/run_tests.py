@@ -6,12 +6,12 @@ stories, recherche, partage. Avec --shots, enregistre une capture de chaque page
 import os, sys, json
 from playwright.sync_api import sync_playwright
 args=[a for i,a in enumerate(sys.argv[1:]) if not a.startswith("--") and not (i>0 and sys.argv[i] in ("--shots","--w"))]
-F=os.path.abspath(args[0] if args else "index.html")
+F=args[0] if args and args[0].startswith("http") else os.path.abspath(args[0] if args else "index.html")
 SH=None
 W=390
 if "--w" in sys.argv: W=int(sys.argv[sys.argv.index("--w")+1])
 if "--shots" in sys.argv: SH=sys.argv[sys.argv.index("--shots")+1]; os.makedirs(SH,exist_ok=True)
-U="file://"+F
+U=F if F.startswith("http") else "file://"+F
 ok=[];ko=[]
 def check(name,cond,detail=""):
     (ok if cond else ko).append(name+("" if cond else "  → "+str(detail)))
