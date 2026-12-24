@@ -59,11 +59,11 @@ with sync_playwright() as p:
     # formulaire de demande (parcours complet)
     pg.evaluate("location.hash='demande'"); pg.wait_for_timeout(800)
     try:
-        pg.wait_for_selector('#v-demande.le-r',timeout=20000);check('rien ne s’ouvre sans toucher une enveloppe',pg.evaluate("getComputedStyle(document.querySelector('#v-demande .le')).display")=='none');pg.click('#v-demande .le-e.a');pg.wait_for_selector('#v-demande.le-o',timeout=20000)
+        pg.wait_for_selector('#v-demande .ec-m',timeout=20000);pg.click('#v-demande .ec-m button[type=submit]');check('champs vides signalés',pg.evaluate("document.querySelectorAll('#v-demande .ec-e:not([hidden])').length")==8)
         for k,t in(('pre','Test'),('nom','A'),('mt','45,50'),('desc','piscine'),('tel','0600000000')): pg.fill('#le-f-'+k,t)
-        pg.select_option('#le-f-nat','0');pg.select_option('#le-f-ben','0');pg.click('#v-demande .lt-k input');pg.click('#v-demande .lt-go');pg.wait_for_selector('#v-demande .le-p.on .ls-g',timeout=20000)
-        u=pg.evaluate("decodeURIComponent(document.querySelector('#v-demande .ls-g').href)");pg.click('#v-demande .ls-l')
-        check("lettre scellée et message complet",u.startswith("https://wa.me/") and "45,50" in u and "piscine" in u,u[:80])
+        pg.select_option('#le-f-nat','0');pg.select_option('#le-f-ben','0');pg.check('#le-f-ok');pg.click('#v-demande .ec-m button[type=submit]');pg.wait_for_selector('#v-demande .ec-p .lc-c',timeout=20000)
+        u=pg.evaluate("decodeURIComponent(document.querySelector('#v-demande .ec-p .lc-c').href)")
+        check("demande prête et message complet",u.startswith("https://wa.me/") and "45,50" in u and "piscine" in u,u[:80])
     except Exception as e:
         check("formulaire",False,e)
     check("aucune erreur JavaScript",not errs,errs[:3])
