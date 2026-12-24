@@ -1552,6 +1552,16 @@ html body .view .c3 button.c3-vl svg circle{fill:rgba(20,20,12,.35);stroke:#F2DF
 html body .view .c3 button.c3-vl b{font-weight:500}html body .view .c3 button.c3-vl span{font-size:19px;opacity:.82}
 html body .view .c3 button.c3-vl:focus-visible{outline:2px solid #F2DFA8;outline-offset:-8px}
 
+/* avantages : la suite attend le cinquième */
+html body .view.on.cl-lk .cl~*{display:none!important}
+html body #app:has(>.view.on.cl-lk)~footer.ft{display:none!important}
+html body .view .cl-g{position:absolute;left:24px;right:24px;top:80px;z-index:3;display:flex;gap:6px;opacity:0;transition:opacity .6s;pointer-events:none}
+html body .view .cl.sm .cl-g{opacity:1}
+html body .view .cl-g i{position:relative;flex:1;height:2px;background:rgba(242,223,168,.22);overflow:hidden}
+html body .view .cl-g i::after{content:"";position:absolute;inset:0;background:#F2DFA8;transform:scaleX(0);transform-origin:0 50%}
+html body .view .cl-g i.f::after{transform:none}
+html body .view .cl-g i.n::after{transform:none;transition:transform 3.8s linear}
+
 :root{--v2-bg:#FAF8F2;--v2-ink:#18241B;--v2-mut:#56615A;--v2-goldd:#86671F;--v2-line:rgba(24,48,30,.14);--cx-n:#0E1611;--cx-g:clamp(22px,5.8vw,40px)}
 html body{background:#FAF8F2!important}
 html body .view:is(#v-recherche,#v-en-search):not(#x):not(#y){background:#FAF8F2!important}
@@ -4402,13 +4412,17 @@ function g3Cloche(v,en){if(!v||G3.calm||!("IntersectionObserver" in window)||!El
  /* une assiette par avantage : elle arrive de l'office, l'objet se pose dessus */
  var G=["key","verres","carte","cadeau","galets"].map(function(k,i){var g=mk("sv sv"+(i+1),fx);mk("sv-s",g);im("plate","sv-p",g);var o=mk("sv-o",g);if(k==="key")im("keys","sv-z",o);else mk("sv-u",o);im(k,"sv-i",o);return g});
  var bl=D.createElement("button");bl.type="button";bl.className="sb";bl.setAttribute("aria-label",en?"Ring the bell: next benefit":"Sonner : avantage suivant");fx.appendChild(bl);mk("sb-s",bl);var bi=mk("sb-b",bl),kn=im("knob","sb-k",bi);im("bell","sb-c",bi);
+ /* la suite de la page n'apparaît qu'une fois le dernier avantage présenté ; cinq traits montrent où on en est */
+ var ok=false,ut=0,pg=mk("cl-g",se.querySelector(".cl-s"));pg.setAttribute("aria-hidden","true");pg.innerHTML="<i></i><i></i><i></i><i></i><i></i>";try{ok=!!sessionStorage.getItem("cl5")}catch(e){}
+ if(!ok)v.classList.add("cl-lk");
+ function open5(){ok=true;[].forEach.call(D.querySelectorAll(".cl-lk"),function(e){e.classList.remove("cl-lk")});try{sessionStorage.setItem("cl5","1")}catch(e){}}
  var A0=14,ST=96,cur=-1,lt=0,wt=0,DW=3800;
  function pos(){return-se.getBoundingClientRect().top/innerHeight*100}
  function zone(){var x=pos();return x<A0?0:Math.min(5,1+Math.floor((x-A0)/ST))}
  function ring(){if(!kn.animate)return;kn.animate([{transform:"none"},{transform:"translateY(19%)",offset:.18},{transform:"none",offset:.5},{transform:"none"}],{duration:420,easing:"ease-out"});bi.animate([{transform:"none"},{transform:"rotate(-.9deg) scaleY(.992)"},{transform:"rotate(.8deg)"},{transform:"rotate(-.5deg)"},{transform:"rotate(.3deg)"},{transform:"none"}],{duration:560,easing:"ease-out"})}
- function put(z){var f=cur;cur=z;lt=performance.now();I.forEach(function(e,i){e.classList.toggle("in",i===z);e.classList.toggle("pa",i<z)});G.forEach(function(g,i){g.classList.toggle("on",i+1===z);g.classList.toggle("pa",i+1<z)});se.classList.toggle("sm",z>0);if(f>=0&&z>f)ring()}
+ function put(z){var f=cur;cur=z;lt=performance.now();I.forEach(function(e,i){e.classList.toggle("in",i===z);e.classList.toggle("pa",i<z)});G.forEach(function(g,i){g.classList.toggle("on",i+1===z);g.classList.toggle("pa",i+1<z)});se.classList.toggle("sm",z>0);[].forEach.call(pg.children,function(e,i){e.className=i+1<z?"f":i+1===z?"n":""});clearTimeout(ut);if(z===5&&v.classList.contains("cl-lk"))ut=setTimeout(open5,DW);if(f>=0&&z>f)ring()}
  /* même si on descend vite, chaque avantage passe à son tour et garde son temps */
- function sync(){clearTimeout(wt);var z=zone(),q=pos();if(z===cur)return;if(cur<0||q<-60||q>A0+5*ST+130)return put(z);var w=(cur===0?500:DW)-(performance.now()-lt);if(w>0){wt=setTimeout(sync,w+10);return}put(cur+(z>cur?1:-1));if(cur!==z)wt=setTimeout(sync,DW+10)}
+ function sync(){clearTimeout(wt);var z=zone(),q=pos();if(z===cur)return;if(cur<0||q<-60||!v.classList.contains("cl-lk")&&q>A0+5*ST+130)return put(z);var w=(cur===0?500:DW)-(performance.now()-lt);if(w>0){wt=setTimeout(sync,w+10);return}put(cur+(z>cur?1:-1));if(cur!==z)wt=setTimeout(sync,DW+10)}
  sync();addEventListener("scroll",function(){if(v.classList.contains("on"))sync()},{passive:true});addEventListener("resize",sync);
  new IntersectionObserver(function(e,b){if(e[e.length-1].isIntersecting){b.disconnect();[].forEach.call(fx.querySelectorAll("img"),function(x){x.src=x.dataset.s})}},{rootMargin:"200% 0px"}).observe(se);
  /* toucher la sonnette : avantage suivant */
