@@ -4279,8 +4279,15 @@ function g3Cloche(v,en){if(!v||G3.calm||!("IntersectionObserver" in window)||!El
  function sync(){var z=zone();if(z===cur)return;var f=cur;cur=z;I.forEach(function(e,i){e.classList.toggle("in",i===z);e.classList.toggle("pa",i<z)});G.forEach(function(g,i){g.classList.toggle("on",i+1===z);g.classList.toggle("pa",i+1<z)});se.classList.toggle("sm",z>0);if(f>=0&&z>f)ring()}
  sync();addEventListener("scroll",function(){if(v.classList.contains("on"))sync()},{passive:true});addEventListener("resize",sync);
  new IntersectionObserver(function(e,b){if(e[e.length-1].isIntersecting){b.disconnect();[].forEach.call(fx.querySelectorAll("img"),function(x){x.src=x.dataset.s})}},{rootMargin:"200% 0px"}).observe(se);
+ /* le son d'une vraie sonnette de comptoir : le coup du marteau, puis le métal qui chante ; seulement quand on la touche */
+ var AC=null,DB=null,sl=0;
+ function ding(){var X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{if(!AC||AC.state==="closed"){AC=new X();DB=null}if(!DB){var r=AC.sampleRate,n=Math.round(r*2.2),d,i,t,x,m=0;DB=AC.createBuffer(1,n,r);d=DB.getChannelData(0);
+   [[2093,1,1.9],[2098.5,.55,2.1],[4270,.42,3.4],[5630,.34,4.2],[5642,.20,4.4],[8390,.20,7],[11150,.09,11]].forEach(function(q,k){if(q[0]>r*.45)return;var w=6.28318*q[0]/r;for(i=0;i<n;i++)d[i]+=q[1]*Math.sin(w*i+k*1.7)*Math.exp(-q[2]*i/r)});
+   for(i=0;i<r*.012;i++)d[i]+=(Math.random()*2-1)*.9*Math.exp(-i/(r*.0022));
+   for(i=0;i<n;i++){t=i/r;d[i]*=Math.min(1,t/.0012)*Math.min(1,(2.2-t)/.35);x=Math.abs(d[i]);if(x>m)m=x}for(i=0;i<n;i++)d[i]*=.9/m}
+  var go=function(){var b=AC.createBufferSource(),g=AC.createGain();b.buffer=DB;g.gain.value=.38;b.connect(g);g.connect(AC.destination);b.start()};if(AC.state==="running")go();else AC.resume().then(go,function(){});clearTimeout(sl);sl=setTimeout(function(){if(AC&&AC.state==="running")AC.suspend()},2800);se.dataset.dg=+(se.dataset.dg||0)+1}catch(e){}}
  /* toucher la sonnette : avantage suivant */
- fx.addEventListener("click",function(){var k=zone(),y=k<5?A0+k*ST+ST*.4:A0+5*ST+60;ring();scrollTo({top:scrollY+(y-pos())*innerHeight/100,behavior:"smooth"})});
+ fx.addEventListener("click",function(){var k=zone(),y=k<5?A0+k*ST+ST*.4:A0+5*ST+60;ring();ding();scrollTo({top:scrollY+(y-pos())*innerHeight/100,behavior:"smooth"})});
  se.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(b){var c=aby.querySelectorAll(".a-card")[+b.dataset.c];if(c)c.click()}});
  I[I.length-1].appendChild(nt)}
 
