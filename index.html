@@ -3477,8 +3477,7 @@ var SCO=(function(){var A=null,on=false,mg=null,L={},cur=-1,wd=0,subs=[],T=10,TL
   /* le film dit où il en est, à chaque image ; s'il se tait, le son s'éteint */
   mix:function(a,b,m){if(!make())return;if(!wd)sess("playback");clearTimeout(wd);wd=setTimeout(function(){wd=0;hush()},450);if(A.state!=="running"&&ok&&!D.hidden){clearTimeout(hush.t);A.resume().catch(function(){});if(EL)EL.play().catch(function(){})}var W={};m=b<0?0:Math.max(0,Math.min(1,m));W[a]=Math.cos(m*1.5708);if(b>=0)W[b]=Math.max(W[b]||0,Math.sin(m*1.5708));var c=m>.5?b:a;if(c!==cur){var f=cur;cur=c;if(f<0||c>f)hit(c);get(c);get(c+1);get(c-1)}
    for(var i=0;i<S.length;i++){var w=W[i]||0,o=L[i];if(!o){if(w>.02)get(i);o=L[i];if(!o)continue}if(Math.abs(w-o.w)>.004||w===0&&o.w){o.w=w;if(w>.01){run(o);if(o.g)o.g.gain.setTargetAtTime(w,A.currentTime,.12)}else halt(o)}if(Math.abs(i-c)>2&&!o.s)delete L[i]}},
-  /* le son est d'office ; un petit mot dans le film, seulement tant que le téléphone le retient */
-  hint:function(st,en){if(ok)return;var p=D.createElement("p");p.className="c3-hs";p.textContent=en?"Touch the screen for the sound":"Touchez l’écran pour le son";st.appendChild(p);subs.push(function(){p.classList.add("off");setTimeout(function(){p.remove()},700)})}},ok=false,D=document;
+  /* le son est d'office ; un petit mot dans le film, seulement tant que le téléphone le retient */},ok=false,D=document;
  /* le moteur existe dès l'approche du film : les musiques sont calculées d'avance et partent à l'instant où le téléphone l'autorise */
  var EL=null;function make(){if(A&&A.state!=="closed")return A;try{A=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}L={};HB={};mg=A.createGain();mg.gain.value=0;var cp=A.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=3;mg.connect(cp);cp.connect(A.destination);A.onstatechange=st;return A}
  function st(){if(!A||A.state!=="running")return;mg.gain.cancelScheduledValues(0);mg.gain.setValueAtTime(0,A.currentTime);mg.gain.linearRampToValueAtTime(1.6,A.currentTime+.9);if(!ok){ok=on=true;subs.forEach(function(f){f()})}if(!wd)hush()}
@@ -5127,7 +5126,6 @@ function g3Walk(v,en,h){var ol=h?document.querySelector((en?"#v-en-house":"#v-ma
  var tr=document.createElement("div");tr.className="c3"+(h?" c3-h":"");tr.style.setProperty("--n",N);(h||ol).parentNode.insertBefore(tr,h||ol);var st=document.createElement("div");st.className="c3-s";tr.appendChild(st);var cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");st.appendChild(cv);
  if(hd&&/^H[23]$/.test(hd.tagName)){hd.classList.add("c3-t");st.appendChild(hd)}st.appendChild(ol);
  li.forEach(function(l){if(l.firstChild.textContent.length>5)l.classList.add("lg")});
- if(window.AudioContext&&window.OfflineAudioContext)SCO.hint(st,en);
  var ti=null;if(h){ti=document.createElement("div");ti.className="c3-i";ti.appendChild(h.querySelector("h2").cloneNode(true));st.appendChild(ti);h.remove();var go=document.createElement("a"),ro=en?"en-house":"maison";go.className="c3-g";go.href="#"+ro;go.dataset.r=ro;go.textContent=en?"Discover our house":"Découvrir notre maison";li[N-1].appendChild(go)}
  var FI=null,cur=-2,cp=0,tl=G3.tilt(st,1),ez=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  /* où en est le défilement, compté en dates */
