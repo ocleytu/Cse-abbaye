@@ -1512,28 +1512,14 @@ html body .view:not(#a):not(#b):not(#c):not(#d) .cl h3 b{display:block}}
 html body .view canvas.pr-v.on{animation:prz 14s ease-in-out infinite alternate}@keyframes prz{to{transform:scale(1.035)}}
 
 
-/* la lanterne du pied de page */
-html body footer.ft .ln{position:absolute;right:max(14px,calc(50vw - 560px));top:18px;width:96px;aspect-ratio:420/830;pointer-events:auto;cursor:pointer;transform-origin:50% 4%;-webkit-tap-highlight-color:transparent;z-index:2}
 html body footer.ft{position:relative}
-html body footer.ft .ln img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
-html body footer.ft .ln::before{pointer-events:none;content:"";position:absolute;left:52%;top:62%;width:320px;height:320px;margin:-160px;background:radial-gradient(closest-side,rgba(255,190,96,.34),rgba(255,180,90,.12) 45%,rgba(255,180,90,0));animation:lnf 4.7s ease-in-out infinite alternate}
-html body footer.ft .ln::after{pointer-events:none;content:"";position:absolute;left:54%;top:58%;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.75),rgba(255,196,104,.25) 45%,rgba(255,190,90,0));mix-blend-mode:screen;animation:lnf 2.9s ease-in-out infinite alternate}
 @keyframes lnf{0%{opacity:.72}18%{opacity:.96}31%{opacity:.80}47%{opacity:1}63%{opacity:.86}80%{opacity:.98}100%{opacity:.76}}
-@media(prefers-reduced-motion:reduce){html body footer.ft .ln::before,html body footer.ft .ln::after{animation:none}}
-@media(max-width:374px){html body footer.ft .ln{width:58px;right:12px}}
 /* la page ne part jamais de côté ; seuls les carrousels glissent */
 html{overflow-x:hidden;overscroll-behavior-x:none}
 html body{overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
 html body footer.ft{overflow:hidden;overflow:clip}
 html body :is(.cx-r,.cs-r,.chips,.bn-stats,.mz-g,.re-r,.pz-dk,.gx-30){overscroll-behavior-x:contain}
 
-html body footer.ft .ln img{filter:brightness(.42) saturate(.7);transition:filter 1.5s .15s}
-html body footer.ft .ln.lit img{filter:none}
-html body footer.ft .ln:not(.lit)::before,html body footer.ft .ln:not(.lit)::after{animation:none!important;opacity:0!important}
-html body footer.ft .ln::before,html body footer.ft .ln::after{transition:opacity 1.6s .2s}
-html body footer.ft .ln.lit::before{scale:var(--nu,1)}
-html body footer.ft .ln.fl::after{animation:lnfl 1.1s ease-out,lnf 2.9s 1.1s ease-in-out infinite alternate}
-@keyframes lnfl{0%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(2.1)}100%{opacity:.8;transform:scale(1)}}
 html body .menu .cm-ln{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,120,.60),rgba(255,184,92,.24) 16%,rgba(255,180,90,.08) 46%,rgba(255,180,90,0));mix-blend-mode:screen;z-index:0}
 html body .menu:not([hidden]) .cm-ln{animation:cmln 2.2s .35s ease-out forwards,lnf 4.3s 2.6s ease-in-out infinite alternate}
 @keyframes cmln{0%{opacity:0}30%{opacity:.55}40%{opacity:.25}62%{opacity:.9}100%{opacity:.76}}
@@ -1579,8 +1565,6 @@ html body:not(#a):not(#b):not(#c):not(#d) footer.ft :is(h2,h2 *,h3,h3 *,b,b *,.w
 html body:not(#a):not(#b):not(#c):not(#d) footer.ft :is(.ft-p,.ft-p *,a,a *,button,small,i,.ft-col,.ft-hero~*,.ft-hero~* *){color:#2F4F37!important;opacity:1!important}
 html body:not(#a):not(#b):not(#c):not(#d) footer.ft :is(.ft-upd,.ft-upd *){color:#55705B!important;opacity:1!important}
 html body:not(#a):not(#b):not(#c):not(#d) footer.ft .logo{background:#1C4220!important}
-html body:not(#a):not(#b):not(#c):not(#d) footer.ft .ln::before,html body:not(#a):not(#b):not(#c):not(#d) footer.ft .ln::after{content:none!important}
-html body:not(#a):not(#b):not(#c):not(#d) footer.ft .ln img{filter:none!important;transition:none!important}
 /* après la balle, plus de voile sombre sur la page claire */
 html body .view .cx-bt>.cx-s::before{transition:opacity .25s}html body .view .cx-bt>.cx-s.gone::before{opacity:0}
 /* les avantages : plein cadre, centrés */
@@ -4590,12 +4574,8 @@ function g3Cloche(v,en){if(!v||G3.calm||!("IntersectionObserver" in window)||!El
  se.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(b){var c=aby.querySelectorAll(".a-card")[+b.dataset.c];if(c)c.click()}});
  I[I.length-1].appendChild(nt)}
 
-/* ===== la lanterne du pied de page : éteinte, elle s'allume quand on arrive ; on peut la toucher ===== */
-(function(){var D=document;[].forEach.call(D.querySelectorAll("footer.ft"),function(f){var h=f.querySelector(".ft-hero")||f,l=D.createElement("div"),i=D.createElement("img"),a=0,w=0,raf=0,last=0;l.className="ln";l.setAttribute("aria-hidden","true");i.alt="";i.decoding="async";l.appendChild(i);h.insertBefore(l,h.firstChild);
- new IntersectionObserver(function(e,b){if(e[e.length-1].isIntersecting){b.disconnect();i.src="img/22ad331a3c.webp"}},{rootMargin:"600px 0px"}).observe(f);
- new IntersectionObserver(function(e){var o=e[e.length-1].isIntersecting;l.style.setProperty("--nu",(.75+.45*EVE()).toFixed(2));l.classList.toggle("lit",o)},{threshold:.85}).observe(l);
- function step(t){raf=0;var dt=last?Math.min(.034,(t-last)/1e3):.016;last=t;for(var k=0;k<4;k++){w+=(-22*Math.sin(a)-.75*w)*dt/4;a+=w*dt/4}l.style.transform="rotate("+(a*57.3).toFixed(2)+"deg)";if(Math.abs(a)>.002||Math.abs(w)>.008)raf=requestAnimationFrame(step);else{last=0;l.style.transform=""}}
- l.addEventListener("click",function(e){l.classList.remove("fl");void l.offsetWidth;l.classList.add("fl");if(G3.calm)return;var r=l.getBoundingClientRect();w=Math.max(-1.6,Math.min(1.6,w+(e.clientX<r.left+r.width/2?-1:1)*.95));if(!raf)raf=requestAnimationFrame(step)})})
+/* ===== le menu ===== */
+(function(){var D=document;
  /* dans le menu : la lanterne du vitrail s'allume */
  var m=D.getElementById("mn");if(!m)return;var g=D.createElement("i");g.className="cm-ln";g.setAttribute("aria-hidden","true");var im=null;
  function put(){if(!im||!im.naturalWidth)return;var W=im.clientWidth,H=im.clientHeight,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),p=getComputedStyle(im).objectPosition.split(" ").map(function(x){return parseFloat(x)/100}),w=im.naturalWidth*s,h=im.naturalHeight*s;g.style.left=(im.offsetLeft+(W-w)*(isNaN(p[0])?.5:p[0])+w*.541)+"px";g.style.top=(im.offsetTop+(H-h)*(isNaN(p[1])?.5:p[1])+h*.392)+"px";g.style.width=g.style.height=w*.85+"px"}
