@@ -2993,6 +2993,9 @@ html body .view:not(#a):not(#b):not(#c):not(#d).ec2 .ec-m legend{border:0!import
 html body .view:not(#a):not(#b):not(#c):not(#d).ec2.ec2 .lc-s .lc-i{margin-top:14px!important}
 
 /* Accueil : le carburant, puis une question avant la réunion */
+/* la photo s’arrête à l’épaule : au bord de l’écran sur téléphone, fondue sur grand écran */
+@media(max-width:699px){html body :is(#v-m-cleyton-s,#v-en-m-cleyton-s).view:not(#a):not(#b):not(#c):not(#d) .phero .parch img{transform:translateX(var(--mg,24px))!important}}
+@media(min-width:700px){html body :is(#v-m-cleyton-s,#v-en-m-cleyton-s).view:not(#a):not(#b):not(#c):not(#d) .phero .parch img{-webkit-mask:linear-gradient(#000 70%,transparent 98%),linear-gradient(90deg,#000 78%,transparent 99%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(#000 70%,transparent 98%) intersect,linear-gradient(90deg,#000 78%,transparent 99%)!important}}
 html body .view:not(#a):not(#b):not(#c):not(#d) .cx .cx-nao h3{margin:34px 0 0!important;max-width:none!important;font:400 clamp(28px,7.6vw,40px)/1.12 var(--display)!important;letter-spacing:-.01em!important;color:var(--v2-g)!important;text-align:left!important;text-wrap:balance!important}
 html body .view:not(#a):not(#b):not(#c):not(#d) .cx .cx-nao .cx-nl{margin:8px 0 0!important;font:400 clamp(20px,5.3vw,24px)/1.4 var(--display)!important;color:var(--v2-mut)!important;text-align:left!important}
 html body .view:not(#a):not(#b):not(#c):not(#d) .cx .cx-nao .cx-fu{display:block!important;max-width:620px!important;margin:40px 0 0!important;padding:0 0 4px!important;border:0!important;border-top:1px solid #DDE2DC!important;background:none!important}
@@ -3089,7 +3092,7 @@ html body .view:not(#a):not(#b):not(#c):not(#d) .cx .cx-ask .ak-l>*{display:inli
 var WA="https://wa.me/33781923130",FORM="https://docs.google.com/forms/d/e/1FAIpQLSfL_7OlvopcBVdv_gFrAFIafbT1xznIIcdlT6R7fsswbHf7Kw/viewform?usp=header",NB="\u00a0";
 var NEXT=0,DOCS={g2:"img/754e38a107.pdf",g:"img/de4a367134.pdf",f:"img/4b28d7a9fe.pdf"};
 var AV={m:"",a:"",c:""};
-var PT={a:"img/0ee9679577.webp",c:"img/89f63cfcf3.webp",m:"img/e9ff9f7795.webp",l:"img/d39ff42530.webp",h:"img/b88e0cdbb9.webp"};
+var PT={a:"img/bb67d08d74.webp",c:"img/f1c0e58a55.webp",m:"img/e8921c97ef.webp",l:"img/e90a7c2883.webp",h:"img/9c0c368ec4.webp"};
 var GZ=["img/aa1ba74b7a.webp","img/6561961924.webp"];
 var GZ2=["img/a637a5b08d.webp", "img/664140cd02.webp"],ISS={1:GZ,2:GZ2};
 var MEM=[["Collège Employés",[["Alain A.","Secrétaire","a"],["Cleyton S.","Trésorier","c"],["Matthieu R."],["Laurie M.","","l"],["Michèle H.","","h"],["Erick DP."],["Solène L."],["Yassine AO."],["Bala"]]],["Collège Agents de maîtrise",[["Mathieu M."],["Mirella","Déléguée syndicale","m"]]],["Collège Cadres",[["Joanna"]]]];
@@ -4476,7 +4479,7 @@ function v2Stories(){var D=document,H=function(r){var i=D.querySelector("#v-"+r+
   if(!G3.calm&&"IntersectionObserver" in window){ph.classList.add("lo");new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)ph.classList.remove("lo")},{threshold:.2}).observe(ph)}}catch(e){console.error(e)}})}
 
 /* ===== Infos, CSE, fiches des élus, Gazette, Agenda : moins de texte, un objet en 3D par sujet ===== */
-var MED={"B": "img/2776211806.webp", "J": "img/f89f668961.webp", "SL": "img/1151c04257.webp", "YA": "img/c1b52e5e10.webp", "MR": "img/cc27fd4321.webp", "ED": "img/82c27a5f7b.webp", "MM": "img/a124afc78c.webp"};
+var MED={"B": "img/9f0e0d42a5.webp", "J": "img/9d9c5bbd35.webp", "SL": "img/0afcad3e16.webp", "YA": "img/2c57312567.webp", "MR": "img/5199a22060.webp", "ED": "img/4e914c8796.webp", "MM": "img/2cd03074ed.webp"};
 function pzTurn(h,key){var R=PF.reel&&PF.reel(key);if(!R||!("IntersectionObserver" in window))return;R.e.className="pz-c";h.insertBefore(R.e,h.firstChild);var n=R.open();
  PF.play(h,R,{stops:[[0,n-1]],zone:function(){return 0},fps:30,per:11,rm:"12% 0px",from:function(){return(n-1)*.5},tick:function(){}})}
 function v2Pages(){var D=document,V=function(r){return D.getElementById("v-"+r)},el=function(t,c,h){var e=D.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e},each=function(l,f){[].forEach.call(l,f)};
