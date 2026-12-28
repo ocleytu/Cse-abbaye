@@ -3444,6 +3444,8 @@ html body .view:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g).gz2 .bi 
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g).gz2 .bi h2 .af-n{font-size:min(38vw,calc(var(--vi)*.17))!important}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g).gz2 .af-im{height:min(128vw,calc(var(--vi)*.8))!important}
 }
+@media(orientation:portrait){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .view .cx .cx-n1.t3 .t3-n .t3-t{top:auto!important;bottom:calc(24px + var(--lo))!important;min-height:54px!important}}
+@media(orientation:landscape){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .view .cx .cx-n1.t3 .t3-n .t3-t{top:auto!important;right:auto!important;left:calc(50% + 6svh)!important;bottom:3.4svh!important;min-height:max(44px,6svh)!important}}
 </style>
 
 <a class="skip" href="#app">Aller au contenu</a>
@@ -4404,13 +4406,13 @@ r=pow(clamp(r,0.,1.),vec3(1./2.2));r+=(h1(gl_FragCoord.xy+fract(T)*91.)-.5)*.014
 function g3Tri(v,en){var se=v.querySelector(".cx-n1"),bx=se&&se.querySelector(".cx-p"),li=bx?[].slice.call(bx.querySelectorAll(".cx-who li")):[];if(li.length!==3||G3.calm||!PF.ok()||!("IntersectionObserver" in window))return;
  var D=document,cv=D.createElement("canvas"),h2=bx.querySelector("h2"),all=bx.querySelector("a.cx-l"),g=null,pr,U={},TX=[],ok=false,on=false,raf=0,last=0,T=0,cp=null,W=0,H=0,Ql=PF.qual(1),warm=0,odd=0,acc=0,ti=G3.tilt(bx,1);
  /* la scène tient dans un écran : 0 = le mur entier, 1 à 3 = une personne. C'est le visiteur qui choisit. */
- var sel=0,Q=null,dgx=0,pos=function(){return Math.max(-100,Math.min(0,-se.getBoundingClientRect().top/window.innerHeight*100))},ez=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix=function(a,b,t){return a+(b-a)*t};
+ var sel=0,ts=0,Q=null,dgx=0,pos=function(){return Math.max(-100,Math.min(0,-se.getBoundingClientRect().top/window.innerHeight*100))},ez=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix=function(a,b,t){return a+(b-a)*t};
  cv.className="t3-c";cv.setAttribute("aria-hidden","true");bx.insertBefore(cv,bx.firstChild);se.classList.add("t3");
  function die(e){if(window.__q)console.warn("tri",e);on=false;g=null;cv.remove();se.classList.remove("t3");li.concat([h2,all]).forEach(function(x){x.style.cssText=""})}
  var nav=D.createElement("div"),B=function(c,t,h){var b=D.createElement("button");b.type="button";b.className=c;b.setAttribute("aria-label",t);b.innerHTML=h;nav.appendChild(b);return b},ar=function(d){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};nav.className="t3-n";
  var bp=B("t3-p",en?"Previous person":"Personne précédente",ar("M15 5l-7 7 7 7")),bn=B("t3-x",en?"Next person":"Personne suivante",ar("M9 5l7 7-7 7")),bt=B("t3-t",en?"See all three":"Voir les trois",en?"All three":"Les trois");bx.appendChild(nav);
  var hp=D.createElement("p");hp.className="t3-h";hp.textContent=en?"Choose a person":"Choisissez une personne";bx.appendChild(hp);
- function go(k){sel=k<0||k>3?0:k;bx.dataset.sel=sel;if(!raf)wake()}
+ function go(k){sel=k<0||k>3?0:k;ts=0;bx.dataset.sel=sel;if(!raf)wake()}
  bp.onclick=function(){go(sel-1)};bn.onclick=function(){go(sel+1)};bt.onclick=function(){go(0)};bx.dataset.sel=0;
  li.forEach(function(l,k){l.addEventListener("focusin",function(){if(sel!==k+1)go(k+1)})});
  bx.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(sel+1);else if(e.key==="ArrowLeft")go(sel?sel-1:3);else if(e.key==="Escape"&&sel)go(0)});
@@ -4430,20 +4432,20 @@ function g3Tri(v,en){var se=v.querySelector(".cx-n1"),bx=se&&se.querySelector(".
  /* la vie des portraits : chacun respire à son rythme, cligne, laisse courir son regard, et suit un peu le téléphone */
  var LV=[0,1,2].map(function(k){return{n:1.2+k*1.7,b:-1,x:0,y:0,X:0,Y:0,g:.8+k*1.1,r:3.9+k*.55,h:0,H:0}});
  function live(k,dt,M){var l=LV[k];l.n-=dt;if(l.n<0){l.b=0;l.n=Math.random()<.16?.34:2.6+Math.random()*4.2}var bl=0;if(l.b>=0){l.b+=dt;bl=l.b<.09?ez(l.b/.09):l.b<.13?1:1-ez((l.b-.13)/.19);if(l.b>.33)l.b=-1}
-  l.g-=dt;if(l.g<0){l.g=1.5+Math.random()*3.4;var c=Math.random()<.45;l.X=c?0:(Math.random()-.5)*.017;l.Y=c?0:(Math.random()-.5)*.004;l.H=(Math.random()-.5)*.011}
+  l.g-=dt;if(l.g<0){l.g=1.5+Math.random()*3.4;var c=Math.random()<.45;l.X=c?0:(Math.random()-.5)*.020;l.Y=c?0:(Math.random()-.5)*.004;l.H=(Math.random()-.5)*.030}
   var mx=Math.max(-1,Math.min(1,M[0]||0));l.x+=(l.X+mx*.007-l.x)*(1-Math.exp(-dt*22));l.y+=(l.Y-l.y)*(1-Math.exp(-dt*22));l.h+=(l.H+mx*.013-l.h)*(1-Math.exp(-dt*1.5));
-  var w=T*6.283/l.r+k*2.1;return[l.h+Math.sin(T*.31+k*1.9)*.0035,l.h*1.1+Math.sin(T*.43+k*2.6)*.0075,Math.sin(w)-.18*Math.sin(2*w),bl]}
+  var w=T*6.283/l.r+k*2.1;var am=.65+.55*(Q?Math.max(0,Math.min(1,Q[4+k][0])):0);return[(l.h+Math.sin(T*.47+k*1.9)*.010)*am,(l.h*1.25+Math.sin(T*.61+k*2.6)*.020)*am,(Math.sin(w)-.18*Math.sin(2*w))*(1+.7*(am-.65)/.55),bl]}
  /* cadrages, en largeurs de photo : le mur entier, puis une niche à la fois */
  var NX=[.1892,.5005,.8130];
- function cam(k){var ls=W>H*1.05,q=H/W,ww=ls?Math.max(1.02,.95/q):Math.min(.965,1.765/q),wy=ls?.20+.5*ww*q:Math.max(.5*ww*q+.004,.888),wn=Math.max(.54,.74/q),ny=1.217+wn*q*(ls?-.20:-.19);if(!ls)ny+=wn*q*Math.max(0,H-bx.offsetHeight)/H*.42;return k?[NX[k-1],ny,wn]:[.5,wy,ww]}
+ function cam(k){var ls=W>H*1.05,q=H/W,ww=ls?Math.max(1.02,.95/q):Math.min(.965,1.765/q),wy=ls?.20+.5*ww*q:Math.max(.5*ww*q+.004,.888),wn=Math.max(.40,.56/q)*(1-.09*(1-Math.exp(-ts/5))),ny=1.217+wn*q*(ls?-.20:-.19);if(!ls)ny+=wn*q*Math.max(0,H-bx.offsetHeight)/H*.42;return k?[NX[k-1],ny,wn]:[.5,wy,ww]}
  /* Q : caméra (x, y, largeur), présence du mur, puis lumière de chacun ; chaque valeur rejoint sa cible sans à-coup, même si on change d'avis en route */
  function tg(){var c=cam(sel);return[c[0]-dgx*c[2]*(sel?.45:.12),c[1],Math.log(c[2]),sel?0:1,sel===1?1:0,sel===2?1:0,sel===3?1:0]}
- function step(dt){var G=tg(),o=5.6,e=Math.exp(-o*dt),m=0;if(!Q)Q=G.map(function(v){return[v,0]});Q.forEach(function(q,i){var d=q[0]-G[i],t=(q[1]+o*d)*dt;q[1]=(q[1]-o*t)*e;q[0]=G[i]+(d+t)*e;m=Math.max(m,Math.abs(q[0]-G[i]))});return m>.0015}
+ function step(dt){var G=tg(),o=5.6,e=Math.exp(-o*dt),m=0;if(!Q)Q=G.map(function(v){return[v,0]});Q.forEach(function(q,i){var d=q[0]-G[i],t=(q[1]+o*d)*dt;q[1]=(q[1]-o*t)*e;q[0]=G[i]+(d+t)*e;m=Math.max(m,Math.abs(q[0]-G[i]))});return m>.004}
  function txt(){var w=Q?Q[3][0]:sel?0:1;li.forEach(function(l,k){var f=Q?Q[4+k][0]:sel===k+1?1:0,a=ez((f-.5)/.45),d=sel?(k+1<sel?-1:k+1>sel?1:Q&&Q[4+k][1]<0?-1:1):1;d*=1-ez(f);l.style.opacity=a.toFixed(3);l.style.transform="translate3d("+(d*26).toFixed(2)+"vw,0,0)";l.style.pointerEvents=a>.6?"auto":"none"});
    var a=ez((w-.5)/.45),z=a.toFixed(3),pe=a>.6?"auto":"none";h2.style.opacity=z;h2.style.transform="translate3d(0,"+((a-1)*24).toFixed(1)+"px,0)";all.style.opacity=hp.style.opacity=z;all.style.pointerEvents=pe}
  function frame(t){raf=0;if(!on||!g||D.hidden)return;var dt=last?Math.min(.05,(t-last)/1e3):.016;last=t;W=cv.clientWidth;H=cv.clientHeight;if(!W||!H||!ok)return;var vu=PF.seen(se);if(!vu&&warm)return void(warm=2);if(warm===2){warm=1;cp=null}
   Ql.tick(dt);
-  var x0=pos();if(cp===null)cp=x0;cp+=(x0-cp)*(1-Math.exp(-dt*Math.min(PF.sm,6)));if(Math.abs(x0-cp)<.03)cp=x0;T+=dt;acc+=dt;var x=cp,M=ti(T,dt),bz=step(dt),n1=1-Math.max(0,Math.min(1,Q[3][0])),en0=1-ez((x+60)/60),c=[Q[0][0]+Math.sin(T*.33)*.006*n1,Q[1][0],Math.exp(Q[2][0])*(1-.035*en0)],nr=n1;
+  var x0=pos();if(cp===null)cp=x0;cp+=(x0-cp)*(1-Math.exp(-dt*Math.min(PF.sm,6)));if(Math.abs(x0-cp)<.03)cp=x0;T+=dt;acc+=dt;var x=cp,M=ti(T,dt),bz=step((ts+=dt,dt)),n1=1-Math.max(0,Math.min(1,Q[3][0])),en0=1-ez((x+60)/60),c=[Q[0][0]+Math.sin(T*.33)*.008*n1,Q[1][0],Math.exp(Q[2][0])*(1-.035*en0)],nr=n1;
   txt();
   var mv=bz||Math.abs(x0-cp)>.02;if(mv||T<2||(odd^=1)){var dp=Math.min(Math.min(2.6,window.devicePixelRatio||1)*Ql.get(),Math.sqrt((mv||T<2?2400000:3300000)/(W*H))),pw=Math.round(W*dp),ph=Math.round(H*dp);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}g.viewport(0,0,pw,ph);
    var lt=function(k){return ez((x+58-k*22)/22+(x>-14?1:0))*mix(mix(1,.30,n1),1,Math.max(0,Math.min(1,Q[4+k][0])))};
