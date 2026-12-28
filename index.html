@@ -5956,12 +5956,8 @@ function copyText(t,btn,done){var o=btn.textContent;function ok(){btn.textConten
 document.addEventListener("click",function(e){var c=e.target.closest("[data-copy]");if(c)copyText(c.dataset.copy,c,"Adresse copiée")});
 $("#cpm").addEventListener("click",function(){copyText($("#msg").value,$("#cpm"),"Message copié")});
 
-/* gmail app on phones */
-(function(){var to0="aarmand.inbox@gmail.com",sub0="Question au CSE",ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
-function open(h){var a=document.createElement("a");a.href=h;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();document.body.removeChild(a)}
-document.addEventListener("click",function(e){var g=e.target.closest("[data-gm]");if(!g)return;var to=g.dataset.to||to0,sub=g.dataset.sub||sub0;
- if(ios){e.preventDefault();open("googlegmail:///co?to="+encodeURIComponent(to)+"&subject="+encodeURIComponent(sub));setTimeout(function(){if(!document.hidden){var f=$("#gmf");if(f)f.hidden=false}},1400)}
- else if(and){e.preventDefault();open("mailto:"+to+"?subject="+encodeURIComponent(sub))}})})();
+/* e-mail sur téléphone : l’application de la personne, quelle qu’elle soit ; sur ordinateur, le lien Gmail reste tel quel */
+document.addEventListener("click",function(e){var g=e.target.closest('a[href^="https://mail.google.com/mail/"]');if(!g)return;var p=new URL(g.href).searchParams,u=cxMail(g.dataset.to||p.get("to"),g.dataset.sub||p.get("su")||"Question au CSE",p.get("body")||"");if(/^mailto:/.test(u)){e.preventDefault();cxOpen(u)}});
 
 /* search */
 var SL={accueil:"Accueil",outils:"Boîte à outils des élus",maison:"Notre maison",gazette:"La Gazette n° 2",gazette1:"La Gazette n° 1",agenda:"Agenda",infos:"Infos pratiques",budget:"Budget",docs:"Documents",faq:"Questions fréquentes",avantages:"Avantages",cse:"Le CSE en clair",membres:"Les élus",idees:"Boîte à idées",demande:"Faire une demande"},SX=null;
