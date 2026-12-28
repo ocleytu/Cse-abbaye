@@ -4,7 +4,7 @@ Site du CSE de l’Abbaye des Vaux de Cernay (V2), en ligne sur https://hotelabb
 
 Site statique, sans étape de build :
 
-- `index.html` : toutes les pages (français et anglais ; l’essentiel en portugais et en espagnol), styles et scripts
+- `index.html` : toutes les pages (français et anglais), styles et scripts
 - `img/` : images et PDF ; `films/` : animations ; `icones/` et `manifest.json` : icônes de l’application
 - `og.jpg` : image d’aperçu lors du partage du lien
 - `_headers` : en-têtes Netlify (cache, `noindex`)
