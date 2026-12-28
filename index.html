@@ -2991,13 +2991,12 @@ html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .af:not(.vt):not(.go):
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.ec-q>a i,.cx-fu>a.cx-l,.ak-l>a,.ak-l>.ak-c,.cx-mp>.cx-mn,.gs-sub>a.lnk,.lc-n>a,.note>a.lnk,.tb-o>a.lnk,.pz-all,.a-more,.cx-av>a.cx-l,.a-pdf){color:#7A5C1B!important;font-weight:600!important}
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) footer.ft .ft-ct a u{color:#7A5C1B!important;font-weight:600!important}
 @media(hover:hover){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.cx-l,.lnk,.pz-all,.a-more,.lc-n>a,.ft-ct a:hover u):hover{color:#17351F!important}}
-html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .c3-h ol.mz-tl>li a.c3-g{color:#F2DFA8!important;font-weight:600!important}
 /* ===== un seul espace entre les blocs : 88 px sur téléphone, 120 px sur grand écran ===== */
 :root{--sb:44px;--ss:64px}@media(min-width:900px){:root{--sb:60px;--ss:96px}}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx section.cx-p:not(.wa){padding-top:var(--ss)!important;padding-bottom:var(--ss)!important}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx section.cx-p.cx-ask{padding-bottom:calc(2*var(--sb) - var(--ss))!important}
-html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx .cx-st{padding-top:var(--ss)!important;padding-bottom:var(--ss)!important}
-html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx section.cx-fin.wa{padding-top:var(--ss)!important;padding-bottom:var(--sb)!important}
+html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx .cx-st{padding-top:var(--ss)!important;padding-bottom:var(--sb)!important}
+html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .cx section.cx-fin.wa{padding-top:var(--sb)!important;padding-bottom:var(--sb)!important}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) aside.re{padding-top:var(--sb)!important;padding-bottom:var(--sb)!important}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .tb-o{padding-bottom:var(--sb)!important}
 html body .view:not(#a):not(#b):not(#c):not(#d):not(#e) .lc-s.ec-c{padding-bottom:var(--sb)!important}
@@ -3699,10 +3698,8 @@ function dash(en){
   +who(PT.m,"Mirella",R("Déléguée syndicale, en confidence","Union delegate, in confidence"),MAIL_DS,'data-gm data-to="cgtabbayedesvauxdecernay@gmail.com" data-sub="'+R("Question à la déléguée syndicale","Question for the union delegate")+'"',R("E-mail","Email"))
   +'</ul>'+cxA(rm,R("Voir les "+nMem+" élus","See all "+nMem+" elected members"),"cx-l cx-lw")+'</div></section>';
  o+='<section class="cx-st"><h2>'+R("Le CSE en 30 secondes","The CSE in 30 seconds")+'</h2>'+shortcuts(en)+'</section>';
- /* 8. la maison */
- o+='<div class="cx-w">'+cxScene(FILM.s4.p,'<h2>'+R("900 ans d’histoire, en un film","900 years of history, in one film")+'</h2>'+cxA(rh,R("Voir le film","Watch the film"),"cx-b"),{p:"62% 40%",c:"cx-end"});
  /* 9. la fin : le groupe WhatsApp ; toutes les autres pages sont dans le menu */
- o+='<section class="cx-p cx-fin"><h2>'+R("Restez au courant","Stay in the loop")+'</h2><a class="cx-wa" href="'+WAGROUP+'" '+EXT+'>'+I.wa+'<span><b>'+R("Rejoindre le groupe WhatsApp","Join the WhatsApp group")+'</b><small>'+R("Toutes les annonces du CSE","Every CSE announcement")+'</small></span></a>'
+ o+='<div class="cx-w"><section class="cx-p cx-fin"><h2>'+R("Restez au courant","Stay in the loop")+'</h2><a class="cx-wa" href="'+WAGROUP+'" '+EXT+'>'+I.wa+'<span><b>'+R("Rejoindre le groupe WhatsApp","Join the WhatsApp group")+'</b><small>'+R("Toutes les annonces du CSE","Every CSE announcement")+'</small></span></a>'
   +'<p class="cx-mp"><button type="button" class="cx-mn" onclick="document.getElementById(\'bg\').click()">'+R("Ouvrir le menu","Open the menu")+'</button></p></section></div>';
  return o+'</section>'}
 /* le mot du Directeur général passe dans la Gazette */
@@ -3710,8 +3707,8 @@ function cxBravo(en){var R=function(f,e){return en?e:f};return'<section class="b
 /* ===== menu : cinq portes, puis le reste ===== */
 function v2Menu(){
  $$(".menu nav").forEach(function(nv){if(nv.dataset.v2)return;nv.dataset.v2="1";var en=nv.classList.contains("nav-en");
-  var A=en?[["en","Home"],["en-apply","Write to the CSE"],["en-benefits","Benefits"],["en-info","Practical info"],["en-agenda","Agenda"],["en-gazette","Gazette"],["en-about","The CSE"]]
-   :[["accueil","Accueil"],["demande","Écrire au CSE"],["avantages","Avantages"],["infos","Infos pratiques"],["agenda","Agenda"],["gazette","La Gazette"],["cse","Le CSE"]];
+  var A=en?[["en","Home"],["en-apply","Write to the CSE"],["en-benefits","Benefits"],["en-info","Practical info"],["en-agenda","Agenda"],["en-gazette","Gazette"],["en-about","The CSE"],["en-house","Our house"]]
+   :[["accueil","Accueil"],["demande","Écrire au CSE"],["avantages","Avantages"],["infos","Infos pratiques"],["agenda","Agenda"],["gazette","La Gazette"],["cse","Le CSE"],["maison","Notre maison"]];
   nv.innerHTML='<div class="cm-a">'+A.map(function(x){return'<a href="#'+x[0]+'" data-r="'+x[0]+'" data-nav>'+x[1]+'</a>'}).join("")+'</div>'});
  $$(".menu [data-nav]").forEach(function(a){if(a.dataset.r===CURR||((a.dataset.r==="membres"||a.dataset.r==="en-team")&&/^(en-)?m-/.test(CURR))){a.classList.add("on");a.setAttribute("aria-current","page")}})}
 
@@ -3723,7 +3720,7 @@ function cxOrd(en){var R=function(f,e){return en?e:f},rg=R("gazette","en-gazette
 /* ===== les pages qui vont ensemble : un onglet en haut suffit pour passer de l'une à l'autre ===== */
 var GRP=[["demande",["demande","Avec mon nom"],["idees","Sans mon nom"]],["infos",["infos","L’essentiel"],["faq","Questions"]],["gazette",["gazette","Le journal"],["docs","Documents"]],
  ["en-apply",["en-apply","With my name"],["en-ideas","Anonymously"]],["en-info",["en-info","Essentials"],["en-faq","Questions"]],["en-gazette",["en-gazette","The journal"],["en-docs","Documents"]]];
-var GEX={membres:"cse",budget:"cse","en-team":"en-about","en-budget":"en-about",gazette1:"gazette",outils:"cse",maison:"cse","en-gazette1":"en-gazette","en-tools":"en-about","en-house":"en-about"};
+var GEX={membres:"cse",budget:"cse","en-team":"en-about","en-budget":"en-about",gazette1:"gazette",outils:"cse","en-gazette1":"en-gazette","en-tools":"en-about"};
 function grpOf(r){if(/^(en-)?m-/.test(r))return/^en/.test(r)?"en-about":"cse";if(GEX[r])return GEX[r];var o=r;GRP.forEach(function(g){g.slice(1).forEach(function(x){if(x[0]===r)o=g[0]})});return o}
 function navMark(r){var k=grpOf(r||"accueil");$$(".menu [data-nav]").forEach(function(a){var on=a.dataset.r===k;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current",a.dataset.r===r?"page":"true");else a.removeAttribute("aria-current")})}
 function v2Tabs(){var D=document;
@@ -3782,7 +3779,7 @@ function v2Cine(){
  /* défilement : l’en-tête s’efface en descendant, les photos s’ouvrent et avancent */
  var S=[],ly=0,tick=0;$$(".cx-s,.cx-h").forEach(function(s){S.push({e:s,h:s.classList.contains("cx-h")})});
  /* Safari : la zone de l'heure et de l'adresse prend la couleur du haut de l'image affichée */
- var TT={".w3": ["0a121f", "171613", "221c16", "5c3716", "191108", "16130b", "332f22", "4e2817", "ae6d37", "3c1d10", "6f3e20", "7e4b26", "b88a61", "eddec9", "ffffff"], ".cx-bt": ["0e1811", "0e1811", "0e1811", "0e1911", "0e1911", "0e1911", "131f12", "c8d632", "ffffff", "ffffff"], ".cx-n1": ["65594a", "403120", "735c3f", "7b6242", "826948", "836846", "816745", "6b583d"], ".c3-h": ["695f4e", "6b604f", "6b604f", "716655", "222821", "222821", "696353", "696353", "736f65", "786e5f"], ".c3": ["695f4e", "6b604f", "716655", "55584f", "686656", "5e5a40", "222821", "414640", "424741", "696353", "363529", "24261b", "25251e", "3d3425", "443a29", "4d3b29", "54432d", "69563f", "736f65", "786e5f"], ".cl": ["0e1f13", "0e1f13", "0e1f13", "0e2014"], "v-en-agenda": ["13120c"], "v-en-gazette": ["171208"], "v-en-gazette1": ["312b22"], "v-en-info": ["08100b"], "v-en-benefits": ["454b49"], "v-en-docs": ["282318"], "v-en-apply": ["ffffff"], "v-en-about": ["ffffff"], "v-gazette": ["171208"], "v-gazette1": ["312b22"], "v-agenda": ["13120c"], "v-infos": ["08100b"], "v-docs": ["282318"], "v-demande": ["ffffff"], "v-cse": ["ffffff"], "v-faq": ["272216"], "v-en-faq": ["272216"], "v-outils": ["2d3535"], "v-en-tools": ["2d3535"], "v-maison": ["37484d"], "v-en-house": ["37484d"], "v-avantages": ["454b49"], "v-m-alain-a": ["112416"], "v-en-m-alain-a": ["112416"], "v-m-cleyton-s": ["112416"], "v-en-m-cleyton-s": ["112416"], "v-m-matthieu-r": ["0b170f"], "v-en-m-matthieu-r": ["0b170f"], "v-m-laurie-m": ["112416"], "v-en-m-laurie-m": ["112416"], "v-m-michele-h": ["112416"], "v-en-m-michele-h": ["112416"], "v-m-erick-dp": ["0b170f"], "v-en-m-erick-dp": ["0b170f"], "v-m-solene-l": ["0b170f"], "v-en-m-solene-l": ["0b170f"], "v-m-yassine-ao": ["0b170f"], "v-en-m-yassine-ao": ["0b170f"], "v-m-bala": ["0b170f"], "v-en-m-bala": ["0b170f"], "v-m-mathieu-m": ["0b170f"], "v-en-m-mathieu-m": ["0b170f"], "v-m-mirella": ["112416"], "v-en-m-mirella": ["112416"], "v-m-joanna": ["0b170f"], "v-en-m-joanna": ["0b170f"]},TC="",PC=new WeakMap(),HD=D.querySelector("header.top"),B=D.body;
+ var TT={".w3": ["0a121f", "171613", "221c16", "5c3716", "191108", "16130b", "332f22", "4e2817", "ae6d37", "3c1d10", "6f3e20", "7e4b26", "b88a61", "eddec9", "ffffff"], ".cx-bt": ["0e1811", "0e1811", "0e1811", "0e1911", "0e1911", "0e1911", "131f12", "c8d632", "ffffff", "ffffff"], ".cx-n1": ["65594a", "403120", "735c3f", "7b6242", "826948", "836846", "816745", "6b583d"], ".c3": ["695f4e", "6b604f", "716655", "55584f", "686656", "5e5a40", "222821", "414640", "424741", "696353", "363529", "24261b", "25251e", "3d3425", "443a29", "4d3b29", "54432d", "69563f", "736f65", "786e5f"], ".cl": ["0e1f13", "0e1f13", "0e1f13", "0e2014"], "v-en-agenda": ["13120c"], "v-en-gazette": ["171208"], "v-en-gazette1": ["312b22"], "v-en-info": ["08100b"], "v-en-benefits": ["454b49"], "v-en-docs": ["282318"], "v-en-apply": ["ffffff"], "v-en-about": ["ffffff"], "v-gazette": ["171208"], "v-gazette1": ["312b22"], "v-agenda": ["13120c"], "v-infos": ["08100b"], "v-docs": ["282318"], "v-demande": ["ffffff"], "v-cse": ["ffffff"], "v-faq": ["272216"], "v-en-faq": ["272216"], "v-outils": ["2d3535"], "v-en-tools": ["2d3535"], "v-maison": ["37484d"], "v-en-house": ["37484d"], "v-avantages": ["454b49"], "v-m-alain-a": ["112416"], "v-en-m-alain-a": ["112416"], "v-m-cleyton-s": ["112416"], "v-en-m-cleyton-s": ["112416"], "v-m-matthieu-r": ["0b170f"], "v-en-m-matthieu-r": ["0b170f"], "v-m-laurie-m": ["112416"], "v-en-m-laurie-m": ["112416"], "v-m-michele-h": ["112416"], "v-en-m-michele-h": ["112416"], "v-m-erick-dp": ["0b170f"], "v-en-m-erick-dp": ["0b170f"], "v-m-solene-l": ["0b170f"], "v-en-m-solene-l": ["0b170f"], "v-m-yassine-ao": ["0b170f"], "v-en-m-yassine-ao": ["0b170f"], "v-m-bala": ["0b170f"], "v-en-m-bala": ["0b170f"], "v-m-mathieu-m": ["0b170f"], "v-en-m-mathieu-m": ["0b170f"], "v-m-mirella": ["112416"], "v-en-m-mirella": ["112416"], "v-m-joanna": ["0b170f"], "v-en-m-joanna": ["0b170f"]},TC="",PC=new WeakMap(),HD=D.querySelector("header.top"),B=D.body;
  function rgb(h){return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
  function pic(im,k){if(!im||!im.complete||!im.naturalWidth)return null;var c=PC.get(im);if(!c||c[3]!==im.src){try{var v=D.createElement("canvas"),g=v.getContext("2d");v.width=12;v.height=2;g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.07,0,0,12,2);var d=g.getImageData(0,0,12,2).data,n=0;c=[0,0,0,im.src];for(var i=0;i<d.length;i+=4)if(d[i+3]>200){c[0]+=d[i];c[1]+=d[i+1];c[2]+=d[i+2];n++}if(n<22)return null;c[0]/=n;c[1]/=n;c[2]/=n;PC.set(im,c)}catch(e){return null}}return[c[0]*k,c[1]*k,c[2]*k]}
  function fond(e){var c=getComputedStyle(e),m=c.backgroundColor.match(/[\d.]+/g)||[];if(m.length===3||+m[3]>.9)return m.slice(0,3).map(Number);m=(c.backgroundImage.match(/rgb\([^)]+\)/)||[""])[0].match(/[\d.]+/g);return m?m.map(Number):null}
@@ -4678,7 +4675,7 @@ function v2Three(){if(!("IntersectionObserver" in window))return;if(PF.ok())docu
  [["accueil",0],["en",1]].forEach(function(z){var v=document.getElementById("v-"+z[0]);if(v&&PF.ok())g3Hero(v,!!z[1])});
  if(!G3.calm)[["maison",0],["en-house",1]].forEach(function(z){var v=document.getElementById("v-"+z[0]);if(v&&PF.ok())g3Walk(v,!!z[1])});
  [["accueil",0],["en",1]].forEach(function(z){var v=document.getElementById("v-"+z[0]);if(v)g3Rain(v,!!z[1])});
- [["accueil",0],["en",1]].forEach(function(z){var v=document.getElementById("v-"+z[0]);if(v){g3Ball(v,!!z[1]);g3Tri(v,!!z[1]);var f=v.querySelector(".cx-end");if(f&&!G3.calm&&PF.ok()&&"IntersectionObserver" in window)g3Walk(v,!!z[1],f)}});
+ [["accueil",0],["en",1]].forEach(function(z){var v=document.getElementById("v-"+z[0]);if(v){g3Ball(v,!!z[1]);g3Tri(v,!!z[1])}});
  g3Cloche(document.getElementById("v-avantages"),false);g3Cloche(document.getElementById("v-en-benefits"),true);
  v2Pages();v2Stories();v2Gazette();v2Agenda();v2Infos();v2Tabs();v2Table();v2Letter();v2Ask();
  g3Relief()}
@@ -5133,26 +5130,25 @@ HI.film=function(F){var tr=F.tr,cv=F.canvas,g=null,pr,U,TX={},nt,on=false,raf=0,
   PF.link(g,[pr],function(){U={};["pA","dA","pB","dB","N","KA","KB","FA","FB","kA","kB","m","T","M","R"].forEach(function(n){U[n]=g.getUniformLocation(pr,n)});g.useProgram(pr);["pA","dA","pB","dB","N"].forEach(function(n,i){g.uniform1i(U[n],i)});pr.ok=true},function(p){console.error(g.getShaderInfoLog(g.getAttachedShaders(p)[1])||"hist");dead=true;F.fail()});
   nt=tex(null,PF.noise());cv.addEventListener("webglcontextlost",function(){g=null;TX={}},{once:true})}
  function tex(b,u){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_ALIGNMENT,1);if(u)g.texImage2D(g.TEXTURE_2D,0,g.R8,256,256,0,g.RED,g.UNSIGNED_BYTE,u);else g.texImage2D(g.TEXTURE_2D,0,g.RGB8,g.RGB,g.UNSIGNED_BYTE,b);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);var w=u?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,w);return t}
- function need(i){if(!g||i<0||i>=F.ix.length||TX[i])return;var o=TX[i]={ok:false},P=HI.P[HI.S[F.ix[i]]],G=g;Promise.all([PF.bmp(P.p),PF.bmp(P.d)]).then(function(b){if(g!==G||TX[i]!==o)return;o.p=tex(b[0]);o.d=tex(b[1]);o.ok=true;b.forEach(function(x){if(x.close)x.close()})}).catch(function(){delete TX[i]})}
+ function need(i){if(!g||i<0||i>=HI.S.length||TX[i])return;var o=TX[i]={ok:false},P=HI.P[HI.S[i]],G=g;Promise.all([PF.bmp(P.p),PF.bmp(P.d)]).then(function(b){if(g!==G||TX[i]!==o)return;o.p=tex(b[0]);o.d=tex(b[1]);o.ok=true;b.forEach(function(x){if(x.close)x.close()})}).catch(function(){delete TX[i]})}
  function free(){if(!g)return;cancelAnimationFrame(raf);raf=0;var x=g.getExtension("WEBGL_lose_context"),n=cv.cloneNode(false);n.className="";cv.replaceWith(n);cv=n;var G=g;g=null;TX={};pr=null;if(x)x.loseContext()}
- function view(i,k,W,H){var v=HI.V[F.ix[i]],a=W/H,A=941/1672,w,h;if(a<A){h=.95;w=h*a/A}else{w=.95;h=w*A/a}var x=Math.max(w/2+.025,Math.min(.975-w/2,v[0])),y=a<A?.5:Math.max(h/2+.025,Math.min(.975-h/2,v[1]+(v[2]-v[1])*k));return[x,y,w,h]}
+ function view(i,k,W,H){var v=HI.V[i],a=W/H,A=941/1672,w,h;if(a<A){h=.95;w=h*a/A}else{w=.95;h=w*A/a}var x=Math.max(w/2+.025,Math.min(.975-w/2,v[0])),y=a<A?.5:Math.max(h/2+.025,Math.min(.975-h/2,v[1]+(v[2]-v[1])*k));return[x,y,w,h]}
  function draw(now){raf=0;if(!on||document.hidden||!g)return;raf=requestAnimationFrame(draw);if(!pr||!pr.ok||!PF.seen(tr)){last=0;return}
   var dt=last?Math.min(.06,(now-last)/1e3):.016;last=now;if(!document.documentElement.dataset.still){av+=dt;if(++nf>=24){var m=av/nf;if(m>.030&&q>.55)q*=.84;nf=av=0}}
   var T=(now-t0)/1e3,r=F.step(T,dt);[r.a,r.b,r.a+1,r.a-1].forEach(need);Object.keys(TX).forEach(function(k){if(Math.abs(k-r.a)>2&&TX[k].ok){g.deleteTexture(TX[k].p);g.deleteTexture(TX[k].d);delete TX[k]}});
   if(!self.up(r.a))return;var b=r.b>=0&&self.up(r.b)?r.b:r.a,mm=b===r.a?0:Math.max(0,Math.min(1,r.m)),D=Math.min(window.devicePixelRatio||1,innerWidth>900?1.25:1.7)*q,W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(!W)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   g.viewport(0,0,W,H);[TX[r.a].p,TX[r.a].d,TX[b].p,TX[b].d,nt].forEach(function(t,i){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});
-  g.uniform1i(U.KA,HI.K[F.ix[r.a]]);g.uniform1i(U.KB,HI.K[F.ix[b]]);g.uniform4fv(U.FA,view(r.a,r.ka,W,H));g.uniform4fv(U.FB,view(b,r.kb,W,H));g.uniform1f(U.kA,r.ka);g.uniform1f(U.kB,r.kb);g.uniform1f(U.m,mm);g.uniform1f(U.T,T%3600);g.uniform2f(U.M,r.M?r.M[0]:0,r.M?r.M[1]:0);g.uniform2f(U.R,W,H);g.drawArrays(g.TRIANGLES,0,3);cv.classList.add("on")}
+  g.uniform1i(U.KA,HI.K[r.a]);g.uniform1i(U.KB,HI.K[b]);g.uniform4fv(U.FA,view(r.a,r.ka,W,H));g.uniform4fv(U.FB,view(b,r.kb,W,H));g.uniform1f(U.kA,r.ka);g.uniform1f(U.kB,r.kb);g.uniform1f(U.m,mm);g.uniform1f(U.T,T%3600);g.uniform2f(U.M,r.M?r.M[0]:0,r.M?r.M[1]:0);g.uniform2f(U.R,W,H);g.drawArrays(g.TRIANGLES,0,3);cv.classList.add("on")}
  function wake(){if(on&&!raf&&!dead)raf=requestAnimationFrame(draw)}
  new IntersectionObserver(function(e){var o=e[e.length-1].isIntersecting;if(o===on)return;on=o;if(on){init();need(0);wake()}else free()},{rootMargin:F.soon||"900px"}).observe(tr);
  document.addEventListener("visibilitychange",wake);return self};
-/* le film des 900 ans. Avec h (l'accueil), il prend la place de cette scène : un titre puis quatre dates (HI.H, rangs dans HI.S) ; les douze sont sur « Notre maison » */
-HI.H=[0,3,5,11];
-function g3Walk(v,en,h){var ol=h?document.querySelector((en?"#v-en-house":"#v-maison")+" ol.mz-tl"):v.querySelector("ol.mz-tl");if(!ol||!h&&ol.closest(".c3"))return;if(h){ol=ol.cloneNode(true);[].forEach.call(ol.children,function(l){l.className="";l.removeAttribute("style")});[].slice.call(ol.children).forEach(function(l,i){if(HI.H.indexOf(i)<0)l.remove()})}
- var li=[].slice.call(ol.children),IX=h?HI.H:li.map(function(l,i){return i}),N=li.length,hd=h?null:ol.previousElementSibling,IN=h?.8:0,X=h?N+.12:N+.35;
+/* le film des 900 ans. Avec h (l'accueil), il prend la place de cette scène : un titre puis sept dates, sur le chemin de la page */
+function g3Walk(v,en,h){var ol=h?document.querySelector((en?"#v-en-house":"#v-maison")+" ol.mz-tl"):v.querySelector("ol.mz-tl");if(!ol||!h&&ol.closest(".c3"))return;if(h){ol=ol.cloneNode(true);[].forEach.call(ol.children,function(l){l.className="";l.removeAttribute("style")})}
+ var li=[].slice.call(ol.children),N=li.length,hd=h?null:ol.previousElementSibling,IN=h?.8:0,X=h?N+.12:N+.35;
  var tr=document.createElement("div");tr.className="c3"+(h?" c3-h":"");tr.style.setProperty("--n",N);(h||ol).parentNode.insertBefore(tr,h||ol);var st=document.createElement("div");st.className="c3-s";tr.appendChild(st);var cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");st.appendChild(cv);
  if(hd&&/^H[23]$/.test(hd.tagName)){hd.classList.add("c3-t");st.appendChild(hd)}st.appendChild(ol);
  li.forEach(function(l){if(l.firstChild.textContent.length>5)l.classList.add("lg")});
- var ti=null;if(h){ti=document.createElement("div");ti.className="c3-i";ti.appendChild(h.querySelector("h2").cloneNode(true));st.appendChild(ti);h.remove();var go=document.createElement("a"),ro=en?"en-house":"maison";go.className="c3-g";go.href="#"+ro;go.dataset.r=ro;go.textContent=en?"See all twelve dates":"Voir les douze dates";li[N-1].appendChild(go)}
+ var ti=null;if(h){ti=document.createElement("div");ti.className="c3-i";ti.appendChild(h.querySelector("h2").cloneNode(true));st.appendChild(ti);h.remove();var go=document.createElement("a"),ro=en?"en-house":"maison";go.className="c3-g";go.href="#"+ro;go.dataset.r=ro;go.textContent=en?"Discover our house":"Découvrir notre maison";li[N-1].appendChild(go)}
  var FI=null,cur=-2,cp=0,tl=G3.tilt(st,1),ez=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  /* où en est le défilement, compté en dates */
  function at(){return h?Math.max(-IN,Math.min(X,-tr.getBoundingClientRect().top/Math.max(1,tr.offsetHeight-st.offsetHeight)*(X+IN)-IN)):G3.prog(tr)*X}
@@ -5160,17 +5156,17 @@ function g3Walk(v,en,h){var ol=h?document.querySelector((en?"#v-en-house":"#v-ma
  if(!h){var sk=document.createElement("button");sk.type="button";sk.className="c3-k";sk.textContent=en?"Skip":"Passer";st.appendChild(sk);sk.addEventListener("click",function(){var n=tr.nextElementSibling;if(n)window.scrollTo({top:n.getBoundingClientRect().top+window.pageYOffset-80,behavior:"auto"})})}
  /* tant que le plan n'est pas prêt, sa photo est déjà là : jamais d'écran vide */
  var po=document.createElement("img"),pi=-1;po.className="c3-p";po.alt="";po.decoding="async";po.setAttribute("aria-hidden","true");st.appendChild(po);
- function poster(i){i=Math.max(0,i);var r=!!(FI&&FI.up(i));if(!r&&pi!==i){pi=i;po.src=HI.P[HI.S[IX[i]]].p;po.style.setProperty("object-position",HI.V[IX[i]][0]*100+"% 50%")}po.classList.toggle("off",r)}
+ function poster(i){i=Math.max(0,i);var r=!!(FI&&FI.up(i));if(!r&&pi!==i){pi=i;po.src=HI.P[HI.S[i]].p;po.style.setProperty("object-position",HI.V[i][0]*100+"% 50%")}po.classList.toggle("off",r)}
  function pick(i){if(i===cur)return;cur=i;li.forEach(function(l,k){l.classList.toggle("on",k===i);l.classList.toggle("past",k<i)})}
  pick(h?-1:0);
  function back(){if(h){tr.parentNode.insertBefore(h,tr);tr.remove();return}if(hd){hd.classList.remove("c3-t");tr.parentNode.insertBefore(hd,tr)}li.forEach(function(l){l.classList.remove("on","past")});tr.parentNode.insertBefore(ol,tr);tr.remove()}
  function sync(){var p=at(),i=p<-.14?-1:Math.min(N-1,Math.max(0,Math.floor(p+.06)));pick(i);poster(i);return p}
  addEventListener("scroll",function(){if(tr.offsetParent&&PF.seen(tr))sync()},{passive:true});setTimeout(sync,0);
- var c0=null,F={ix:IX,canvas:cv,tr:tr,soon:h?"1400px":"",fail:back,step:function(T,dt){var p=sync();if(c0===null){c0=1;cp=p}cp+=(p-cp)*(1-Math.exp(-dt*PF.sm));if(Math.abs(p-cp)<.0015)cp=p;var y=cp;
+ var c0=null,F={canvas:cv,tr:tr,soon:h?"1400px":"",fail:back,step:function(T,dt){var p=sync();if(c0===null){c0=1;cp=p}cp+=(p-cp)*(1-Math.exp(-dt*PF.sm));if(Math.abs(p-cp)<.0015)cp=p;var y=cp;
   if(h){var q=1-ez((y+.62)/.42),w=ez((y+.24)/.2);ti.style.opacity=q.toFixed(3);ti.style.visibility=q<.01?"hidden":"visible";ti.style.transform="perspective(700px) translate3d(0,0,"+((1-q)*190).toFixed(0)+"px)";cp2.style.setProperty("--o",w.toFixed(3))}
   var i=Math.max(0,Math.min(N-1,Math.floor(y))),f=y-i,a=i,b=-1,m=0;if(f>.78&&i<N-1){b=i+1;m=(f-.78)/.36}else if(f<.14&&i>0){a=i-1;b=i;m=(f+.22)/.36}
   function kk(n){return Math.max(0,Math.min(1,(y+(n?0:IN)-(n-(n?.22:0)))/(n===N-1?1.57:n?1.36:1.14+IN)))}
-  SCO.mix(IX[a],b<0?b:IX[b],m);
+  SCO.mix(a,b,m);
   return{a:a,ka:kk(a),b:b,kb:b<0?0:kk(b),m:m,M:tl(T,dt),y:y,go:p!==cp}}};FI=HI.film(F)}
 /* ===== des films joués image par image : prêts, décodés juste avant d'être montrés ===== */
 /* chaque film est un fichier à part (webp animé), téléchargé seulement quand sa page s'ouvre */
@@ -5696,12 +5692,6 @@ var STO=(function(){
   {b:"g",e:"Plannings",n:"3 semaines",t:"Les plannings sont établis sur trois semaines ; toute modification est annoncée dix jours à l’avance."},
   {b:"c",e:"Annualisation",n:"1 787 h",t:"par an pour un contrat de 39 h, et 1 968 h pour un contrat de 43 h : les heures sont comptées sur l’année, et non sur la semaine."},
   {b:"g",e:"Accidents du travail",n:"Le jour même",t:"Le CSE est informé le jour même."}]},
- {k:"maison",lab:"Notre maison",r:"maison",re:"en-house",cta:"Notre maison",sl:[
-  {b:"t",e:"Notre maison",n:"1118",t:"Douze moines, conduits par l’abbé Arnaud de Savigny, arrivent en septembre dans le vallon marécageux et élèvent les premiers bâtiments en bois."},
-  {b:"c",e:"Un pèlerinage royal",n:"Vers 1240",t:"Le roi Louis IX et la reine Marguerite viennent en pèlerinage à la source de l’abbaye. Ils auront ensuite onze enfants."},
-  {b:"g",e:"Le sauvetage",n:"1873",t:"La baronne Charlotte de Rothschild rachète l’abbaye en ruines et commence à la sauver."},
-  {b:"c",e:"Monument historique",n:"1926",t:"L’abbaye est classée monument historique (confirmé en 1994)."},
-  {b:"g",e:"Aujourd’hui",n:"147",t:"chambres et suites. Paris Society reprend le domaine en 2020 ; l’hôtel ouvre ses réservations en 2023."}]},
  {k:"idees",lab:"Boîte à idées",r:"idees",re:"en-ideas",href:FORM,cta:"Je partage mon idée",sl:[
   {b:"t",e:"Boîte à idées",n:"1 min",t:"Une idée, une question, un souci ? Dites-le en une minute, sans donner votre nom."},
   {b:"g",e:"Comment ça marche",l:["Vous écrivez, depuis votre téléphone : le formulaire est anonyme.","Le CSE lit les idées en réunion.","Les suites sont publiées dans la Gazette du CSE."]},
@@ -5742,12 +5732,6 @@ var STO=(function(){
   {b:"g",e:"Schedules",n:"3 weeks",t:"Schedules are set over three weeks; any change must be announced ten days ahead."},
   {b:"c",e:"Annualised hours",n:"1,787 h",t:"a year for a 39 h contract, and 1,968 h for a 43 h contract: hours are counted over the year, not the week."},
   {b:"g",e:"Workplace accidents",n:"Same day",t:"The CSE is informed the same day."}]},
- {k:"maison",lab:"Our house",cta:"Our house",sl:[
-  {b:"t",e:"Our house",n:"1118",t:"Twelve monks led by Abbot Arnaud of Savigny arrive in September in the marshy valley and build the first wooden buildings."},
-  {b:"c",e:"A royal pilgrimage",n:"c. 1240",t:"King Louis IX and Queen Margaret come on pilgrimage to the abbey spring. They go on to have eleven children."},
-  {b:"g",e:"The rescue",n:"1873",t:"Baroness Charlotte de Rothschild buys the ruined abbey and begins to save it."},
-  {b:"c",e:"Historic monument",n:"1926",t:"The abbey is listed as a historic monument (confirmed in 1994)."},
-  {b:"g",e:"Today",n:"147",t:"rooms and suites. Paris Society takes over the estate in 2020; the hotel opens bookings in 2023."}]},
  {k:"idees",lab:"Idea box",href:FORM,cta:"Share my idea",sl:[
   {b:"t",e:"Idea box",n:"1 min",t:"An idea, a question, something bothering you? Say it in one minute, without giving your name."},
   {b:"g",e:"How it works",l:["You write, from your phone: the form is anonymous.","The CSE reads ideas at its meetings.","Follow-ups are published in the CSE Gazette."]},
