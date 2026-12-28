@@ -4910,7 +4910,7 @@ PF.engine=function(){
   to(P[0]);tx(pp,"tX",0,fa.t);tx(pp,"tY",1,(f2||fa).t);ui(pp,"Q",0);tri();ui(pp,"Q",1);for(var i=1;i<5;i++){to(P[i]);tx(pp,"tX",0,P[i-1].t);tri()}
   var G=fb("g",Math.max(4,w4>>1),Math.max(4,h4>>1)),gr=D("gr");to(G);tx(pp,"tX",0,P[1].t);ui(pp,"Q",2);u(pp,"LP",lp);tri();
   com(pc);to(null,w,h);tx(pc,"tX",0,fa.t);tx(pc,"tY",1,(f2||fa).t);tx(pc,"tB1",2,P[1].t);tx(pc,"tB2",3,P[3].t);tx(pc,"tB3",4,P[4].t);tx(pc,"tG",5,G.t);u(pc,"R",[w,h]);u(pc,"T",T);u(pc,"GR",gr);u(pc,"GC",D("gc"));u(pc,"BL",D("bl"));u(pc,"EX",D("ex"));u(pc,"TI",D("ti"));u(pc,"SA",D("sa"));u(pc,"CO",D("co"));u(pc,"PK",D("pk").map(function(z,i){return i?z:z*(s.sn===undefined?1:s.sn)}));u(pc,"PC",D("pc"));
-  var bd=(SB&&mm>.5?SB:SA).bd.slice();bd[0]*=SB?Math.abs(1-2*mm):1;u(pc,"BD",bd);u(pc,"FD",o.fade?o.fade(PO,W/H,TX[SA.s].as):-10);u(pc,"CR",[.9804,.9725,.949]);u(pc,"LS",o.ls||1);u(pc,"OP",s.op===undefined?1:s.op);u(pc,"FL",s.fl||[0,0]);u(pc,"WO",s.wo||[.5,.5,0]);u(pc,"CM",[s.M[0]*.05,(s.y||0)*.35]);tri();
+  var bd=(SB&&mm>.5?SB:SA).bd.slice();bd[0]*=SB?Math.abs(1-2*mm):1;u(pc,"BD",bd);u(pc,"FD",o.fade?o.fade(PO,W/H,TX[SA.s].as):-10);u(pc,"CR",[1,1,1]);u(pc,"LS",o.ls||1);u(pc,"OP",s.op===undefined?1:s.op);u(pc,"FL",s.fl||[0,0]);u(pc,"WO",s.wo||[.5,.5,0]);u(pc,"CM",[s.M[0]*.05,(s.y||0)*.35]);tri();
   /* le plan suivant se prépare pendant qu'on regarde celui-ci */
   if(!busy){var nx=[s.a+1,s.a-1,s.a+2].filter(function(i){return o.def[i]&&!TX[o.def[i].s]})[0];if(nx!==undefined)need(o.def[nx].s)}
   return true}
